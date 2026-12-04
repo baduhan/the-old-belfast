@@ -26,6 +26,10 @@ const JOBS = [
   { src: f("12.19.33"), out: [OUT_SHOP, "overview.webp"], crop: [0, 0, 1024, 455], scale: 2, mood: true },
   { src: f("12.17.07 (2)"), out: [OUT_SHOP, "bar.webp"], crop: [60, 0, 890, 470], scale: 2, mood: true },
   { src: f("12.19.36 (1)"), out: [OUT_SHOP, "vip.webp"], crop: [300, 150, 724, 426], scale: 2.6, mood: true },
+  // --- Shop: telefon (dikey) ---
+  { src: f("12.20.00"), out: [OUT_SHOP, "m-overview.webp"], scale: 2, mood: true },       // bar boyunca salon
+  { src: f("12.19.33 (2)"), out: [OUT_SHOP, "m-vip.webp"], scale: 2, mood: true },    // loca + masa
+  { src: f("12.20.00 (1)"), out: [OUT_SHOP, "m-bar.webp"], scale: 2, mood: true },    // bar köşesi
 ];
 
 async function run() {

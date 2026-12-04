@@ -5,8 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Hotspot from "@/components/Hotspot";
 import ProductPanel from "@/components/ProductPanel";
 import CartDrawer from "@/components/CartDrawer";
-import ProductArt from "@/components/ProductArt";
-import { formatTRY, OVERVIEW, PRODUCTS, ZONES, type Product, type Shot, type ZoneId } from "@/lib/catalog";
+import { OVERVIEW, OVERVIEW_M, PRODUCTS, ZONES, type Product, type Shot, type ZoneId } from "@/lib/catalog";
 
 const CAMERA = { duration: 1.5, ease: [0.65, 0, 0.25, 1] as const };
 /** Ana tanıtım sitesi — yayında gerçek alan adıyla değiştirin (.env: NEXT_PUBLIC_SITE_URL) */
@@ -45,6 +44,16 @@ function Atmosphere({ strong = false }: { strong?: boolean }) {
   );
 }
 
+/** Dikey telefon ekranı mı? (Dikeyde telefona özel dikey kareler kullanılır.) */
+const isPortrait = (vp: Vp) => vp.w < 768 && vp.h > vp.w;
+
+/** Ekran yönüne göre bölge geometrisi */
+function geo(id: ZoneId, portrait: boolean) {
+  const z = ZONES[id];
+  if (portrait) return z.m;
+  return { rect: z.rect, focus: z.focus, zoom: z.zoom, shot: z.shot, label: { x: z.rect.x + z.rect.w / 2, y: z.rect.y + z.rect.h / 2 } };
+}
+
 function CloseUp({
   zone,
   vp,
@@ -57,13 +66,17 @@ function CloseUp({
   onSelect: (p: Product) => void;
 }) {
   const z = ZONES[zone];
-  const { cw, ch } = cover(vp, z.shot);
+  const portrait = isPortrait(vp);
+  const shot = portrait ? z.m.shot : z.shot;
+  const pos = (p: Product) => (portrait ? p.atM : p.at);
+  const { cw, ch } = cover(vp, shot);
   const items = PRODUCTS.filter((p) => p.zone === zone);
   const limit = Math.max(0, (cw - vp.w) / 2);
-  // Dar ekranlarda başlangıçta ürünlerin ortasına hizala; sürükleyerek gezilebilir.
-  const cx = items.reduce((s, p) => s + p.at.x, 0) / items.length;
-  const startX = Math.max(-limit, Math.min(limit, -(cx / z.shot.w - 0.5) * cw));
+  // Ürünlerin ortasına hizala (dikey karelerde tüm ürünler zaten ekranda)
+  const cx = items.reduce((s, p) => s + pos(p).x, 0) / items.length;
+  const startX = Math.max(-limit, Math.min(limit, -(cx / shot.w - 0.5) * cw));
   const x = useMotionValue(startX);
+  const draggable = limit > 24 && !portrait;
 
   return (
     <motion.div
@@ -73,9 +86,9 @@ function CloseUp({
       exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
       <motion.div
-        className={`absolute will-change-transform ${limit > 0 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
+        className={`absolute will-change-transform ${draggable ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
         style={{ width: cw, height: ch, left: (vp.w - cw) / 2, top: (vp.h - ch) / 2, x }}
-        drag={limit > 0 ? "x" : false}
+        drag={draggable ? "x" : false}
         dragConstraints={{ left: -limit, right: limit }}
         dragElastic={0.08}
         dragMomentum={false}
@@ -84,10 +97,10 @@ function CloseUp({
         exit={{ scale: 1.05, transition: { duration: 0.6 } }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={z.shot.src} alt={`${z.label} yakın plan`} draggable={false} className="h-full w-full select-none object-cover" />
+        <img src={shot.src} alt={`${z.label} yakın plan`} draggable={false} className="h-full w-full select-none object-cover" />
         <Atmosphere strong />
         {items.map((p, i) => (
-          <Hotspot key={p.id} product={p} shot={z.shot} index={i} active={selectedId === p.id} onSelect={onSelect} />
+          <Hotspot key={p.id} product={p} shot={shot} at={pos(p)} index={i} active={selectedId === p.id} onSelect={onSelect} />
         ))}
       </motion.div>
     </motion.div>
@@ -104,18 +117,20 @@ export default function Home() {
   const [hoverZone, setHoverZone] = useState<ZoneId | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  const stage = useMemo(() => (vp ? cover(vp, OVERVIEW) : null), [vp]);
+  const portrait = vp ? isPortrait(vp) : false;
+  const OV = portrait ? OVERVIEW_M : OVERVIEW;
+  const stage = useMemo(() => (vp ? cover(vp, OV) : null), [vp, OV]);
 
   /* Kamera: genel fotoğrafta seçili bölgeye ölçek + öteleme */
   const camera = useMemo(() => {
     if (!vp || !stage || !zone) return { x: 0, y: 0, scale: 1 };
-    const z = ZONES[zone];
-    const s = Math.max(1, (vp.w / stage.cw) * z.zoom);
+    const g = geo(zone, portrait);
+    const s = portrait ? g.zoom : Math.max(1, (vp.w / stage.cw) * g.zoom);
     const clamp = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v));
-    const x = clamp(-s * (z.focus.x / OVERVIEW.w - 0.5) * stage.cw, (s * stage.cw - vp.w) / 2);
-    const y = clamp(-s * (z.focus.y / OVERVIEW.h - 0.5) * stage.ch, (s * stage.ch - vp.h) / 2);
+    const x = clamp(-s * (g.focus.x / OV.w - 0.5) * stage.cw, (s * stage.cw - vp.w) / 2);
+    const y = clamp(-s * (g.focus.y / OV.h - 0.5) * stage.ch, (s * stage.ch - vp.h) / 2);
     return { x, y, scale: s };
-  }, [vp, stage, zone]);
+  }, [vp, stage, zone, portrait, OV]);
 
   /* Genel görünümde hafif fare paralaksı */
   const mx = useMotionValue(0);
@@ -137,8 +152,8 @@ export default function Home() {
 
   /* Yakın plan fotoğrafları önceden yükle */
   useEffect(() => {
-    Object.values(ZONES).forEach((z) => { const i = new Image(); i.src = z.shot.src; });
-  }, []);
+    Object.values(ZONES).forEach((z) => { const i = new Image(); i.src = (portrait ? z.m.shot : z.shot).src; });
+  }, [portrait]);
 
   const goBack = useCallback(() => {
     setSelected(null);
@@ -184,7 +199,8 @@ export default function Home() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={OVERVIEW.src}
+              key={OV.src}
+              src={OV.src}
               alt="The Old Belfast ana salon"
               className="h-full w-full object-cover"
               onLoad={() => setLoaded(true)}
@@ -197,6 +213,7 @@ export default function Home() {
               {!zone &&
                 (Object.keys(ZONES) as ZoneId[]).map((id) => {
                   const z = ZONES[id];
+                  const g = geo(id, portrait);
                   return (
                     <motion.button
                       key={id}
@@ -206,12 +223,12 @@ export default function Home() {
                       onFocus={() => setHoverZone(id)}
                       onBlur={() => setHoverZone(null)}
                       aria-label={`${z.label} bölgesine yakınlaş`}
-                      className="group absolute hidden rounded-[28px] outline-none md:block"
+                      className="group absolute rounded-[28px] outline-none"
                       style={{
-                        left: `${(z.rect.x / OVERVIEW.w) * 100}%`,
-                        top: `${(z.rect.y / OVERVIEW.h) * 100}%`,
-                        width: `${(z.rect.w / OVERVIEW.w) * 100}%`,
-                        height: `${(z.rect.h / OVERVIEW.h) * 100}%`,
+                        left: `${(g.rect.x / OV.w) * 100}%`,
+                        top: `${(g.rect.y / OV.h) * 100}%`,
+                        width: `${(g.rect.w / OV.w) * 100}%`,
+                        height: `${(g.rect.h / OV.h) * 100}%`,
                       }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -219,7 +236,9 @@ export default function Home() {
                       transition={{ delay: 0.8, duration: 0.8 }}
                     >
                       <span className="absolute inset-0 rounded-[28px] border border-brass-light/0 transition duration-500 group-hover:border-brass-light/50 group-hover:bg-brass-light/[.06] group-hover:shadow-[0_0_80px_-10px_rgba(236,210,154,.45),inset_0_0_80px_-20px_rgba(236,210,154,.35)] group-focus-visible:border-brass-light/60" />
-                      <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-brass/40 bg-black/65 py-2 pl-2 pr-4 text-sm font-medium text-cream backdrop-blur-md transition duration-500 group-hover:scale-105 group-hover:border-brass-light group-hover:bg-black/85">
+                      <span
+                        style={{ left: `${((g.label.x - g.rect.x) / g.rect.w) * 100}%`, top: `${((g.label.y - g.rect.y) / g.rect.h) * 100}%` }}
+                        className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-brass/40 bg-black/65 py-2 pl-2 pr-4 text-sm font-medium text-cream backdrop-blur-md transition duration-500 group-hover:scale-105 group-hover:border-brass-light group-hover:bg-black/85">
                         <span className="relative grid h-6 w-6 place-items-center">
                           <span className="ring absolute inset-0 rounded-full border border-brass-light/70" />
                           <span className="h-2.5 w-2.5 rounded-full bg-brass-light shadow-glow" />
@@ -353,29 +372,8 @@ export default function Home() {
               <h2 className="font-serif text-4xl font-semibold leading-none text-cream md:text-6xl">{ZONES[zone].label}</h2>
               <p className="mt-3 flex items-center gap-2 text-sm text-cream/70">
                 <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-brass-light shadow-glow" />
-                <span className="hidden md:inline">{zoneProducts.length} ürün · parlayan noktalara dokunun</span>
-                <span className="md:hidden">{zoneProducts.length} ürün · dokunun ya da fotoğrafı kaydırın</span>
+                {zoneProducts.length} ürün · parlayan noktalara dokunun
               </p>
-              {/* Telefon: bölgedeki tüm ürünler tek bakışta (noktalar ekran dışında kalabiliyor) */}
-              <div className="pointer-events-auto -mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
-                {zoneProducts.map((p) => (
-                  <button
-                    key={p.id}
-                    onClick={() => setSelected(p)}
-                    className={`flex w-[72%] max-w-[260px] shrink-0 snap-start items-center gap-3 rounded-2xl border bg-black/70 p-2 pr-4 text-left transition active:scale-[.98] ${
-                      selected?.id === p.id ? "border-brass-light" : "border-brass/30"
-                    }`}
-                  >
-                    <span className="h-14 w-14 shrink-0 rounded-xl bg-[#24160c]">
-                      <ProductArt art={p.art} className="h-full w-full p-1" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-serif text-lg font-semibold leading-tight text-cream">{p.name}</span>
-                      <span className="text-sm text-brass-light">{formatTRY(p.price)}</span>
-                    </span>
-                  </button>
-                ))}
-              </div>
             </motion.div>
           )}
         </AnimatePresence>

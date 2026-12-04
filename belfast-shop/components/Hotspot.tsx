@@ -7,12 +7,15 @@ import ProductArt from "./ProductArt";
 export default function Hotspot({
   product,
   shot,
+  at,
   index,
   active,
   onSelect,
 }: {
   product: Product;
   shot: Shot;
+  /** Konum (çekimin pikselinde); masaüstü ve telefon için farklı */
+  at: { x: number; y: number };
   index: number;
   active: boolean;
   onSelect: (p: Product) => void;
@@ -20,7 +23,7 @@ export default function Hotspot({
   return (
     <motion.div
       className="absolute z-10"
-      style={{ left: `${(product.at.x / shot.w) * 100}%`, top: `${(product.at.y / shot.h) * 100}%` }}
+      style={{ left: `${(at.x / shot.w) * 100}%`, top: `${(at.y / shot.h) * 100}%` }}
       initial={{ opacity: 0, scale: 0 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0, transition: { duration: 0.2 } }}
@@ -36,7 +39,7 @@ export default function Hotspot({
         <span className="ring absolute inset-0 rounded-full border-2 border-brass-light/90" />
         <span className="ring ring-delay absolute inset-0 rounded-full border border-brass-light/70" />
         <span
-          className={`relative grid h-9 w-9 place-items-center rounded-full border border-white/70 bg-brass-light/95 shadow-glow transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-125 ${
+          className={`relative grid h-11 w-11 place-items-center rounded-full md:h-9 md:w-9 border border-white/70 bg-brass-light/95 shadow-glow transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-125 ${
             active ? "scale-125 bg-white" : ""
           }`}
         >
