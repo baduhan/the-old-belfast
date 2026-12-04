@@ -1,0 +1,16 @@
+# Render Blueprint — The Old Belfast (site + admin + /shop)
+# Depo kökünde durur; Render yalnızca belfast/ klasörünü yayınlar.
+services:
+  - type: web
+    name: the-old-belfast
+    runtime: node
+    plan: free
+    rootDir: belfast
+    buildCommand: echo "Derleme gerekmiyor"
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD   # Render'da kendi güçlü şifreni gir
+        sync: false

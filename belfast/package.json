@@ -1,0 +1,12 @@
+{
+  "name": "the-old-belfast",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Old Belfast Irish Pub — site, admin paneli ve interaktif shop",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

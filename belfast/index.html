@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Old Belfast Irish Pub · Liman, Antalya</title>
+  <meta name="description" content="The Old Belfast Irish Pub — Antalya, Liman. Draught & craft beer, signature cocktails, whisky, pub food, live sports. Menu in English, Türkçe, Русский.">
+  <meta name="theme-color" content="#0c120e">
+  <meta property="og:title" content="The Old Belfast Irish Pub · Liman, Antalya">
+  <meta property="og:description" content="Draught beer, cocktails & pub food · Fıçı bira, kokteyl & pub mutfağı · Пиво, коктейли и паб-кухня">
+  <meta property="og:image" content="img/hero.webp">
+  <link rel="alternate" hreflang="tr" href="?lang=tr">
+  <link rel="alternate" hreflang="en" href="?lang=en">
+  <link rel="alternate" hreflang="ru" href="?lang=ru">
+  <link rel="icon" href="https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 18+ doğrulama + ilk dil seçimi -->
+<div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" hidden>
+  <div class="age-card">
+    <img class="age-logo" data-img="logo" alt="">
+    <div class="lang-big" data-lang-big></div>
+    <p class="eyebrow" data-i18n="age.welcome"></p>
+    <h2 id="ageTitle" data-i18n="age.title"></h2>
+    <p class="muted" data-i18n="age.text"></p>
+    <div class="age-actions">
+      <button class="btn btn-gold" id="ageYes" data-i18n="age.yes"></button>
+      <a class="btn btn-ghost" href="https://www.google.com" data-i18n="age.no"></a>
+    </div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu" data-i18n="nav.menu"></a>
+        <a href="#mekan" data-i18n="nav.venue"></a>
+        <a href="#etkinlik" data-i18n="nav.whatson"></a>
+        <a href="#iletisim" data-i18n="nav.contact"></a>
+        <a href="#hikaye" class="drawer-only" data-i18n="nav.story"></a>
+        <a href="#rezervasyon" class="drawer-only" data-i18n="nav.reserve"></a>
+        <a class="drawer-only drawer-shop" data-shop><span data-i18n="nav.shop"></span> <em data-i18n="nav.shopSub"></em></a>
+      </nav>
+    </div>
+    <a href="#top" class="brand brand-center" aria-label="The Old Belfast">
+      <img data-img="logo" alt="">
+      <span><strong>The Old Belfast</strong><small>Irish Pub · Liman</small></span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-shop" data-shop>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z"/><path d="M8.5 9 10 4M15.5 9 14 4"/></svg>
+        <span data-i18n="nav.shop"></span>
+      </a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="lang-dd" id="langDd">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="lang-menu" id="langMenu" role="menu" hidden></div>
+      </div>
+      <button class="cart-btn" id="cartOpen" data-i18n-aria="cart.title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="#rezervasyon" class="nav-cta" data-i18n="nav.reserve"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" data-bg="hero"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content wrap">
+      <p class="hero-open reveal" id="heroOpen"></p>
+      <p class="eyebrow reveal" data-t="heroEyebrow"></p>
+      <h1 class="reveal"><span data-t="heroTitle1"></span><br><em data-t="heroTitle2"></em></h1>
+      <p class="lead reveal" data-t="heroLead"></p>
+      <div class="hero-cta reveal">
+        <a href="#menu" class="btn btn-gold" data-i18n="hero.menu"></a>
+        <a href="#rezervasyon" class="btn btn-ghost" data-i18n="hero.reserve"></a>
+      </div>
+      <dl class="hero-facts reveal">
+        <div><dt data-i18n="hero.daily"></dt><dd id="heroHours"></dd></div>
+        <div id="heroHappy"><dt data-i18n="hero.happy"></dt><dd id="heroHappyVal"></dd></div>
+        <div><dt data-i18n="hero.taps"></dt><dd data-i18n="hero.tapsVal"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- BİLMENİZ GEREKENLER -->
+  <section class="facts" aria-labelledby="factsTitle">
+    <div class="wrap facts-inner">
+      <h2 class="facts-title" id="factsTitle" data-i18n="facts.title"></h2>
+      <ul class="facts-list" id="factsList"></ul>
+    </div>
+  </section>
+
+  <!-- HİKÂYE -->
+  <section class="story wrap" id="hikaye">
+    <div class="story-media reveal">
+      <div class="frame"><img data-img="story1" alt="" loading="lazy"></div>
+      <div class="frame small"><img data-img="story2" alt="" loading="lazy"></div>
+    </div>
+    <div class="story-text reveal">
+      <p class="eyebrow" data-i18n="story.eyebrow"></p>
+      <h2><span data-t="storyTitle1"></span><br><em data-t="storyTitle2"></em></h2>
+      <p data-t="storyP1"></p>
+      <p data-t="storyP2"></p>
+      <div class="stats">
+        <div><strong data-count="cocktails">0</strong><span data-i18n="stats.cocktails"></span></div>
+        <div><strong data-count="whisky">0</strong><span data-i18n="stats.whisky"></span></div>
+        <div><strong data-count="beers">0</strong><span data-i18n="stats.beers"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEKÂN -->
+  <section class="venue" id="mekan">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="venue.eyebrow"></p>
+        <h2><span data-t="venueTitle1"></span><br><em data-t="venueTitle2"></em></h2>
+        <p class="muted" data-t="venueText"></p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- ETKİNLİKLER -->
+  <section class="whatson" id="etkinlik">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="whatson.eyebrow"></p>
+        <h2 data-i18n="whatson.title"></h2>
+        <p class="muted" data-i18n="whatson.text"></p>
+      </div>
+      <div class="events" id="events"></div>
+    </div>
+  </section>
+
+  <!-- İMZA -->
+  <section class="signature" id="imza">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="sig.eyebrow"></p>
+        <h2 data-i18n="sig.title"></h2>
+        <p class="muted" data-i18n="sig.text"></p>
+      </div>
+      <div class="sig-grid" id="sigGrid"></div>
+    </div>
+  </section>
+
+  <!-- HAPPY HOUR -->
+  <section class="happy wrap reveal" id="happy">
+    <div class="happy-card">
+      <div class="happy-img" data-bg="happyHour"></div>
+      <div class="happy-body">
+        <p class="eyebrow" id="happyDaily"></p>
+        <h2>Happy Hour</h2>
+        <p data-t="happyText"></p>
+        <div class="countdown" aria-live="off">
+          <div><b data-cd="h">00</b><span data-i18n="cd.h"></span></div>
+          <div><b data-cd="m">00</b><span data-i18n="cd.m"></span></div>
+          <div><b data-cd="s">00</b><span data-i18n="cd.s"></span></div>
+        </div>
+        <p class="cd-label muted" id="cdLabel"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KAMPANYALAR -->
+  <section class="wrap" id="kampanyalar">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="deals.eyebrow"></p>
+      <h2 data-i18n="deals.title"></h2>
+      <p class="muted" data-i18n="deals.text"></p>
+    </div>
+    <div class="promo-grid collapsed" id="promoGrid"></div>
+    <div class="more-wrap"><button class="btn btn-ghost" id="dealsMore" type="button" hidden></button></div>
+  </section>
+
+  <!-- MENÜ -->
+  <section class="menu-section" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-i18n="menu.eyebrow"></p>
+        <h2 data-i18n="menu.title"></h2>
+        <p class="muted"><span data-i18n="menu.text"></span> <span class="price-note"><span data-i18n="menu.updated"></span>: <span id="priceUpdate"></span></span></p>
+      </div>
+      <div class="menu-tools">
+        <div class="seg seg-sm" id="typeFilter" role="radiogroup">
+          <label><input type="radio" name="mtype" value="all" checked><span data-i18n="menu.filterAll"></span></label>
+          <label><input type="radio" name="mtype" value="food"><span data-i18n="menu.filterFood"></span></label>
+          <label><input type="radio" name="mtype" value="drink"><span data-i18n="menu.filterDrinks"></span></label>
+        </div>
+        <label class="currency"><span data-i18n="menu.currency"></span>
+          <select id="currency"><option value="TRY">₺ TRY</option><option value="EUR">€ EUR</option><option value="GBP">£ GBP</option><option value="USD">$ USD</option></select>
+        </label>
+        <div class="legend" id="legend"></div>
+      </div>
+      <p class="approx muted small" id="approxNote" hidden data-i18n="menu.approx"></p>
+    </div>
+    <div class="menu-bar" id="menuBar">
+      <div class="wrap menu-bar-inner">
+        <div class="chips" id="chips" role="tablist"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" data-i18n-ph="menu.search" data-i18n-aria="menu.search">
+        </label>
+      </div>
+    </div>
+    <div class="wrap" id="menuList"></div>
+    <p class="wrap empty" id="emptyState" hidden data-i18n="menu.empty"></p>
+  </section>
+
+  <!-- REZERVASYON -->
+  <section class="reserve wrap" id="rezervasyon">
+    <div class="reserve-text reveal">
+      <p class="eyebrow" data-i18n="reserve.eyebrow"></p>
+      <h2><span data-i18n="reserve.title1"></span><br><em data-i18n="reserve.title2"></em></h2>
+      <p data-t="reserveText"></p>
+      <ul class="ticks">
+        <li data-i18n="reserve.t1"></li>
+        <li data-i18n="reserve.t2"></li>
+        <li data-i18n="reserve.t3"></li>
+      </ul>
+    </div>
+    <form class="reserve-form reveal" id="reserveForm" novalidate>
+      <div class="row">
+        <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="form.phone"></span><input name="phone" type="tel" required autocomplete="tel" data-i18n-ph="form.phonePh"></label>
+      </div>
+      <div class="row three">
+        <label><span data-i18n="form.date"></span><input name="date" type="date" required></label>
+        <label><span data-i18n="form.time"></span><input name="time" type="time" required value="20:00"></label>
+        <label><span data-i18n="form.guests"></span><select name="guests">
+          <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10+</option>
+        </select></label>
+      </div>
+      <label><span data-i18n="form.note"></span><textarea name="note" rows="3" data-i18n-ph="form.notePh"></textarea></label>
+      <button class="btn btn-gold btn-block" type="submit" data-i18n="form.submit"></button>
+      <p class="form-hint muted" data-i18n="form.hint"></p>
+    </form>
+  </section>
+
+  <!-- İLETİŞİM -->
+  <section class="contact" id="iletisim">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <p class="eyebrow" data-i18n="contact.eyebrow"></p>
+        <h2><span data-i18n="contact.title1"></span><br><em data-i18n="contact.title2"></em></h2>
+        <dl>
+          <div><dt data-i18n="contact.address"></dt><dd><span id="addr"></span> <a class="maps-link" id="mapsLink" target="_blank" rel="noopener" data-i18n="contact.maps"></a></dd></div>
+          <div><dt data-i18n="contact.hours"></dt><dd id="hoursVal"></dd></div>
+          <div><dt data-i18n="contact.phone"></dt><dd><a id="phoneLink" href="#"></a></dd></div>
+        </dl>
+        <div class="contact-cta">
+          <a class="btn btn-gold" id="directions" target="_blank" rel="noopener" data-i18n="contact.directions"></a>
+          <button class="btn btn-ghost" id="taxiBtn" type="button" data-i18n="contact.taxi"></button>
+          <a class="btn btn-ghost" id="instaLink" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map reveal"><iframe id="mapFrame" title="Map" loading="lazy"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img data-img="logo" alt=""><span><strong>The Old Belfast</strong><small>Irish Pub · Liman</small></span></div>
+    <div class="lang-pills" data-lang-switch></div>
+    <p class="muted small" data-t="footerNote"></p>
+    <p class="muted small">© <span id="year"></span> The Old Belfast Irish Pub · <span data-i18n="footer.rights"></span></p>
+  </div>
+</footer>
+
+<!-- Mobil hızlı işlem çubuğu -->
+<nav class="quickbar" id="quickbar">
+  <a id="qCall"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-i18n="quick.call"></span></a>
+  <a id="qWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-4A8 8 0 1 1 20 12Z"/></svg><span data-i18n="quick.whatsapp"></span></a>
+  <a id="qMap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i18n="quick.map"></span></a>
+  <a href="#menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="quick.menu"></span></a>
+  <button id="qCart" class="q-cart" hidden><b id="cartBarCount">0</b><span id="cartBarTotal">₺0</span></button>
+</nav>
+
+<!-- Galeri -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <button class="icon-btn lb-close" id="lbClose" data-i18n-aria="close">✕</button>
+  <button class="icon-btn lb-nav lb-prev" id="lbPrev" data-i18n-aria="prev">‹</button>
+  <img id="lbImg" alt="">
+  <button class="icon-btn lb-nav lb-next" id="lbNext" data-i18n-aria="next">›</button>
+  <p id="lbCap"></p>
+</div>
+
+<!-- Ürün detayı -->
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="icon-btn sheet-close" id="sheetClose" data-i18n-aria="close">✕</button>
+  <div id="sheetBody"></div>
+</div>
+
+<!-- Taksiciye göster -->
+<div class="taxi" id="taxi" hidden role="dialog" aria-modal="true">
+  <div class="taxi-card">
+    <p class="taxi-label" data-i18n="taxi.title"></p>
+    <p class="taxi-name">The Old Belfast Irish Pub</p>
+    <p class="taxi-addr" id="taxiAddr"></p>
+    <button class="btn btn-gold" id="taxiClose" data-i18n="taxi.close"></button>
+  </div>
+</div>
+
+<!-- SEPET -->
+<div class="drawer-backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3 data-i18n="cart.title"></h3>
+    <button class="icon-btn" id="cartClose" data-i18n-aria="close">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="otype" value="table" checked><span data-i18n="cart.table"></span></label>
+      <label><input type="radio" name="otype" value="pickup"><span data-i18n="cart.pickup"></span></label>
+    </div>
+    <div class="row">
+      <label class="tbl-field"><span data-i18n="cart.tableNo"></span><input id="tableNo" inputmode="numeric" data-i18n-ph="cart.tablePh"></label>
+      <label><span data-i18n="cart.name"></span><input id="custName" autocomplete="given-name" data-i18n-ph="cart.namePh"></label>
+    </div>
+    <p class="small muted tbl-hint" data-i18n="cart.tableHint"></p>
+    <label><span data-i18n="cart.note"></span><textarea id="orderNote" rows="2" data-i18n-ph="cart.notePh"></textarea></label>
+    <div class="total"><span data-i18n="cart.total"></span><strong id="cartTotal">₺0</strong></div>
+    <p class="small muted approx-total" id="cartApprox"></p>
+    <button class="btn btn-gold btn-block" id="checkout" data-i18n="cart.send"></button>
+    <button class="link-btn" id="clearCart" data-i18n="cart.clear"></button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

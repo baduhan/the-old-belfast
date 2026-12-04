@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; background: #0a0705; color: #f2e8d5; overflow: clip; }
+body { -webkit-font-smoothing: antialiased; }
+
+/* Film grain */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Candle & neon */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1); opacity: 1; }
+  25% { transform: scale(.94, 1.06) translateX(.4px); opacity: .9; }
+  50% { transform: scale(1.04, .96); opacity: 1; }
+  75% { transform: scale(.97, 1.04) translateX(-.4px); opacity: .85; }
+}
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.6s ease-in-out infinite; }
+@keyframes neon {
+  0%, 18%, 22%, 62%, 64%, 100% { opacity: 1; }
+  20%, 63% { opacity: .55; }
+}
+.neon { animation: neon 7s linear infinite; }
+@keyframes sway { 50% { transform: rotate(.8deg); } }
+.sway { transform-box: view-box; animation: sway 6s ease-in-out infinite; }
+
+/* Hotspot pulse */
+@keyframes ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.4); opacity: 0; } }
+.ring { animation: ring 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
+.ring-delay { animation-delay: .9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .neon, .sway, .ring { animation: none; }
+}

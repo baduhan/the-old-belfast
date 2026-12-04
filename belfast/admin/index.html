@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Yönetim Paneli · The Old Belfast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Giriş -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="loginForm">
+      <h1>The Old Belfast</h1>
+      <p class="muted">Yönetim paneli</p>
+      <label>Şifre<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+      <button class="btn primary" type="submit">Giriş yap</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="logo">The Old Belfast<small>Yönetim</small></div>
+      <nav id="tabs">
+        <button data-tab="menu" class="on">🍺 Menü & Ürünler</button>
+        <button data-tab="settings">⚙️ Genel Ayarlar</button>
+        <button data-tab="texts">✍️ Sayfa Metinleri</button>
+        <button data-tab="images">🖼️ Görseller & Galeri</button>
+        <button data-tab="events">📅 Etkinlikler</button>
+        <button data-tab="facts">ℹ️ Bilmeniz Gerekenler</button>
+        <button data-tab="backups">🗂️ Yedekler</button>
+      </nav>
+      <div class="side-foot">
+        <a href="/" target="_blank" class="btn ghost sm">Siteyi aç ↗</a>
+        <button class="btn ghost sm" id="logout">Çıkış</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <h2 id="tabTitle">Menü & Ürünler</h2>
+        <span class="dirty" id="dirty" hidden>● Kaydedilmemiş değişiklikler</span>
+        <button class="btn primary" id="save" disabled>Kaydet <kbd>Ctrl+S</kbd></button>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

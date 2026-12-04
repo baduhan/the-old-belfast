@@ -1,0 +1,19 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+belfast-shop/.next/
+belfast-shop/out/
+belfast-shop/next-env.d.ts
+*.tsbuildinfo
+
+# Gizli / sunucuya özel veriler — ASLA depoya girmemeli
+belfast/data/.admin-password
+belfast/data/backups/
+belfast/data/site.json.tmp
+belfast/img/uploads/*
+!belfast/img/uploads/.gitkeep
+.env*
+
+# Yerel araçlar
+deploy/
+.claude/
+*.log
