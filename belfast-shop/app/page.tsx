@@ -5,7 +5,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Hotspot from "@/components/Hotspot";
 import ProductPanel from "@/components/ProductPanel";
 import CartDrawer from "@/components/CartDrawer";
-import { OVERVIEW, PRODUCTS, ZONES, type Product, type Shot, type ZoneId } from "@/lib/catalog";
+import ProductArt from "@/components/ProductArt";
+import { formatTRY, OVERVIEW, PRODUCTS, ZONES, type Product, type Shot, type ZoneId } from "@/lib/catalog";
 
 const CAMERA = { duration: 1.5, ease: [0.65, 0, 0.25, 1] as const };
 /** Ana tanıtım sitesi — yayında gerçek alan adıyla değiştirin (.env: NEXT_PUBLIC_SITE_URL) */
@@ -35,7 +36,8 @@ function cover(vp: Vp, shot: Shot) {
 function Atmosphere({ strong = false }: { strong?: boolean }) {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-[#2a1405] mix-blend-soft-light" style={{ opacity: strong ? 0.55 : 0.4 }} />
+      {/* Sıcak ton — mix-blend yerine düz katman (mobilde çok daha hızlı) */}
+      <div className="pointer-events-none absolute inset-0 bg-[#2a1405]" style={{ opacity: strong ? 0.22 : 0.16 }} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_35%,rgba(5,3,2,.78)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/55 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 to-transparent" />
@@ -71,13 +73,14 @@ function CloseUp({
       exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
       <motion.div
-        className={`absolute ${limit > 0 ? "cursor-grab active:cursor-grabbing" : ""}`}
+        className={`absolute will-change-transform ${limit > 0 ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
         style={{ width: cw, height: ch, left: (vp.w - cw) / 2, top: (vp.h - ch) / 2, x }}
         drag={limit > 0 ? "x" : false}
         dragConstraints={{ left: -limit, right: limit }}
         dragElastic={0.08}
-        initial={{ scale: 1.18, filter: "blur(10px)" }}
-        animate={{ scale: 1, filter: "blur(0px)", transition: { delay: 0.8, duration: 1.4, ease: [0.22, 1, 0.36, 1] } }}
+        dragMomentum={false}
+        initial={{ scale: 1.15 }}
+        animate={{ scale: 1, transition: { delay: 0.8, duration: 1.3, ease: [0.22, 1, 0.36, 1] } }}
         exit={{ scale: 1.05, transition: { duration: 0.6 } }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,7 +176,7 @@ export default function Home() {
       {vp && stage && (
         <motion.div className="absolute inset-0 overflow-clip" style={{ x: px, y: py }}>
           <motion.div
-            className="absolute origin-center"
+            className="absolute origin-center will-change-transform"
             style={{ width: stage.cw, height: stage.ch, left: (vp.w - stage.cw) / 2, top: (vp.h - stage.ch) / 2 }}
             initial={{ scale: 1.12, opacity: 0 }}
             animate={{ ...camera, opacity: loaded ? 1 : 0 }}
@@ -203,7 +206,7 @@ export default function Home() {
                       onFocus={() => setHoverZone(id)}
                       onBlur={() => setHoverZone(null)}
                       aria-label={`${z.label} bölgesine yakınlaş`}
-                      className="group absolute rounded-[28px] outline-none"
+                      className="group absolute hidden rounded-[28px] outline-none md:block"
                       style={{
                         left: `${(z.rect.x / OVERVIEW.w) * 100}%`,
                         top: `${(z.rect.y / OVERVIEW.h) * 100}%`,
@@ -241,7 +244,7 @@ export default function Home() {
       </AnimatePresence>
 
       {/* ===== ÜST ÇUBUK ===== */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-5 md:p-7">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] md:p-7">
         <div className="pointer-events-auto min-w-[48px]">
           <AnimatePresence mode="wait">
             {zone ? (
@@ -304,7 +307,7 @@ export default function Home() {
       </header>
 
       {/* ===== ALT METİN ===== */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 p-5 md:p-10">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-16 md:bg-none md:p-10">
         <AnimatePresence mode="wait">
           {!zone ? (
             <motion.div
@@ -318,14 +321,14 @@ export default function Home() {
                 <p className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.3em] text-brass">
                   <span className="h-px w-7 bg-brass" /> Mekânı keşfedin
                 </p>
-                <h1 className="font-serif text-5xl font-semibold leading-[.95] text-cream md:text-7xl">
+                <h1 className="font-serif text-[2.6rem] font-semibold leading-[.95] text-cream sm:text-5xl md:text-7xl">
                   Bir masaya <em className="text-brass-light">yaklaşın.</em>
                 </h1>
                 <p className="mt-3 max-w-md text-sm text-cream/70 md:text-base">
                   Işıklı bölgelere dokunun; masadaki her şey satın alınabilir.
                 </p>
               </div>
-              <div className="pointer-events-auto flex gap-3">
+              <div className="pointer-events-auto grid w-full grid-cols-2 gap-3 md:flex md:w-auto">
                 {(Object.keys(ZONES) as ZoneId[]).map((id) => (
                   <button
                     key={id}
@@ -347,12 +350,32 @@ export default function Home() {
               exit={{ opacity: 0, y: 24, transition: { duration: 0.3 } }}
             >
               <p className="mb-2 text-[11px] font-medium uppercase tracking-[.3em] text-brass">{ZONES[zone].subtitle}</p>
-              <h2 className="font-serif text-5xl font-semibold leading-none text-cream md:text-6xl">{ZONES[zone].label}</h2>
+              <h2 className="font-serif text-4xl font-semibold leading-none text-cream md:text-6xl">{ZONES[zone].label}</h2>
               <p className="mt-3 flex items-center gap-2 text-sm text-cream/70">
-                <span className="inline-block h-2 w-2 rounded-full bg-brass-light shadow-glow" />
-                {zoneProducts.length} ürün · parlayan noktalara dokunun
-                <span className="md:hidden">· sağa sola kaydırın</span>
+                <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-brass-light shadow-glow" />
+                <span className="hidden md:inline">{zoneProducts.length} ürün · parlayan noktalara dokunun</span>
+                <span className="md:hidden">{zoneProducts.length} ürün · dokunun ya da fotoğrafı kaydırın</span>
               </p>
+              {/* Telefon: bölgedeki tüm ürünler tek bakışta (noktalar ekran dışında kalabiliyor) */}
+              <div className="pointer-events-auto -mx-5 mt-4 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] md:hidden [&::-webkit-scrollbar]:hidden">
+                {zoneProducts.map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => setSelected(p)}
+                    className={`flex w-[72%] max-w-[260px] shrink-0 snap-start items-center gap-3 rounded-2xl border bg-black/70 p-2 pr-4 text-left transition active:scale-[.98] ${
+                      selected?.id === p.id ? "border-brass-light" : "border-brass/30"
+                    }`}
+                  >
+                    <span className="h-14 w-14 shrink-0 rounded-xl bg-[#24160c]">
+                      <ProductArt art={p.art} className="h-full w-full p-1" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate font-serif text-lg font-semibold leading-tight text-cream">{p.name}</span>
+                      <span className="text-sm text-brass-light">{formatTRY(p.price)}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

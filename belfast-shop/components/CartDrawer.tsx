@@ -31,7 +31,7 @@ export default function CartDrawer({
             role="dialog"
             aria-modal="true"
             aria-label="Sepet"
-            className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[420px] flex-col border-l border-brass/25 bg-[#120c08]/90 backdrop-blur-2xl"
+            className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[420px] flex-col border-l border-brass/25 bg-[#120c08] pb-[env(safe-area-inset-bottom)] md:bg-[#120c08]/90 md:backdrop-blur-2xl"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

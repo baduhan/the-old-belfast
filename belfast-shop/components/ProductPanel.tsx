@@ -42,7 +42,7 @@ export default function ProductPanel({
             role="dialog"
             aria-modal="true"
             aria-label={product.name}
-            className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col overflow-hidden border-l border-brass/25 bg-[#120c08]/85 shadow-[-40px_0_80px_-20px_rgba(0,0,0,.8)] backdrop-blur-2xl"
+            className="fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col overflow-hidden border-l border-brass/25 bg-[#120c08] pb-[env(safe-area-inset-bottom)] shadow-[-40px_0_80px_-20px_rgba(0,0,0,.8)] md:bg-[#120c08]/85 md:backdrop-blur-2xl"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

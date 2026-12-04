@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "The Old Belfast · Mekânı Keşfet",
   description: "İnteraktif pub sahnesi: masaya yaklaşın, ürünleri keşfedin, sepete ekleyin.",
 };
-export const viewport: Viewport = { themeColor: "#0a0705" };
+export const viewport: Viewport = { themeColor: "#0a0705", viewportFit: "cover", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

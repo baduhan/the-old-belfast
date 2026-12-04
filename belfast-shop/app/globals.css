@@ -32,6 +32,11 @@ body { -webkit-font-smoothing: antialiased; }
 .ring { animation: ring 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
 .ring-delay { animation-delay: .9s; }
 
+/* Dokunmatik cihazlarda tam ekran gren katmanını kapat: her karede yeniden çizim = takılma */
+@media (hover: none), (pointer: coarse) {
+  .grain::after { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .flame, .neon, .sway, .ring { animation: none; }
 }
