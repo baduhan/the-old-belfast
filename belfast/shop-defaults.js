@@ -14,6 +14,10 @@ const PH = {
   vipM: { src: "shop/photos/v2/m-vip.webp", w: 1152, h: 2048 },
   bar: { src: "shop/photos/v2/bar.webp", w: 1572, h: 830 },
   barM: { src: "shop/photos/v2/m-bar.webp", w: 1152, h: 2048 },
+  apparel: { src: "shop/photos/v2/apparel.webp", w: 1200, h: 675 },
+  apparelM: { src: "shop/photos/v2/m-apparel.webp", w: 692, h: 865 },
+  gifts: { src: "shop/photos/v2/gifts.webp", w: 1251, h: 704 },
+  giftsM: { src: "shop/photos/v2/m-gifts.webp", w: 692, h: 865 },
 };
 const at = (photo, x, y) => ({ x, y, src: photo.src });
 
@@ -28,7 +32,7 @@ function defaultShop() {
         subtitle: L("Chesterfield localar", "Chesterfield booths", "Диваны честерфилд"),
         desktop: PH.vip, mobile: PH.vipM,
         // ana sahnede bölgenin işareti (yakınlaşma noktası)
-        spot: at(PH.overview, 0.4565, 0.8), spotM: at(PH.overviewM, 0.27, 0.38),
+        spot: at(PH.overview, 0.47, 0.7), spotM: at(PH.overviewM, 0.27, 0.38),
       },
       {
         id: "bar", order: 2, hidden: false,
@@ -41,13 +45,15 @@ function defaultShop() {
         id: "apparel", order: 3, hidden: false,
         title: L("Giyim", "Apparel", "Одежда"),
         subtitle: L("Pub'ın imzası, üzerinizde", "Wear the pub", "Паб, который можно надеть"),
-        desktop: null, mobile: null, spot: null, spotM: null,
+        desktop: PH.apparel, mobile: PH.apparelM,
+        spot: at(PH.overview, 0.728, 0.54), spotM: at(PH.overviewM, 0.5, 0.27),
       },
       {
         id: "gifts", order: 4, hidden: false,
         title: L("Aksesuar & Hediyelik", "Accessories & Gifts", "Аксессуары и подарки"),
         subtitle: L("Eve götürülecek küçük hatıralar", "Small keepsakes to take home", "Небольшие сувениры на память"),
-        desktop: null, mobile: null, spot: null, spotM: null,
+        desktop: PH.gifts, mobile: PH.giftsM,
+        spot: at(PH.overview, 0.83, 0.44), spotM: at(PH.overviewM, 0.8, 0.21),
       },
     ],
     products: [
@@ -164,7 +170,7 @@ function defaultShop() {
           ["80% cotton · 20% polyester", "Embroidered logo", "S · M · L · XL"],
           ["80% хлопок · 20% полиэстер", "Вышитый логотип", "S · M · L · XL"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.apparel, 0.63, 0.17), posM: at(PH.apparelM, 0.53, 0.17),
       },
       {
         id: "tshirt", zone: "apparel", order: 2, hidden: false, price: 750, image: "", art: "",
@@ -180,7 +186,7 @@ function defaultShop() {
           ["100% cotton", "Front print", "S · M · L · XL"],
           ["100% хлопок", "Принт спереди", "S · M · L · XL"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.apparel, 0.53, 0.4), posM: at(PH.apparelM, 0.4, 0.34),
       },
       {
         id: "cap", zone: "apparel", order: 3, hidden: false, price: 650, image: "", art: "",
@@ -196,7 +202,7 @@ function defaultShop() {
           ["One size · adjustable", "Embroidered logo", "Brass buckle"],
           ["Один размер · регулируется", "Вышитый логотип", "Латунная пряжка"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.apparel, 0.74, 0.53), posM: at(PH.apparelM, 0.78, 0.47),
       },
       /* ---------- Aksesuar & Hediyelik ---------- */
       {
@@ -213,7 +219,7 @@ function defaultShop() {
           ["Solid brass", "Laser engraved", "Comes with a gift pouch"],
           ["Цельная латунь", "Лазерная гравировка", "В подарочном мешочке"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.gifts, 0.42, 0.38), posM: at(PH.giftsM, 0.32, 0.33),
       },
       {
         id: "tote", zone: "gifts", order: 2, hidden: false, price: 390, image: "", art: "",
@@ -229,7 +235,7 @@ function defaultShop() {
           ["100% cotton canvas", "38 × 42 cm", "Single-colour print"],
           ["100% хлопковый канвас", "38 × 42 см", "Одноцветная печать"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.gifts, 0.53, 0.8), posM: at(PH.giftsM, 0.5, 0.64),
       },
       {
         id: "coasters", zone: "gifts", order: 3, hidden: false, price: 240, image: "", art: "",
@@ -245,7 +251,7 @@ function defaultShop() {
           ["6 pieces · Ø 10 cm", "Solid oak, natural oil finish", "Non-slip cork base"],
           ["6 шт. · Ø 10 см", "Массив дуба, натуральное масло", "Нескользящая пробковая основа"]
         ),
-        pos: null, posM: null,
+        pos: at(PH.gifts, 0.78, 0.45), posM: at(PH.giftsM, 0.73, 0.38),
       },
     ],
   };

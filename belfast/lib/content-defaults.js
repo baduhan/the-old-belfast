@@ -37,7 +37,7 @@ function defaultFranchise() {
   return {
     enabled: true,
     consentVersion: "2026-12",
-    images: { hero: "img/v2/venue-pano-1536.webp", heroMobile: "img/v2/reserve-bar-1536.webp", story: "img/v2/story-main-1536.webp", concept: "img/v2/gal-taps-1536.webp", vision: "img/v2/gal-booths-1536.webp" },
+    images: { home: "img/v2/fr-bar-1536.webp", homeMobile: "img/v2/fr-hall-1536.webp", hero: "img/v2/venue-pano-1536.webp", heroMobile: "img/v2/reserve-bar-1536.webp", story: "img/v2/story-main-1536.webp", concept: "img/v2/gal-taps-1536.webp", vision: "img/v2/gal-booths-1536.webp" },
     heroEyebrow: L("İş ortaklığı", "Partnership", "Партнёрство"),
     heroTitle1: L("Pub kültürünü", "Let's grow", "Давайте вместе"),
     heroTitle2: L("birlikte büyütelim.", "pub culture together.", "растить культуру паба."),

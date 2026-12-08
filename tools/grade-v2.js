@@ -27,6 +27,8 @@ const SITE = [
   { name: "gal-glasses", src: f("12.17.10"), crop: [180, 0, 640, 480] },           // 4:3 bar + kadehler
   { name: "reserve-bar", src: f("12.20.00"), crop: [0, 180, 576, 768] },            // 3:4 bar boyunca
   { name: "counter-tools", src: f("12.17.08"), crop: [150, 170, 640, 300] },        // jigger + tinler
+  { name: "fr-bar", src: f("12.17.10"), crop: [130, 0, 894, 503] },                  // franchise: barın tamamı (16:9)
+  { name: "fr-hall", src: f("12.19.33 (1)"), crop: [0, 64, 576, 720] },             // franchise: salon koridoru (4:5 dikey)
 ];
 /* Shop: koordinat uzayı (catalog.ts) korunur; yalnızca aynı en-boy oranıyla, en çok 1,5× */
 const SHOP = [
@@ -36,7 +38,15 @@ const SHOP = [
   { name: "m-overview", src: f("12.20.00"), crop: [0, 0, 576, 1024] },
   { name: "m-bar", src: f("12.20.00 (1)"), crop: [0, 0, 576, 1024] },
   { name: "m-vip", src: f("12.19.33 (2)"), crop: [0, 0, 576, 1024] },
+  // Giyim: forma duvarı + localar (masaüstü yatay, mobil ayrı 4:5 dikey kare — forma ortada)
+  { name: "apparel", src: f("12.19.35"), crop: [0, 30, 800, 450] },
+  { name: "m-apparel", src: f("12.19.35"), crop: [250, 0, 461, 576] },
+  // Aksesuar & Hediyelik: asılı kupa sırası
+  { name: "gifts", src: f("12.17.11"), crop: [190, 0, 834, 469] },
+  { name: "m-gifts", src: f("12.17.11"), crop: [400, 0, 461, 576] },
 ];
+/* İsteğe bağlı: yalnızca adı verilen işler (ör. node tools/grade-v2.js apparel m-apparel) */
+const ONLY = process.argv.slice(2);
 
 /* ---------- Piksel düzeyinde işlem (0–1 aralığında) ---------- */
 function rgbToHsv(r, g, b) {
@@ -124,6 +134,7 @@ async function render(job, width) {
   fs.mkdirSync(OUT_SITE, { recursive: true });
   fs.mkdirSync(OUT_SHOP, { recursive: true });
   for (const job of SITE) {
+    if (ONLY.length && !ONLY.includes(job.name)) continue;
     for (const t of TIERS) {
       const img = await render(job, t);
       const base = path.join(OUT_SITE, `${job.name}-${t}`);
@@ -133,6 +144,7 @@ async function render(job, width) {
     console.log("site ", job.name);
   }
   for (const job of SHOP) {
+    if (ONLY.length && !ONLY.includes(job.name)) continue;
     const img = await render(job, 2048);
     await img.webp({ quality: 82, effort: 5 }).toFile(path.join(OUT_SHOP, `${job.name}.webp`));
     console.log("shop ", job.name);

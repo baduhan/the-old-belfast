@@ -450,10 +450,12 @@ export default function Home() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -16 }}
                 transition={ui}
-                className="group flex h-11 items-center gap-2.5 rounded-full border border-brass/35 bg-black/55 pl-1.5 pr-4 text-sm font-medium text-cream backdrop-blur-md transition hover:border-brass-light hover:bg-black/75 md:h-12 md:pr-5"
+                aria-label={t("back")}
+                className="group flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full border border-brass/35 bg-black/55 pl-1.5 pr-1.5 text-sm font-medium text-cream backdrop-blur-md transition hover:border-brass-light hover:bg-black/75 sm:pr-4 md:h-12 md:pr-5"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-brass-light/15 text-brass-light transition group-hover:-translate-x-0.5">←</span>
-                {t("back")}
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-brass-light/15 text-brass-light transition group-hover:-translate-x-0.5" aria-hidden="true">←</span>
+                {/* Telefonda dil seçici ve sepetle yan yana sığsın diye yalnızca ok */}
+                <span className="hidden sm:inline">{t("back")}</span>
               </motion.button>
             ) : (
               <motion.a

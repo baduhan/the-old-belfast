@@ -232,7 +232,17 @@
       const img = ph ? pic(ph.src, tx(l.name), "(max-width: 680px) 78vw, 30vw") : `<div class="loc-ph" aria-hidden="true"><span>${esc((l.city || tx(l.name)).split(/[·,\s]/)[0])}</span><small>The Old Belfast</small></div>`;
       return `<li><a href="/lokasyonlar/${encodeURIComponent(l.slug)}?lang=${lang}">${img}<span class="home-loc-cap"><small>${esc([l.city, l.country].filter(Boolean).join(" · "))}</small><strong>${esc(tx(l.name))}</strong></span></a></li>`;
     }).join("");
-    $("#buyuyun").hidden = S.franchise?.enabled === false;
+    // Franchise bölümü
+    const F = S.franchise;
+    $("#franchise").hidden = !F || F.enabled === false;
+    if (F) {
+      const im = F.images || {};
+      const d = im.home || im.hero, m = im.homeMobile || null;
+      $("#frhMedia").innerHTML = d ? pic(d, "The Old Belfast", "100vw", false, m) : "";
+      $("#frhLead").textContent = tx(F.heroLead);
+      $("#frhNote").textContent = tx(F.visionNote);
+      $("#frhPillars").innerHTML = (F.concept || []).slice(0, 3).map((c, i) => `<li class="reveal"><span class="frh-n">${["I", "II", "III"][i]}</span><h3>${esc(tx(c.title))}</h3><p>${esc(tx(c.text))}</p></li>`).join("");
+    }
   }
 
   function renderEvents() {

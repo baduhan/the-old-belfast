@@ -4760,8 +4760,8 @@
           "h": 2048
         },
         "spot": {
-          "x": 0.4565,
-          "y": 0.8,
+          "x": 0.47,
+          "y": 0.7,
           "src": "shop/photos/v2/overview.webp"
         },
         "spotM": {
@@ -4819,10 +4819,26 @@
           "en": "Wear the pub",
           "ru": "Паб, который можно надеть"
         },
-        "desktop": null,
-        "mobile": null,
-        "spot": null,
-        "spotM": null
+        "desktop": {
+          "src": "shop/photos/v2/apparel.webp",
+          "w": 1200,
+          "h": 675
+        },
+        "mobile": {
+          "src": "shop/photos/v2/m-apparel.webp",
+          "w": 692,
+          "h": 865
+        },
+        "spot": {
+          "x": 0.728,
+          "y": 0.54,
+          "src": "shop/photos/v2/overview.webp"
+        },
+        "spotM": {
+          "x": 0.5,
+          "y": 0.27,
+          "src": "shop/photos/v2/m-overview.webp"
+        }
       },
       {
         "id": "gifts",
@@ -4838,10 +4854,26 @@
           "en": "Small keepsakes to take home",
           "ru": "Небольшие сувениры на память"
         },
-        "desktop": null,
-        "mobile": null,
-        "spot": null,
-        "spotM": null
+        "desktop": {
+          "src": "shop/photos/v2/gifts.webp",
+          "w": 1251,
+          "h": 704
+        },
+        "mobile": {
+          "src": "shop/photos/v2/m-gifts.webp",
+          "w": 692,
+          "h": 865
+        },
+        "spot": {
+          "x": 0.83,
+          "y": 0.44,
+          "src": "shop/photos/v2/overview.webp"
+        },
+        "spotM": {
+          "x": 0.8,
+          "y": 0.21,
+          "src": "shop/photos/v2/m-overview.webp"
+        }
       }
     ],
     "products": [
@@ -5194,8 +5226,16 @@
             "S · M · L · XL"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.63,
+          "y": 0.17,
+          "src": "shop/photos/v2/apparel.webp"
+        },
+        "posM": {
+          "x": 0.53,
+          "y": 0.17,
+          "src": "shop/photos/v2/m-apparel.webp"
+        }
       },
       {
         "id": "tshirt",
@@ -5237,8 +5277,16 @@
             "S · M · L · XL"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.53,
+          "y": 0.4,
+          "src": "shop/photos/v2/apparel.webp"
+        },
+        "posM": {
+          "x": 0.4,
+          "y": 0.34,
+          "src": "shop/photos/v2/m-apparel.webp"
+        }
       },
       {
         "id": "cap",
@@ -5280,8 +5328,16 @@
             "Латунная пряжка"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.74,
+          "y": 0.53,
+          "src": "shop/photos/v2/apparel.webp"
+        },
+        "posM": {
+          "x": 0.78,
+          "y": 0.47,
+          "src": "shop/photos/v2/m-apparel.webp"
+        }
       },
       {
         "id": "keychain",
@@ -5323,8 +5379,16 @@
             "В подарочном мешочке"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.42,
+          "y": 0.38,
+          "src": "shop/photos/v2/gifts.webp"
+        },
+        "posM": {
+          "x": 0.32,
+          "y": 0.33,
+          "src": "shop/photos/v2/m-gifts.webp"
+        }
       },
       {
         "id": "tote",
@@ -5366,8 +5430,16 @@
             "Одноцветная печать"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.53,
+          "y": 0.8,
+          "src": "shop/photos/v2/gifts.webp"
+        },
+        "posM": {
+          "x": 0.5,
+          "y": 0.64,
+          "src": "shop/photos/v2/m-gifts.webp"
+        }
       },
       {
         "id": "coasters",
@@ -5409,8 +5481,16 @@
             "Нескользящая пробковая основа"
           ]
         },
-        "pos": null,
-        "posM": null
+        "pos": {
+          "x": 0.78,
+          "y": 0.45,
+          "src": "shop/photos/v2/gifts.webp"
+        },
+        "posM": {
+          "x": 0.73,
+          "y": 0.38,
+          "src": "shop/photos/v2/m-gifts.webp"
+        }
       }
     ]
   },

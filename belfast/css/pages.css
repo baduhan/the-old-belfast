@@ -188,17 +188,37 @@
 .home-loc-cap { position: absolute; left: 22px; right: 22px; bottom: 22px; z-index: 1; display: grid; gap: 8px; }
 .home-loc-cap small { font: 700 .6rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-2); }
 .home-loc-cap strong { font: 500 clamp(1.6rem, 2.4vw, 2.1rem)/1.05 var(--serif); color: var(--cream); }
-.grow { position: relative; padding-block: clamp(70px, 9vw, 130px); overflow: hidden; background: var(--green); border-block: 1px solid var(--line); }
-.grow::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 120% at 85% 50%, rgba(214, 145, 63, .16), transparent 70%); pointer-events: none; }
-.grow-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px clamp(40px, 6vw, 100px); align-items: end; }
-.grow h2 em { display: block; }
-.grow p:not(.label) { margin: 0 0 26px; max-width: 42ch; }
+/* Franchise — ana sayfa sinematik bölümü: tam genişlik gerçek mekân karesi + başlık, altında 3 madde ve çağrı */
+.frh { position: relative; padding: 0 0 clamp(70px, 9vw, 130px); background: var(--green); border-top: 1px solid var(--line); overflow: hidden; }
+.frh-stage { position: relative; height: clamp(560px, 82vh, 860px); overflow: hidden; }
+.frh-media { position: absolute; inset: 0; margin: 0; background: var(--panel); }
+.frh-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.frh-veil { position: absolute; inset: 0; pointer-events: none; background:
+  linear-gradient(90deg, rgba(8, 10, 8, .78) 0%, rgba(8, 10, 8, .5) calc(50% - 160px), rgba(8, 10, 8, .08) calc(50% + 200px), rgba(8, 10, 8, 0) 100%),
+  linear-gradient(0deg, var(--green) 0%, rgba(17, 33, 26, .7) 14%, rgba(17, 33, 26, 0) 46%),
+  linear-gradient(180deg, var(--bg) 0%, rgba(13, 15, 12, 0) 16%); }
+.frh-copy { position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 80px); }
+.frh-copy .label { color: var(--gold-2); text-shadow: 0 1px 10px rgba(0, 0, 0, .9); }
+.frh-copy .label .num { color: var(--gold-2); }
+.frh-copy h2 { font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: .92; letter-spacing: -.02em; max-width: 16ch; text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+.frh-copy h2 em { display: block; padding-left: .5em; }
+.frh-lead { max-width: 42ch; margin: 24px 0 0; font-size: clamp(1rem, 1.25vw, 1.12rem); color: var(--cream); text-shadow: 0 1px 12px rgba(0, 0, 0, .75); }
+.frh-body { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: end; margin-top: clamp(30px, 4vw, 56px); }
+.frh-pillars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 40px); }
+.frh-pillars li { padding-top: 20px; border-top: 1px solid var(--line-strong); }
+.frh-n { display: block; margin-bottom: 14px; font: italic 500 1.15rem/1 var(--serif); color: var(--gold); }
+.frh-pillars h3 { font-size: clamp(1.45rem, 2vw, 1.9rem); margin-bottom: 10px; }
+.frh-pillars p { margin: 0; font-size: .95rem; color: var(--text); }
+.frh-cta { display: grid; gap: 10px; }
+.frh-cta .btn { width: 100%; }
+.frh-note { margin: 8px 0 0; font-size: .8rem; line-height: 1.6; color: var(--muted); }
 
 /* ---------- Duyarlı ---------- */
 @media (max-width: 900px) {
   .loc-card, .loc-card.flip { grid-template-columns: 1fr; }
   .loc-card.flip .loc-photo { order: 0; }
-  .ld-grid, .fr-split, .fr-split.flip, .fr-form-grid, .grow-inner { grid-template-columns: 1fr; }
+  .ld-grid, .fr-split, .fr-split.flip, .fr-form-grid, .frh-body { grid-template-columns: 1fr; }
+  .frh-pillars { grid-template-columns: 1fr; }
   .fr-split.flip .fr-photo { order: 0; }
   .fr-form-intro { position: static; }
   .fr-pillars { grid-template-columns: 1fr; }
@@ -226,5 +246,9 @@
   .home-loc-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }
   .home-loc-list::-webkit-scrollbar { display: none; }
   .home-loc-list li { scroll-snap-align: start; }
-  .grow .btn { width: 100%; }
+  /* Mobil: ayrı dikey kare (fr-hall), başlık karenin altına doğru */
+  .frh-stage { height: auto; aspect-ratio: 4 / 5; max-height: 88svh; min-height: 480px; }
+  .frh-copy { bottom: 24px; }
+  .frh-copy h2 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); }
+  .frh-lead { margin-top: 16px; }
 }
