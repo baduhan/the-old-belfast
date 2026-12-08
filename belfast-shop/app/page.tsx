@@ -5,12 +5,15 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Hotspot from "@/components/Hotspot";
 import ProductPanel from "@/components/ProductPanel";
 import CartDrawer from "@/components/CartDrawer";
-import { OVERVIEW, OVERVIEW_M, PRODUCTS, ZONES, type Product, type Shot, type ZoneId } from "@/lib/catalog";
+import ProductImage from "@/components/ProductImage";
+import { useLang, type TFn } from "@/lib/i18n";
+import { asset, fetchShop, formatPrice, fresh, LANGS, tx, type Lang, type Photo, type Product, type ShopData, type Zone } from "@/lib/shop";
 
 const CAMERA = { duration: 1.5, ease: [0.65, 0, 0.25, 1] as const };
-/** Ana tanıtım sitesi — yayında gerçek alan adıyla değiştirin (.env: NEXT_PUBLIC_SITE_URL) */
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "/";
+/** Ana tanıtım sitesi (.env: NEXT_PUBLIC_SITE_URL) */
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "/").replace(/\/$/, "");
 const ui = { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const };
+const CART_KEY = "belfast_shop_cart";
 
 type Vp = { w: number; h: number };
 
@@ -25,17 +28,19 @@ function useViewport() {
   return vp;
 }
 
-/** Fotoğrafı ekranı tamamen dolduracak boyuta getirir (object-fit: cover gibi). */
-function cover(vp: Vp, shot: Shot) {
-  const cw = Math.max(vp.w, (vp.h * shot.w) / shot.h);
-  return { cw, ch: (cw * shot.h) / shot.w };
+/** Fotoğrafı ekranı tamamen dolduracak boyuta getirir (object-fit: cover gibi, oran korunur). */
+function cover(vp: Vp, ph: Photo) {
+  const cw = Math.max(vp.w, (vp.h * ph.w) / ph.h);
+  return { cw, ch: (cw * ph.h) / ph.w };
 }
 
-/** Fotoğraf üstü atmosfer: sıcak ton + vinyet + hafif ışık hüzmesi */
+/** Dikey telefon ekranı mı? Dikeyde yalnızca admin'den yüklenen dikey fotoğraflar kullanılır. */
+const isPortrait = (vp: Vp) => vp.w < 768 && vp.h > vp.w;
+
+/** Fotoğraf üstü atmosfer: sıcak ton + vinyet */
 function Atmosphere({ strong = false }: { strong?: boolean }) {
   return (
     <>
-      {/* Sıcak ton — mix-blend yerine düz katman (mobilde çok daha hızlı) */}
       <div className="pointer-events-none absolute inset-0 bg-[#2a1405]" style={{ opacity: strong ? 0.22 : 0.16 }} />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_35%,rgba(5,3,2,.78)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/55 to-transparent" />
@@ -44,53 +49,109 @@ function Atmosphere({ strong = false }: { strong?: boolean }) {
   );
 }
 
-/** Dikey telefon ekranı mı? (Dikeyde telefona özel dikey kareler kullanılır.) */
-const isPortrait = (vp: Vp) => vp.w < 768 && vp.h > vp.w;
+/** Ekranda üst/alt arayüzün kapladığı pay (noktalar bu alanların altında kalmasın) */
+const SAFE = (portrait: boolean) => ({ side: portrait ? 30 : 48, top: portrait ? 104 : 120, bottom: portrait ? 240 : 250 });
 
-/** Ekran yönüne göre bölge geometrisi */
-function geo(id: ZoneId, portrait: boolean) {
-  const z = ZONES[id];
-  if (portrait) return z.m;
-  return { rect: z.rect, focus: z.focus, zoom: z.zoom, shot: z.shot, label: { x: z.rect.x + z.rect.w / 2, y: z.rect.y + z.rect.h / 2 } };
+/** Noktaları birbirinden en az `gap` px uzakta ve sınırlar içinde tutar */
+function relax(pts: { id: string; x: number; y: number }[], b: { x0: number; x1: number; y0: number; y1: number }, gap: number) {
+  const p = pts.map((q) => ({ ...q }));
+  const cl = (q: { x: number; y: number }) => {
+    q.x = Math.min(b.x1, Math.max(b.x0, q.x));
+    q.y = Math.min(b.y1, Math.max(b.y0, q.y));
+  };
+  p.forEach(cl);
+  for (let it = 0; it < 80; it++) {
+    let moved = false;
+    for (let i = 0; i < p.length; i++)
+      for (let j = i + 1; j < p.length; j++) {
+        let dx = p[j].x - p[i].x, dy = p[j].y - p[i].y;
+        let d = Math.hypot(dx, dy);
+        if (d >= gap) continue;
+        if (d < 0.01) { dx = 1; dy = (j - i) * 0.3; d = Math.hypot(dx, dy); }
+        const push = (gap - d) / 2 + 0.5;
+        p[i].x -= (dx / d) * push; p[i].y -= (dy / d) * push;
+        p[j].x += (dx / d) * push; p[j].y += (dy / d) * push;
+        moved = true;
+      }
+    p.forEach(cl);
+    if (!moved) break;
+  }
+  return Object.fromEntries(p.map((q) => [q.id, q]));
 }
 
 function CloseUp({
   zone,
+  photo,
+  products,
   vp,
   selectedId,
+  lang,
+  t,
   onSelect,
 }: {
-  zone: ZoneId;
+  zone: Zone;
+  photo: Photo;
+  products: Product[];
   vp: Vp;
   selectedId?: string;
+  lang: Lang;
+  t: TFn;
   onSelect: (p: Product) => void;
 }) {
-  const z = ZONES[zone];
   const portrait = isPortrait(vp);
-  const shot = portrait ? z.m.shot : z.shot;
-  const pos = (p: Product) => (portrait ? p.atM : p.at);
-  const { cw, ch } = cover(vp, shot);
-  const items = PRODUCTS.filter((p) => p.zone === zone);
-  const limit = Math.max(0, (cw - vp.w) / 2);
-  // Ürün noktalarını çevreleyen kutunun ortasına hizala (ağırlık merkezi kenardaki ürünü dışarıda bırakabiliyor)
-  const xs = items.map((p) => pos(p).x);
-  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const startX = Math.max(-limit, Math.min(limit, -(cx / shot.w - 0.5) * cw));
-  const x = useMotionValue(startX);
-  const draggable = limit > 24 && !portrait;
+  const safe = SAFE(portrait);
+  const key = portrait ? "posM" : "pos";
+  const placed = products.filter((p) => fresh(p[key], photo));
+
+  const L = useMemo(() => {
+    const base = cover(vp, photo);
+    const fx = placed.map((p) => p[key]!.x), fy = placed.map((p) => p[key]!.y);
+    const bx0 = fx.length ? Math.min(...fx) : 0.5, bx1 = fx.length ? Math.max(...fx) : 0.5;
+    const by0 = fy.length ? Math.min(...fy) : 0.5, by1 = fy.length ? Math.max(...fy) : 0.5;
+    const availW = vp.w - safe.side * 2, availH = vp.h - safe.top - safe.bottom;
+    // Fotoğraf ekranı kaplar; noktalar arayüzün altında kalıyorsa kırpmak yerine azar azar küçültülür
+    // (kenarda koyu boşluk kalabilir, fotoğraf asla bozulmaz)
+    const fit = (k: number) => {
+      const cw = base.cw * k, ch = base.ch * k;
+      const left = (vp.w - cw) / 2, top = (vp.h - ch) / 2;
+      const limX = Math.abs(cw - vp.w) / 2, limY = Math.abs(ch - vp.h) / 2;
+      const cx = ((bx0 + bx1) / 2) * cw, cy = ((by0 + by1) / 2) * ch;
+      const sx = Math.max(-limX, Math.min(limX, vp.w / 2 - left - cx));
+      const sy = Math.max(-limY, Math.min(limY, safe.top + availH / 2 - top - cy));
+      const ox = left + sx, oy = top + sy;
+      const ok = fx.every((x, i) => {
+        const X = ox + x * cw, Y = oy + fy[i] * ch;
+        return X >= safe.side && X <= vp.w - safe.side && Y >= safe.top && Y <= vp.h - safe.bottom;
+      });
+      return { cw, ch, left, top, sx, sy, ox, oy, ok, limX: Math.max(0, (cw - vp.w) / 2) };
+    };
+    let f = fit(1);
+    for (let k = 0.975; !f.ok && k >= 0.55; k -= 0.025) f = fit(k);
+    const { cw, ch, left, top, sx, sy, ox, oy, limX } = f;
+    const b = {
+      x0: Math.max(22, safe.side - ox), x1: Math.min(cw - 22, vp.w - safe.side - ox),
+      y0: Math.max(22, safe.top - oy), y1: Math.min(ch - 22, vp.h - safe.bottom - oy),
+    };
+    const dots = relax(placed.map((p) => ({ id: p.id, x: p[key]!.x * cw, y: p[key]!.y * ch })), b, portrait ? 48 : 40);
+    return { cw, ch, left, top, sx, sy, limX, dots };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [vp.w, vp.h, photo.src, placed.map((p) => p.id + p[key]!.x + p[key]!.y).join()]);
+
+  const x = useMotionValue(L.sx);
+  const draggable = L.limX > 24 && !portrait;
 
   return (
     <motion.div
-      className="absolute inset-0 z-[5] overflow-clip"
+      className="absolute inset-0 z-[5] overflow-clip bg-ink"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 0.8, duration: 0.9 } }}
       exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
       <motion.div
         className={`absolute will-change-transform ${draggable ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
-        style={{ width: cw, height: ch, left: (vp.w - cw) / 2, top: (vp.h - ch) / 2, x }}
+        style={{ width: L.cw, height: L.ch, left: L.left, top: L.top, x, y: L.sy }}
         drag={draggable ? "x" : false}
-        dragConstraints={{ left: -limit, right: limit }}
+        dragConstraints={{ left: -L.limX, right: L.limX }}
         dragElastic={0.08}
         dragMomentum={false}
         initial={{ scale: 1.15 }}
@@ -98,39 +159,149 @@ function CloseUp({
         exit={{ scale: 1.05, transition: { duration: 0.6 } }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shot.src} alt={`${z.label} yakın plan`} draggable={false} className="h-full w-full select-none object-cover" />
+        <img src={asset(photo.src)} alt={tx(zone.title, lang)} draggable={false} className="h-full w-full select-none object-cover" />
         <Atmosphere strong />
-        {items.map((p, i) => (
-          <Hotspot key={p.id} product={p} shot={shot} at={pos(p)} index={i} active={selectedId === p.id} onSelect={onSelect} />
+        {placed.map((p, i) => (
+          <Hotspot key={p.id} product={p} left={L.dots[p.id].x} top={L.dots[p.id].y} index={i} active={selectedId === p.id} lang={lang} t={t} onSelect={onSelect} />
         ))}
       </motion.div>
     </motion.div>
   );
 }
 
+/** Fotoğrafı olmayan bölüm: ürünler düzenli bir vitrin olarak listelenir */
+function ZoneList({ zone, products, lang, t, onSelect }: { zone: Zone; products: Product[]; lang: Lang; t: TFn; onSelect: (p: Product) => void }) {
+  return (
+    <motion.div
+      className="absolute inset-0 z-[6] overflow-y-auto bg-[radial-gradient(ellipse_at_top,#2a1a0c_0%,#0a0705_70%)]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.6 } }}
+      exit={{ opacity: 0, transition: { duration: 0.4 } }}
+    >
+      <div className="mx-auto max-w-6xl px-5 pb-40 pt-28 md:px-10 md:pt-36">
+        <p className="mb-2 text-[11px] font-medium uppercase tracking-[.3em] text-brass">{tx(zone.subtitle, lang)}</p>
+        <h2 className="font-serif text-4xl font-semibold leading-none text-cream md:text-6xl">{tx(zone.title, lang)}</h2>
+        <p className="mt-3 text-sm text-cream/60">{t("count", { n: products.length })}</p>
+        {products.length === 0 ? (
+          <p className="mt-10 border border-dashed border-brass/25 p-10 text-center text-cream/60">{t("emptyZone")}</p>
+        ) : (
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            {products.map((p) => (
+              <li key={p.id}>
+                <button onClick={() => onSelect(p)} data-card={p.id} className="group block w-full text-left">
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-brass/15 bg-[radial-gradient(circle_at_50%_35%,#3a2410_0%,#160d07_70%)] transition group-hover:border-brass/50">
+                    <ProductImage product={p} t={t} alt={tx(p.name, lang)} />
+                  </span>
+                  <span className="mt-3 block font-serif text-lg font-semibold leading-tight text-cream md:text-xl">{tx(p.name, lang)}</span>
+                  {tx(p.subtitle, lang) && <span className="mt-0.5 block text-xs text-cream/55">{tx(p.subtitle, lang)}</span>}
+                  <span className="mt-1.5 block text-sm font-semibold text-brass-light">{formatPrice(p.price, lang)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
+function LangSwitch({ lang, setLang, t }: { lang: Lang; setLang: (l: Lang) => void; t: TFn }) {
+  return (
+    <div role="group" aria-label={t("language")} className="flex h-11 items-center rounded-full border border-brass/35 bg-black/55 p-1 backdrop-blur-md">
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          lang={l}
+          className={`h-9 min-w-9 rounded-full px-2 text-[11px] font-bold uppercase tracking-wider transition ${lang === l ? "bg-brass-light text-ink" : "text-cream/70 hover:text-cream"}`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   const vp = useViewport();
-  const [zone, setZone] = useState<ZoneId | null>(null);
+  const { lang, setLang, t } = useLang();
+  const [data, setData] = useState<ShopData | null>(null);
+  const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
+  const [zoneId, setZoneId] = useState<string | null>(null);
   const [selected, setSelected] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<Record<string, number>>({});
+  const [cartReady, setCartReady] = useState(false);
+  const [removed, setRemoved] = useState(0);
   const [bump, setBump] = useState(0);
-  const [hoverZone, setHoverZone] = useState<ZoneId | null>(null);
+  const [hoverZone, setHoverZone] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
 
-  const portrait = vp ? isPortrait(vp) : false;
-  const OV = portrait ? OVERVIEW_M : OVERVIEW;
-  const stage = useMemo(() => (vp ? cover(vp, OV) : null), [vp, OV]);
+  /* Veri: her açılışta sunucudan (eski veri sessizce gösterilmez) */
+  const load = useCallback(() => {
+    setStatus("loading");
+    const ac = new AbortController();
+    fetchShop(ac.signal)
+      .then((d) => { setData(d); setStatus("ready"); })
+      .catch((e) => { if (e?.name !== "AbortError") setStatus("error"); });
+    return ac;
+  }, []);
+  useEffect(() => {
+    const ac = load();
+    return () => ac.abort();
+  }, [load]);
 
-  /* Kamera: genel fotoğrafta seçili bölgeye ölçek + öteleme */
+  const zones = useMemo(() => (data ? data.zones.slice().sort((a, b) => a.order - b.order) : []), [data]);
+  const products = useMemo(() => (data ? data.products.slice().sort((a, b) => a.order - b.order) : []), [data]);
+  const zone = zones.find((z) => z.id === zoneId) || null;
+  const zoneProducts = zone ? products.filter((p) => p.zone === zone.id) : [];
+
+  /* Sepet: bu cihazda saklanır; satıştan kalkan ürünler çıkarılır */
+  useEffect(() => {
+    if (!data || cartReady) return;
+    let saved: Record<string, number> = {};
+    try { saved = JSON.parse(localStorage.getItem(CART_KEY) || "{}") || {}; } catch {}
+    const ids = new Set(data.products.map((p) => p.id));
+    const next: Record<string, number> = {};
+    let drop = 0;
+    for (const [id, q] of Object.entries(saved)) {
+      const n = Math.min(99, Math.floor(+q));
+      if (!(n > 0)) continue;
+      if (ids.has(id)) next[id] = n; else drop++;
+    }
+    setCart(next);
+    setRemoved(drop);
+    setCartReady(true);
+  }, [data, cartReady]);
+  useEffect(() => {
+    if (!cartReady) return;
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
+  }, [cart, cartReady]);
+
+  const portrait = vp ? isPortrait(vp) : false;
+  /* Dikey ekranda yalnızca dikey fotoğraf; masaüstü fotoğrafı telefonda zorla kırpılmaz */
+  const OV = data ? (portrait ? data.overview.mobile : data.overview.desktop) : null;
+  const stage = useMemo(() => (vp && OV ? cover(vp, OV) : null), [vp, OV]);
+  const zonePhoto = (z: Zone) => (portrait ? z.mobile : z.desktop);
+  const spotOf = (z: Zone) => {
+    const s = portrait ? z.spotM : z.spot;
+    return fresh(s, OV) ? s : null;
+  };
+
+  useEffect(() => { if (data && !OV) setLoaded(true); }, [data, OV]);
+
+  /* Kamera: genel fotoğrafta seçili bölüme yakınlaş */
   const camera = useMemo(() => {
-    if (!vp || !stage || !zone) return { x: 0, y: 0, scale: 1 };
-    const g = geo(zone, portrait);
-    const s = portrait ? g.zoom : Math.max(1, (vp.w / stage.cw) * g.zoom);
+    if (!vp || !stage || !zone || !OV) return { x: 0, y: 0, scale: 1 };
+    const s0 = spotOf(zone);
+    if (!s0) return { x: 0, y: 0, scale: 1.06 };
+    const s = portrait ? 1.8 : Math.max(1, (vp.w / stage.cw) * 2.3);
     const clamp = (v: number, lim: number) => Math.max(-lim, Math.min(lim, v));
-    const x = clamp(-s * (g.focus.x / OV.w - 0.5) * stage.cw, (s * stage.cw - vp.w) / 2);
-    const y = clamp(-s * (g.focus.y / OV.h - 0.5) * stage.ch, (s * stage.ch - vp.h) / 2);
+    const x = clamp(-s * (s0.x - 0.5) * stage.cw, (s * stage.cw - vp.w) / 2);
+    const y = clamp(-s * (s0.y - 0.5) * stage.ch, (s * stage.ch - vp.h) / 2);
     return { x, y, scale: s };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vp, stage, zone, portrait, OV]);
 
   /* Genel görünümde hafif fare paralaksı */
@@ -140,40 +311,41 @@ export default function Home() {
   const py = useSpring(my, { stiffness: 40, damping: 18 });
   useEffect(() => {
     const on = (e: PointerEvent) => {
-      if (zone || e.pointerType !== "mouse") return;
+      if (zoneId || e.pointerType !== "mouse") return;
       mx.set((e.clientX / window.innerWidth - 0.5) * -18);
       my.set((e.clientY / window.innerHeight - 0.5) * -10);
     };
     window.addEventListener("pointermove", on);
     return () => window.removeEventListener("pointermove", on);
-  }, [zone, mx, my]);
+  }, [zoneId, mx, my]);
   useEffect(() => {
-    if (zone) { mx.set(0); my.set(0); }
-  }, [zone, mx, my]);
+    if (zoneId) { mx.set(0); my.set(0); }
+  }, [zoneId, mx, my]);
 
   /* Yakın plan fotoğrafları önceden yükle */
   useEffect(() => {
-    Object.values(ZONES).forEach((z) => { const i = new Image(); i.src = (portrait ? z.m.shot : z.shot).src; });
-  }, [portrait]);
+    zones.forEach((z) => { const p = portrait ? z.mobile : z.desktop; if (p) { const i = new Image(); i.src = asset(p.src); } });
+  }, [zones, portrait]);
 
   const goBack = useCallback(() => {
     setSelected(null);
-    setZone(null);
+    setZoneId(null);
   }, []);
+  const openZone = (id: string) => { setSelected(null); setZoneId(id); };
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       if (cartOpen) setCartOpen(false);
       else if (selected) setSelected(null);
-      else if (zone) goBack();
+      else if (zoneId) goBack();
     };
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
-  }, [cartOpen, selected, zone, goBack]);
+  }, [cartOpen, selected, zoneId, goBack]);
 
   const addToCart = (p: Product, qty: number) => {
-    setCart((c) => ({ ...c, [p.id]: (c[p.id] || 0) + qty }));
+    setCart((c) => ({ ...c, [p.id]: Math.min(99, (c[p.id] || 0) + qty) }));
     setBump((b) => b + 1);
   };
   const setQty = (id: string, q: number) =>
@@ -183,13 +355,18 @@ export default function Home() {
       else n[id] = q;
       return n;
     });
-  const count = Object.values(cart).reduce((a, b) => a + b, 0);
-  const zoneProducts = zone ? PRODUCTS.filter((p) => p.zone === zone) : [];
+  const count = Object.entries(cart).reduce((a, [id, q]) => a + (products.some((p) => p.id === id) ? q : 0), 0);
+
+  const zPhoto = zone ? zonePhoto(zone) : null;
+  const listMode = !!zone && !zPhoto;
+  const unplaced = zone && zPhoto ? zoneProducts.filter((p) => !fresh(portrait ? p.posM : p.pos, zPhoto)) : [];
+  const placedCount = zoneProducts.length - unplaced.length;
+  const selZone = selected ? zones.find((z) => z.id === selected.zone) : null;
 
   return (
     <main className="relative h-[100svh] w-full overflow-clip bg-ink">
-      {/* ===== GENEL SAHNE (salon fotoğrafı) ===== */}
-      {vp && stage && (
+      {/* ===== GENEL SAHNE ===== */}
+      {vp && stage && OV && (
         <motion.div className="absolute inset-0 overflow-clip" style={{ x: px, y: py }}>
           <motion.div
             className="absolute origin-center will-change-transform"
@@ -201,52 +378,46 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               key={OV.src}
-              src={OV.src}
-              alt="The Old Belfast ana salon"
+              src={asset(OV.src)}
+              alt="The Old Belfast"
               className="h-full w-full object-cover"
               onLoad={() => setLoaded(true)}
+              onError={() => setLoaded(true)}
               ref={(el) => { if (el?.complete) setLoaded(true); }}
             />
             <Atmosphere />
 
-            {/* Bölge seçiciler */}
+            {/* Bölüm işaretleri (admin'de ana sahnede yerleştirilen noktalar) */}
             <AnimatePresence>
-              {!zone &&
-                (Object.keys(ZONES) as ZoneId[]).map((id) => {
-                  const z = ZONES[id];
-                  const g = geo(id, portrait);
+              {!zoneId &&
+                zones.map((z) => {
+                  const s = spotOf(z);
+                  if (!s) return null;
+                  // Kenara yakın noktada etiket içeri doğru açılır (ekran dışına taşmasın); nokta hep işaretin üstünde
+                  const anchor = s.x < 0.36 ? "-translate-x-[20px]" : s.x > 0.64 ? "-translate-x-[calc(100%-20px)] flex-row-reverse !pl-4 !pr-2" : "-translate-x-1/2";
                   return (
                     <motion.button
-                      key={id}
-                      onClick={() => setZone(id)}
-                      onHoverStart={() => setHoverZone(id)}
+                      key={z.id}
+                      data-zone-spot={z.id}
+                      onClick={() => openZone(z.id)}
+                      onHoverStart={() => setHoverZone(z.id)}
                       onHoverEnd={() => setHoverZone(null)}
-                      onFocus={() => setHoverZone(id)}
+                      onFocus={() => setHoverZone(z.id)}
                       onBlur={() => setHoverZone(null)}
-                      aria-label={`${z.label} bölgesine yakınlaş`}
-                      className="group absolute rounded-[28px] outline-none"
-                      style={{
-                        left: `${(g.rect.x / OV.w) * 100}%`,
-                        top: `${(g.rect.y / OV.h) * 100}%`,
-                        width: `${(g.rect.w / OV.w) * 100}%`,
-                        height: `${(g.rect.h / OV.h) * 100}%`,
-                      }}
+                      aria-label={t("zoneAria", { z: tx(z.title, lang) })}
+                      className={`group absolute flex -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-brass/40 bg-black/65 py-2 pl-2 pr-4 text-sm font-medium text-cream outline-none backdrop-blur-md transition-colors duration-500 hover:border-brass-light hover:bg-black/85 focus-visible:border-brass-light ${anchor}`}
+                      style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%` }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0, transition: { duration: 0.3 } }}
                       transition={{ delay: 0.8, duration: 0.8 }}
                     >
-                      <span className="absolute inset-0 rounded-[28px] border border-brass-light/0 transition duration-500 group-hover:border-brass-light/50 group-hover:bg-brass-light/[.06] group-hover:shadow-[0_0_80px_-10px_rgba(236,210,154,.45),inset_0_0_80px_-20px_rgba(236,210,154,.35)] group-focus-visible:border-brass-light/60" />
-                      <span
-                        style={{ left: `${((g.label.x - g.rect.x) / g.rect.w) * 100}%`, top: `${((g.label.y - g.rect.y) / g.rect.h) * 100}%` }}
-                        className="absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-2.5 whitespace-nowrap rounded-full border border-brass/40 bg-black/65 py-2 pl-2 pr-4 text-sm font-medium text-cream backdrop-blur-md transition duration-500 group-hover:scale-105 group-hover:border-brass-light group-hover:bg-black/85">
-                        <span className="relative grid h-6 w-6 place-items-center">
-                          <span className="ring absolute inset-0 rounded-full border border-brass-light/70" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-brass-light shadow-glow" />
-                        </span>
-                        {z.label}
-                        <span className="text-brass-light transition group-hover:translate-x-0.5">→</span>
+                      <span className="relative grid h-6 w-6 place-items-center">
+                        <span className="ring absolute inset-0 rounded-full border border-brass-light/70" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-brass-light shadow-glow" />
                       </span>
+                      {tx(z.title, lang)}
+                      {s.x <= 0.64 && <span className="text-brass-light transition group-hover:translate-x-0.5">→</span>}
                     </motion.button>
                   );
                 })}
@@ -254,20 +425,24 @@ export default function Home() {
           </motion.div>
         </motion.div>
       )}
+      {/* Ana sahne fotoğrafı yoksa (ör. mobil dikey fotoğraf henüz yüklenmedi) sade zemin */}
+      {data && !OV && <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,#2a1a0c_0%,#0a0705_70%)]" />}
 
-      {/* Hover'da sahneyi hafif karart */}
-      <motion.div className="pointer-events-none absolute inset-0 bg-black" animate={{ opacity: hoverZone && !zone ? 0.15 : 0 }} transition={{ duration: 0.5 }} />
+      <motion.div className="pointer-events-none absolute inset-0 bg-black" animate={{ opacity: hoverZone && !zoneId ? 0.15 : 0 }} transition={{ duration: 0.5 }} />
 
-      {/* ===== YAKIN PLAN ===== */}
+      {/* ===== YAKIN PLAN / VİTRİN ===== */}
       <AnimatePresence>
-        {vp && zone && <CloseUp key={zone} zone={zone} vp={vp} selectedId={selected?.id} onSelect={setSelected} />}
+        {vp && zone && zPhoto && (
+          <CloseUp key={zone.id + zPhoto.src + (portrait ? "m" : "d")} zone={zone} photo={zPhoto} products={zoneProducts} vp={vp} selectedId={selected?.id} lang={lang} t={t} onSelect={setSelected} />
+        )}
+        {zone && listMode && <ZoneList key={zone.id + "-list"} zone={zone} products={zoneProducts} lang={lang} t={t} onSelect={setSelected} />}
       </AnimatePresence>
 
       {/* ===== ÜST ÇUBUK ===== */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-4 p-5 pt-[max(1.25rem,env(safe-area-inset-top))] md:p-7">
-        <div className="pointer-events-auto min-w-[48px]">
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4 pt-[max(1rem,env(safe-area-inset-top))] md:p-7">
+        <div className="pointer-events-auto min-w-0">
           <AnimatePresence mode="wait">
-            {zone ? (
+            {zoneId ? (
               <motion.button
                 key="back"
                 onClick={goBack}
@@ -275,122 +450,150 @@ export default function Home() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -16 }}
                 transition={ui}
-                className="group flex h-12 items-center gap-3 rounded-full border border-brass/35 bg-black/55 pl-2 pr-5 text-sm font-medium text-cream backdrop-blur-md transition hover:border-brass-light hover:bg-black/75"
+                className="group flex h-11 items-center gap-2.5 rounded-full border border-brass/35 bg-black/55 pl-1.5 pr-4 text-sm font-medium text-cream backdrop-blur-md transition hover:border-brass-light hover:bg-black/75 md:h-12 md:pr-5"
               >
                 <span className="grid h-8 w-8 place-items-center rounded-full bg-brass-light/15 text-brass-light transition group-hover:-translate-x-0.5">←</span>
-                Mekâna Geri Dön
+                {t("back")}
               </motion.button>
             ) : (
               <motion.a
                 key="brand"
-                href={SITE_URL}
-                title="Ana siteye dön"
+                href={`${SITE_URL}/?lang=${lang}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={ui}
                 className="group block leading-none"
               >
-                <p className="mb-1.5 text-[10px] uppercase tracking-[.3em] text-cream/50 transition group-hover:text-brass-light">← Ana site</p>
-                <p className="font-serif text-2xl font-semibold text-cream md:text-[28px]">The Old Belfast</p>
-                <p className="mt-1.5 text-[10px] uppercase tracking-[.3em] text-brass">Irish Pub · Shop</p>
+                <p className="mb-1.5 text-[10px] uppercase tracking-[.3em] text-cream/50 transition group-hover:text-brass-light">{t("siteBack")}</p>
+                <p className="whitespace-nowrap font-serif text-[22px] font-semibold text-cream md:text-[28px]">The Old Belfast</p>
+                <p className="mt-1.5 text-[10px] uppercase tracking-[.3em] text-brass">{t("shopTag")}</p>
               </motion.a>
             )}
           </AnimatePresence>
         </div>
 
-        <motion.button
-          key={bump}
-          onClick={() => setCartOpen(true)}
-          aria-label={`Sepet, ${count} ürün`}
-          animate={bump ? { scale: [1, 1.18, 1] } : undefined}
-          transition={{ duration: 0.45 }}
-          className="pointer-events-auto relative grid h-12 w-12 place-items-center rounded-full border border-brass/35 bg-black/55 backdrop-blur-md transition hover:border-brass-light"
-        >
-          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-cream" strokeWidth={1.6}>
-            <path d="M6 7h12l-1 13H7L6 7Z" />
-            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-          </svg>
-          <AnimatePresence>
-            {count > 0 && (
-              <motion.span
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0 }}
-                className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brass-light px-1 text-[11px] font-bold text-ink"
-              >
-                {count}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </motion.button>
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
+          <LangSwitch lang={lang} setLang={setLang} t={t} />
+          <motion.button
+            key={bump}
+            onClick={() => setCartOpen(true)}
+            aria-label={t("cartAria", { n: count })}
+            data-cart-btn
+            animate={bump ? { scale: [1, 1.18, 1] } : undefined}
+            transition={{ duration: 0.45 }}
+            className="relative grid h-11 w-11 place-items-center rounded-full border border-brass/35 bg-black/55 backdrop-blur-md transition hover:border-brass-light md:h-12 md:w-12"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-cream" strokeWidth={1.6} aria-hidden="true">
+              <path d="M6 7h12l-1 13H7L6 7Z" />
+              <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+            </svg>
+            <AnimatePresence>
+              {count > 0 && (
+                <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brass-light px-1 text-[11px] font-bold text-ink">
+                  {count}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
       </header>
 
-      {/* ===== ALT METİN ===== */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-16 md:bg-none md:p-10">
-        <AnimatePresence mode="wait">
-          {!zone ? (
-            <motion.div
-              key="intro"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0, transition: { ...ui, delay: 0.9 } }}
-              exit={{ opacity: 0, y: 24, transition: { duration: 0.35 } }}
-              className="flex flex-col items-start gap-5 md:flex-row md:items-end md:justify-between"
-            >
-              <div>
-                <p className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.3em] text-brass">
-                  <span className="h-px w-7 bg-brass" /> Mekânı keşfedin
-                </p>
-                <h1 className="font-serif text-[2.6rem] font-semibold leading-[.95] text-cream sm:text-5xl md:text-7xl">
-                  Bir masaya <em className="text-brass-light">yaklaşın.</em>
-                </h1>
-                <p className="mt-3 max-w-md text-sm text-cream/70 md:text-base">
-                  Işıklı bölgelere dokunun, pub&apos;ın ürünlerini keşfedin.
-                </p>
-                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.22em] text-brass/80">Örnek ürünler · Shop prototipi</p>
-              </div>
-              <div className="pointer-events-auto grid w-full grid-cols-2 gap-3 md:flex md:w-auto">
-                {(Object.keys(ZONES) as ZoneId[]).map((id) => (
-                  <button
-                    key={id}
-                    onClick={() => setZone(id)}
-                    onMouseEnter={() => setHoverZone(id)}
-                    onMouseLeave={() => setHoverZone(null)}
-                    className="rounded-full border border-brass/40 bg-black/50 px-5 py-3 text-sm font-medium text-cream backdrop-blur-md transition hover:border-brass-light hover:bg-brass-light hover:text-ink"
-                  >
-                    {ZONES[id].label}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key={zone}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0, transition: { ...ui, delay: 1.4 } }}
-              exit={{ opacity: 0, y: 24, transition: { duration: 0.3 } }}
-            >
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-[.3em] text-brass">{ZONES[zone].subtitle}</p>
-              <h2 className="font-serif text-4xl font-semibold leading-none text-cream md:text-6xl">{ZONES[zone].label}</h2>
-              <p className="mt-3 flex items-center gap-2 text-sm text-cream/70">
-                <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-brass-light shadow-glow" />
-                {zoneProducts.length} ürün · parlayan noktalara dokunun
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {/* ===== ALT: metin + bölüm sekmeleri ===== */}
+      {status === "ready" && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/80 via-black/40 to-transparent pb-[calc(0.9rem+env(safe-area-inset-bottom))] pt-14 md:pb-8">
+          <div className="px-5 md:px-10">
+            <AnimatePresence mode="wait">
+              {!zone ? (
+                <motion.div key={"intro" + lang} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { ...ui, delay: 0.9 } }} exit={{ opacity: 0, y: 24, transition: { duration: 0.35 } }}>
+                  <p className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.3em] text-brass">
+                    <span className="h-px w-7 bg-brass" /> {t("eyebrow")}
+                  </p>
+                  <h1 className="font-serif text-[2.4rem] font-semibold leading-[.95] text-cream sm:text-5xl md:text-7xl">
+                    {t("title1")} <em className="text-brass-light">{t("title2")}</em>
+                  </h1>
+                  <p className="mt-3 max-w-md text-sm text-cream/70 md:text-base">{t("lead")}</p>
+                </motion.div>
+              ) : !listMode ? (
+                <motion.div key={zone.id + lang} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0, transition: { ...ui, delay: 1.2 } }} exit={{ opacity: 0, y: 24, transition: { duration: 0.3 } }}>
+                  <p className="mb-2 text-[11px] font-medium uppercase tracking-[.3em] text-brass">{tx(zone.subtitle, lang)}</p>
+                  <h2 className="font-serif text-4xl font-semibold leading-none text-cream md:text-6xl">{tx(zone.title, lang)}</h2>
+                  <p className="mt-3 flex items-center gap-2 text-sm text-cream/70">
+                    <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-brass-light shadow-glow" />
+                    {zoneProducts.length === 0 ? t("emptyZone") : placedCount ? t("tapDots", { n: zoneProducts.length }) : t("count", { n: zoneProducts.length })}
+                  </p>
+                  {unplaced.length > 0 && (
+                    <div className="pointer-events-auto mt-3 flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] uppercase tracking-[.2em] text-cream/50">{t("others")}:</span>
+                      {unplaced.map((p) => (
+                        <button key={p.id} data-other={p.id} onClick={() => setSelected(p)} className="rounded-full border border-brass/35 bg-black/50 px-3 py-1.5 text-xs text-cream backdrop-blur-md transition hover:border-brass-light">
+                          {tx(p.name, lang)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
+          </div>
 
-      {/* Açılış perdesi */}
+          {/* Bölüm sekmeleri — tüm bölümler hem masaüstünde hem mobilde */}
+          <nav aria-label={t("zones")} className="pointer-events-auto mt-4 md:mt-6">
+            <ul className="no-scrollbar flex gap-2 overflow-x-auto px-5 md:px-10">
+              {zones.map((z) => (
+                <li key={z.id} className="shrink-0">
+                  <button
+                    onClick={() => (zoneId === z.id ? null : openZone(z.id))}
+                    onMouseEnter={() => setHoverZone(z.id)}
+                    onMouseLeave={() => setHoverZone(null)}
+                    aria-current={zoneId === z.id ? "true" : undefined}
+                    data-tab={z.id}
+                    className={`h-11 rounded-full border px-4 text-sm font-medium backdrop-blur-md transition md:px-5 ${
+                      zoneId === z.id ? "border-brass-light bg-brass-light text-ink" : "border-brass/40 bg-black/50 text-cream hover:border-brass-light"
+                    }`}
+                  >
+                    {tx(z.title, lang)}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+
+      {/* Yükleniyor / hata */}
+      <AnimatePresence>
+        {status !== "ready" && (
+          <motion.div key="state" className="absolute inset-0 z-[60] grid place-items-center bg-ink px-8 text-center" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.6 } }}>
+            {status === "loading" ? (
+              <div role="status" aria-live="polite">
+                <span className="mx-auto block h-9 w-9 animate-spin rounded-full border-2 border-brass/25 border-t-brass-light" />
+                <p className="mt-5 text-sm text-cream/70">{t("loading")}</p>
+              </div>
+            ) : (
+              <div role="alert">
+                <p className="font-serif text-3xl font-semibold text-cream">The Old Belfast</p>
+                <p className="mx-auto mt-3 max-w-sm text-sm text-cream/70">{t("error")}</p>
+                <button onClick={() => load()} className="mt-6 h-12 rounded-full bg-gradient-to-br from-brass-light to-brass px-7 font-semibold text-ink">
+                  {t("retry")}
+                </button>
+                <a href={`${SITE_URL}/?lang=${lang}`} className="mt-4 block text-xs text-cream/50 underline-offset-4 hover:underline">{t("siteBack")}</a>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Açılış perdesi (fotoğraf yüklenene kadar) */}
       <motion.div
         className="pointer-events-none absolute inset-0 z-50 bg-ink"
         initial={{ opacity: 1 }}
-        animate={{ opacity: vp && loaded ? 0 : 1 }}
+        animate={{ opacity: vp && loaded && status === "ready" ? 0 : 1 }}
         transition={{ duration: 1.2, delay: 0.1 }}
       />
 
-      <ProductPanel product={selected} onClose={() => setSelected(null)} onAdd={addToCart} />
-      <CartDrawer open={cartOpen} cart={cart} onClose={() => setCartOpen(false)} setQty={setQty} />
+      <ProductPanel product={selected} zoneTitle={selZone ? tx(selZone.title, lang) : ""} lang={lang} t={t} onClose={() => setSelected(null)} onAdd={addToCart} />
+      <CartDrawer open={cartOpen} cart={cart} products={products} removedCount={removed} lang={lang} t={t} onClose={() => setCartOpen(false)} setQty={setQty} />
     </main>
   );
 }

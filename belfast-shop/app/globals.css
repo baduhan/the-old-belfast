@@ -40,3 +40,8 @@ body { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .flame, .neon, .sway, .ring { animation: none; }
 }
+
+/* Yatay kayan sekmeler: kaydırma çubuğunu gizle */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+

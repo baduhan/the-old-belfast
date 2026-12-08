@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lokasyonlar · The Old Belfast Irish Pub</title>
+  <meta name="description" content="The Old Belfast Irish Pub şubeleri — adres, çalışma saatleri, yol tarifi ve fotoğraflar. Locations · Локации.">
+  <meta name="theme-color" content="#0d0f0c">
+  <link rel="icon" href="https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="subpage">
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/#menu" data-keep-lang data-i18n="nav.menu"></a>
+        <a href="/#mekan" data-keep-lang data-i18n="nav.venue"></a>
+        <a href="/lokasyonlar/" data-keep-lang data-i18n="nav.locations" aria-current="page"></a>
+        <a href="/#etkinlik" data-keep-lang data-i18n="nav.whatson"></a>
+        <a href="/#iletisim" data-keep-lang data-i18n="nav.contact"></a>
+        <a href="/franchise/" data-keep-lang class="drawer-only" data-i18n="nav.franchise"></a>
+        <a href="/#rezervasyon" data-keep-lang class="drawer-only" data-i18n="nav.reserve"></a>
+        <a class="drawer-only drawer-shop" data-shop><span data-i18n="nav.shop"></span> <em data-i18n="nav.shopSub"></em></a>
+      </nav>
+    </div>
+    <a href="/" data-keep-lang class="brand brand-center" aria-label="The Old Belfast">
+      <img data-img="logo" alt="">
+      <span><strong>The Old Belfast</strong><small>Irish Pub</small></span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-shop" data-shop>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z"/><path d="M8.5 9 10 4M15.5 9 14 4"/></svg>
+        <span data-i18n="nav.shop"></span>
+      </a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="lang-dd" id="langDd">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="lang-menu" id="langMenu" role="menu" hidden></div>
+      </div>
+      <a class="cart-btn" href="/?cart=1" data-keep-lang data-i18n-aria="cart.title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="/#rezervasyon" data-keep-lang class="nav-cta" data-i18n="nav.reserve"></a>
+    </div>
+  </div>
+</header>
+
+<main id="page" aria-live="polite">
+  <div class="pg-state"><span class="spinner" aria-hidden="true"></span><p data-i18n="loc.loading"></p></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img data-img="logo" alt=""><span><strong>The Old Belfast</strong><small>Irish Pub</small></span></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/lokasyonlar/" data-keep-lang data-i18n="footer.locations"></a>
+      <a href="/franchise/" data-keep-lang data-i18n="footer.franchise"></a>
+      <a data-shop data-i18n="nav.shop"></a>
+    </nav>
+    <div class="lang-pills" data-lang-switch></div>
+    <p class="muted small">© <span id="year"></span> The Old Belfast Irish Pub · <span data-i18n="footer.rights"></span></p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/page.js"></script>
+<script src="/js/locations.js"></script>
+</body>
+</html>

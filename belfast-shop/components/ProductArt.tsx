@@ -1,6 +1,8 @@
-import type { ArtId } from "@/lib/catalog";
+/* Gerçek ürün fotoğrafı yokken gösterilen temsili çizimler (200×200 viewBox). "Temsili çizim" ibaresiyle kullanılır. */
+export const ART_IDS = ["pint", "straws", "kit", "shaker", "jigger", "glass"] as const;
+export type ArtId = (typeof ART_IDS)[number];
+export const hasArt = (a: string): a is ArtId => (ART_IDS as readonly string[]).includes(a);
 
-/* Panelde gösterilen büyük ürün çizimleri (200×200 viewBox). */
 export default function ProductArt({ art, className = "" }: { art: ArtId; className?: string }) {
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden="true">

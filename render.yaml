@@ -1,16 +1,24 @@
-# Render Blueprint — The Old Belfast (site + admin + /shop)
+# Render Blueprint — The Old Belfast (site + admin + /shop + lokasyonlar + franchise)
 # Depo kökünde durur; Render yalnızca belfast/ klasörünü yayınlar.
+# KALICI VERİ: Render web servisinin diski geçicidir. İçerik, yüklenen görseller ve franchise başvuruları
+# DATABASE_URL ile bağlanan PostgreSQL'de tutulur (ör. Neon ücretsiz planı ya da Render PostgreSQL).
 services:
   - type: web
     name: the-old-belfast
     runtime: node
     plan: free
     rootDir: belfast
-    buildCommand: echo "Derleme gerekmiyor"
+    buildCommand: npm install --omit=dev
     startCommand: node server.js
     healthCheckPath: /
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: ADMIN_PASSWORD   # Render'da kendi güçlü şifreni gir
+        sync: false
+      - key: DATABASE_URL     # PostgreSQL bağlantı adresi (postgres://…?sslmode=require)
+        sync: false
+      - key: RESEND_API_KEY   # E-posta bildirimi için Resend API anahtarı
+        sync: false
+      - key: MAIL_FROM        # ör. The Old Belfast <bildirim@alanadiniz.com>
         sync: false

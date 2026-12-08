@@ -4719,5 +4719,855 @@
   "banners": {
     "fici-bira": "img/v2/gal-taps-1536.webp",
     "kokteyl": "img/v2/counter-tools-1536.webp"
-  }
+  },
+  "shop": {
+    "version": 1,
+    "overview": {
+      "desktop": {
+        "src": "shop/photos/v2/overview.webp",
+        "w": 2048,
+        "h": 910
+      },
+      "mobile": {
+        "src": "shop/photos/v2/m-overview.webp",
+        "w": 1152,
+        "h": 2048
+      }
+    },
+    "zones": [
+      {
+        "id": "vip",
+        "order": 1,
+        "hidden": false,
+        "title": {
+          "tr": "VIP Masa",
+          "en": "VIP Table",
+          "ru": "VIP-стол"
+        },
+        "subtitle": {
+          "tr": "Chesterfield localar",
+          "en": "Chesterfield booths",
+          "ru": "Диваны честерфилд"
+        },
+        "desktop": {
+          "src": "shop/photos/v2/vip.webp",
+          "w": 1882,
+          "h": 1108
+        },
+        "mobile": {
+          "src": "shop/photos/v2/m-vip.webp",
+          "w": 1152,
+          "h": 2048
+        },
+        "spot": {
+          "x": 0.4565,
+          "y": 0.8,
+          "src": "shop/photos/v2/overview.webp"
+        },
+        "spotM": {
+          "x": 0.27,
+          "y": 0.38,
+          "src": "shop/photos/v2/m-overview.webp"
+        }
+      },
+      {
+        "id": "bar",
+        "order": 2,
+        "hidden": false,
+        "title": {
+          "tr": "Bar Tezgâhı",
+          "en": "The Bar",
+          "ru": "Барная стойка"
+        },
+        "subtitle": {
+          "tr": "Barmenin aletleri",
+          "en": "Bartender's tools",
+          "ru": "Инструменты бармена"
+        },
+        "desktop": {
+          "src": "shop/photos/v2/bar.webp",
+          "w": 1572,
+          "h": 830
+        },
+        "mobile": {
+          "src": "shop/photos/v2/m-bar.webp",
+          "w": 1152,
+          "h": 2048
+        },
+        "spot": {
+          "x": 0.76,
+          "y": 0.67,
+          "src": "shop/photos/v2/overview.webp"
+        },
+        "spotM": {
+          "x": 0.72,
+          "y": 0.45,
+          "src": "shop/photos/v2/m-overview.webp"
+        }
+      },
+      {
+        "id": "apparel",
+        "order": 3,
+        "hidden": false,
+        "title": {
+          "tr": "Giyim",
+          "en": "Apparel",
+          "ru": "Одежда"
+        },
+        "subtitle": {
+          "tr": "Pub'ın imzası, üzerinizde",
+          "en": "Wear the pub",
+          "ru": "Паб, который можно надеть"
+        },
+        "desktop": null,
+        "mobile": null,
+        "spot": null,
+        "spotM": null
+      },
+      {
+        "id": "gifts",
+        "order": 4,
+        "hidden": false,
+        "title": {
+          "tr": "Aksesuar & Hediyelik",
+          "en": "Accessories & Gifts",
+          "ru": "Аксессуары и подарки"
+        },
+        "subtitle": {
+          "tr": "Eve götürülecek küçük hatıralar",
+          "en": "Small keepsakes to take home",
+          "ru": "Небольшие сувениры на память"
+        },
+        "desktop": null,
+        "mobile": null,
+        "spot": null,
+        "spotM": null
+      }
+    ],
+    "products": [
+      {
+        "id": "pint",
+        "zone": "vip",
+        "order": 1,
+        "hidden": false,
+        "price": 450,
+        "image": "",
+        "art": "pint",
+        "name": {
+          "tr": "Özel Pub Bardağı",
+          "en": "Signature Pub Glass",
+          "ru": "Фирменный пивной бокал"
+        },
+        "subtitle": {
+          "tr": "Kabartma logolu 56 cl nonik pint",
+          "en": "56 cl embossed nonic pint",
+          "ru": "Пинта нонік 56 cl с рельефным логотипом"
+        },
+        "description": {
+          "tr": "Belfast Stout'un köpüğünü en iyi taşıyan klasik nonik form. Kalın tabanı ve kabartma logosuyla, pub'ın ruhunu evinizin rafına taşır.",
+          "en": "The classic nonic shape that holds a Belfast Stout head best. A heavy base and embossed logo bring the pub to your shelf at home.",
+          "ru": "Классическая форма нонік, которая лучше всего держит пену Belfast Stout. Тяжёлое дно и рельефный логотип перенесут дух паба к вам домой."
+        },
+        "details": {
+          "tr": [
+            "56 cl · kurşunsuz cam",
+            "Kabartma The Old Belfast logosu",
+            "Bulaşık makinesinde yıkanabilir"
+          ],
+          "en": [
+            "56 cl · lead-free glass",
+            "Embossed The Old Belfast logo",
+            "Dishwasher safe"
+          ],
+          "ru": [
+            "56 cl · бессвинцовое стекло",
+            "Рельефный логотип The Old Belfast",
+            "Можно мыть в посудомоечной машине"
+          ]
+        },
+        "pos": {
+          "x": 0.4198,
+          "y": 0.8574,
+          "src": "shop/photos/v2/vip.webp"
+        },
+        "posM": {
+          "x": 0.1649,
+          "y": 0.603,
+          "src": "shop/photos/v2/m-vip.webp"
+        }
+      },
+      {
+        "id": "kit",
+        "zone": "vip",
+        "order": 2,
+        "hidden": false,
+        "price": 1850,
+        "image": "",
+        "art": "kit",
+        "name": {
+          "tr": "İmza Kokteyl Kiti",
+          "en": "Signature Cocktail Kit",
+          "ru": "Набор для фирменного коктейля"
+        },
+        "subtitle": {
+          "tr": "Dark & Skye'ı evde hazırlayın",
+          "en": "Make a Dark & Skye at home",
+          "ru": "Приготовьте Dark & Skye дома"
+        },
+        "description": {
+          "tr": "Barmenlerimizin imza kokteyli Dark & Skye için gereken her şey: Belfast Stout şurubu, kurutulmuş limon, jigger, bar kaşığı ve tarif kartı — meşe kutuda.",
+          "en": "Everything for our bartenders' signature Dark & Skye: Belfast Stout syrup, dried lemon, jigger, bar spoon and a recipe card — in an oak box.",
+          "ru": "Всё для фирменного коктейля наших барменов Dark & Skye: сироп Belfast Stout, сушёный лимон, джиггер, барная ложка и карточка с рецептом — в дубовой коробке."
+        },
+        "details": {
+          "tr": [
+            "Belfast Stout şurubu (200 ml)",
+            "Bakır jigger + bar kaşığı",
+            "Tarif kartı · meşe hediye kutusu",
+            "Alkol içermez"
+          ],
+          "en": [
+            "Belfast Stout syrup (200 ml)",
+            "Copper jigger + bar spoon",
+            "Recipe card · oak gift box",
+            "Contains no alcohol"
+          ],
+          "ru": [
+            "Сироп Belfast Stout (200 мл)",
+            "Медный джиггер + барная ложка",
+            "Карточка с рецептом · дубовая подарочная коробка",
+            "Не содержит алкоголя"
+          ]
+        },
+        "pos": {
+          "x": 0.6908,
+          "y": 0.5776,
+          "src": "shop/photos/v2/vip.webp"
+        },
+        "posM": {
+          "x": 0.6076,
+          "y": 0.5933,
+          "src": "shop/photos/v2/m-vip.webp"
+        }
+      },
+      {
+        "id": "straws",
+        "zone": "vip",
+        "order": 3,
+        "hidden": false,
+        "price": 290,
+        "image": "",
+        "art": "straws",
+        "name": {
+          "tr": "Metal Pipet Seti",
+          "en": "Metal Straw Set",
+          "ru": "Набор металлических трубочек"
+        },
+        "subtitle": {
+          "tr": "4 pipet · fırça · bez kese",
+          "en": "4 straws · brush · cloth pouch",
+          "ru": "4 трубочки · ёршик · тканевый мешочек"
+        },
+        "description": {
+          "tr": "Kokteyllerimizde kullandığımız paslanmaz çelik pipetler. İkisi düz, ikisi kıvrık; temizleme fırçası ve logolu keten kesesiyle birlikte.",
+          "en": "The stainless steel straws we use in our cocktails. Two straight, two bent — with a cleaning brush and a logo linen pouch.",
+          "ru": "Трубочки из нержавеющей стали, которые мы используем в коктейлях. Две прямые и две изогнутые — с ёршиком и льняным мешочком с логотипом."
+        },
+        "details": {
+          "tr": [
+            "304 paslanmaz çelik",
+            "2 düz + 2 kıvrık, 21,5 cm",
+            "Temizleme fırçası + keten kese"
+          ],
+          "en": [
+            "304 stainless steel",
+            "2 straight + 2 bent, 21.5 cm",
+            "Cleaning brush + linen pouch"
+          ],
+          "ru": [
+            "Нержавеющая сталь 304",
+            "2 прямые + 2 изогнутые, 21,5 см",
+            "Ёршик + льняной мешочек"
+          ]
+        },
+        "pos": {
+          "x": 0.8502,
+          "y": 0.6318,
+          "src": "shop/photos/v2/vip.webp"
+        },
+        "posM": {
+          "x": 0.3906,
+          "y": 0.6445,
+          "src": "shop/photos/v2/m-vip.webp"
+        }
+      },
+      {
+        "id": "glass",
+        "zone": "bar",
+        "order": 1,
+        "hidden": false,
+        "price": 680,
+        "image": "",
+        "art": "glass",
+        "name": {
+          "tr": "Kristal Kokteyl Bardağı",
+          "en": "Crystal Cocktail Glass",
+          "ru": "Хрустальный бокал для коктейлей"
+        },
+        "subtitle": {
+          "tr": "2'li set · tezgâhtaki bardağın aynısı",
+          "en": "Set of 2 · the same glass as on our bar",
+          "ru": "Набор из 2 · такой же, как на нашей стойке"
+        },
+        "description": {
+          "tr": "Negroni ve viski bazlı kokteyllerimizin servis edildiği kesme desenli kristal bardaklar. Ağır tabanı elde güzel bir ağırlık bırakır.",
+          "en": "The cut-crystal glasses we serve our Negroni and whisky cocktails in. A heavy base that sits nicely in the hand.",
+          "ru": "Гранёные хрустальные бокалы, в которых мы подаём негрони и коктейли на виски. Тяжёлое дно приятно лежит в руке."
+        },
+        "details": {
+          "tr": [
+            "2 adet · 330 ml",
+            "Kesme desenli kristal cam",
+            "Elde yıkama önerilir"
+          ],
+          "en": [
+            "2 pieces · 330 ml",
+            "Cut-pattern crystal glass",
+            "Hand wash recommended"
+          ],
+          "ru": [
+            "2 шт. · 330 мл",
+            "Гранёное хрустальное стекло",
+            "Рекомендуется ручная мойка"
+          ]
+        },
+        "pos": {
+          "x": 0.1539,
+          "y": 0.4699,
+          "src": "shop/photos/v2/bar.webp"
+        },
+        "posM": {
+          "x": 0.8455,
+          "y": 0.3589,
+          "src": "shop/photos/v2/m-bar.webp"
+        }
+      },
+      {
+        "id": "jigger",
+        "zone": "bar",
+        "order": 2,
+        "hidden": false,
+        "price": 540,
+        "image": "",
+        "art": "jigger",
+        "name": {
+          "tr": "Japon Jigger Seti",
+          "en": "Japanese Jigger Set",
+          "ru": "Набор японских джиггеров"
+        },
+        "subtitle": {
+          "tr": "3'lü · çelik ve bakır",
+          "en": "Set of 3 · steel and copper",
+          "ru": "Набор из 3 · сталь и медь"
+        },
+        "description": {
+          "tr": "Barmenlerimizin her gün kullandığı Japon tipi ölçü kapları. 25/50, 30/60 ve 15/30 ml çift taraflı; iç çizgilerle hassas ölçüm.",
+          "en": "The Japanese-style jiggers our bartenders use every day. Double-sided 25/50, 30/60 and 15/30 ml, with inner lines for precise pours.",
+          "ru": "Японские мерные стаканы, которыми наши бармены пользуются каждый день. Двусторонние 25/50, 30/60 и 15/30 мл, с внутренними рисками для точности."
+        },
+        "details": {
+          "tr": [
+            "3 farklı ölçü",
+            "Paslanmaz çelik + bakır kaplama",
+            "İç ölçü çizgileri"
+          ],
+          "en": [
+            "3 sizes",
+            "Stainless steel + copper plating",
+            "Inner measuring lines"
+          ],
+          "ru": [
+            "3 размера",
+            "Нержавеющая сталь + медное покрытие",
+            "Внутренние мерные риски"
+          ]
+        },
+        "pos": {
+          "x": 0.8079,
+          "y": 0.5181,
+          "src": "shop/photos/v2/bar.webp"
+        },
+        "posM": {
+          "x": 0.7292,
+          "y": 0.4346,
+          "src": "shop/photos/v2/m-bar.webp"
+        }
+      },
+      {
+        "id": "shaker",
+        "zone": "bar",
+        "order": 3,
+        "hidden": false,
+        "price": 890,
+        "image": "",
+        "art": "shaker",
+        "name": {
+          "tr": "Boston Shaker",
+          "en": "Boston Shaker",
+          "ru": "Бостонский шейкер"
+        },
+        "subtitle": {
+          "tr": "Tezgâhtaki ağırlıklı çelik tin seti",
+          "en": "The weighted steel tins from our bar",
+          "ru": "Утяжелённые стальные тины с нашей стойки"
+        },
+        "description": {
+          "tr": "Profesyonel barların tercihi iki parçalı ağırlıklı Boston shaker. Sıkı kapanır, hızlı soğutur, kolay açılır.",
+          "en": "The two-piece weighted Boston shaker professional bars choose. Seals tight, chills fast, opens easily.",
+          "ru": "Двухсоставной утяжелённый бостонский шейкер — выбор профессиональных баров. Плотно закрывается, быстро охлаждает, легко открывается."
+        },
+        "details": {
+          "tr": [
+            "28 oz + 18 oz tin",
+            "Ağırlıklı paslanmaz çelik",
+            "Hawthorne süzgeçle uyumlu"
+          ],
+          "en": [
+            "28 oz + 18 oz tins",
+            "Weighted stainless steel",
+            "Fits a Hawthorne strainer"
+          ],
+          "ru": [
+            "Тины 28 oz + 18 oz",
+            "Утяжелённая нержавеющая сталь",
+            "Подходит к стрейнеру Хоторн"
+          ]
+        },
+        "pos": {
+          "x": 0.9415,
+          "y": 0.4578,
+          "src": "shop/photos/v2/bar.webp"
+        },
+        "posM": {
+          "x": 0.5556,
+          "y": 0.4761,
+          "src": "shop/photos/v2/m-bar.webp"
+        }
+      },
+      {
+        "id": "sweatshirt",
+        "zone": "apparel",
+        "order": 1,
+        "hidden": false,
+        "price": 1450,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Sweatshirt",
+          "en": "The Old Belfast Sweatshirt",
+          "ru": "Свитшот The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "Koyu şişe yeşili · nakış logo",
+          "en": "Bottle green · embroidered logo",
+          "ru": "Бутылочно-зелёный · вышитый логотип"
+        },
+        "description": {
+          "tr": "Kalın pamuklu, rahat kesim sweatshirt. Göğüste nakış The Old Belfast logosu; serin Antalya akşamları için.",
+          "en": "A heavyweight cotton sweatshirt with a relaxed fit and an embroidered The Old Belfast logo on the chest — for cool Antalya evenings.",
+          "ru": "Плотный хлопковый свитшот свободного кроя с вышитым логотипом The Old Belfast на груди — для прохладных вечеров в Анталье."
+        },
+        "details": {
+          "tr": [
+            "%80 pamuk · %20 polyester",
+            "Nakış logo",
+            "S · M · L · XL"
+          ],
+          "en": [
+            "80% cotton · 20% polyester",
+            "Embroidered logo",
+            "S · M · L · XL"
+          ],
+          "ru": [
+            "80% хлопок · 20% полиэстер",
+            "Вышитый логотип",
+            "S · M · L · XL"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      },
+      {
+        "id": "tshirt",
+        "zone": "apparel",
+        "order": 2,
+        "hidden": false,
+        "price": 750,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Tişört",
+          "en": "The Old Belfast T-Shirt",
+          "ru": "Футболка The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "Antrasit · ön baskı",
+          "en": "Charcoal · front print",
+          "ru": "Антрацит · принт спереди"
+        },
+        "description": {
+          "tr": "Yumuşak dokulu pamuklu tişört; önde vintage pub tabelası baskısı.",
+          "en": "A soft cotton tee with a vintage pub-sign print on the front.",
+          "ru": "Мягкая хлопковая футболка с винтажным принтом пабной вывески спереди."
+        },
+        "details": {
+          "tr": [
+            "%100 pamuk",
+            "Ön baskı",
+            "S · M · L · XL"
+          ],
+          "en": [
+            "100% cotton",
+            "Front print",
+            "S · M · L · XL"
+          ],
+          "ru": [
+            "100% хлопок",
+            "Принт спереди",
+            "S · M · L · XL"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      },
+      {
+        "id": "cap",
+        "zone": "apparel",
+        "order": 3,
+        "hidden": false,
+        "price": 650,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Şapka",
+          "en": "The Old Belfast Cap",
+          "ru": "Кепка The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "Ayarlanabilir · pirinç toka",
+          "en": "Adjustable · brass buckle",
+          "ru": "Регулируемая · латунная пряжка"
+        },
+        "description": {
+          "tr": "Ön panelde nakış logo, arkada pirinç tokalı ayarlanabilir kayış.",
+          "en": "Embroidered logo on the front panel and an adjustable strap with a brass buckle at the back.",
+          "ru": "Вышитый логотип спереди и регулируемый ремешок с латунной пряжкой сзади."
+        },
+        "details": {
+          "tr": [
+            "Tek beden · ayarlanabilir",
+            "Nakış logo",
+            "Pirinç toka"
+          ],
+          "en": [
+            "One size · adjustable",
+            "Embroidered logo",
+            "Brass buckle"
+          ],
+          "ru": [
+            "Один размер · регулируется",
+            "Вышитый логотип",
+            "Латунная пряжка"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      },
+      {
+        "id": "keychain",
+        "zone": "gifts",
+        "order": 1,
+        "hidden": false,
+        "price": 220,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Anahtarlık",
+          "en": "The Old Belfast Keyring",
+          "ru": "Брелок The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "Pirinç · kazıma logo",
+          "en": "Brass · engraved logo",
+          "ru": "Латунь · гравированный логотип"
+        },
+        "description": {
+          "tr": "Zamanla patine kazanan masif pirinç anahtarlık; kazıma The Old Belfast logosu.",
+          "en": "A solid brass keyring that develops a patina over time, with an engraved The Old Belfast logo.",
+          "ru": "Брелок из цельной латуни, со временем покрывающийся патиной, с гравированным логотипом The Old Belfast."
+        },
+        "details": {
+          "tr": [
+            "Masif pirinç",
+            "Lazer kazıma",
+            "Hediye kesesiyle"
+          ],
+          "en": [
+            "Solid brass",
+            "Laser engraved",
+            "Comes with a gift pouch"
+          ],
+          "ru": [
+            "Цельная латунь",
+            "Лазерная гравировка",
+            "В подарочном мешочке"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      },
+      {
+        "id": "tote",
+        "zone": "gifts",
+        "order": 2,
+        "hidden": false,
+        "price": 390,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Bez Çanta",
+          "en": "The Old Belfast Tote Bag",
+          "ru": "Сумка-шопер The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "Doğal kanvas · uzun sap",
+          "en": "Natural canvas · long handles",
+          "ru": "Натуральный канвас · длинные ручки"
+        },
+        "description": {
+          "tr": "Sağlam kanvas çanta; pazar alışverişinden plaja, her yere.",
+          "en": "A sturdy canvas tote — from the market to the beach.",
+          "ru": "Прочная сумка из канваса — и на рынок, и на пляж."
+        },
+        "details": {
+          "tr": [
+            "%100 pamuk kanvas",
+            "38 × 42 cm",
+            "Tek renk baskı"
+          ],
+          "en": [
+            "100% cotton canvas",
+            "38 × 42 cm",
+            "Single-colour print"
+          ],
+          "ru": [
+            "100% хлопковый канвас",
+            "38 × 42 см",
+            "Одноцветная печать"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      },
+      {
+        "id": "coasters",
+        "zone": "gifts",
+        "order": 3,
+        "hidden": false,
+        "price": 240,
+        "image": "",
+        "art": "",
+        "name": {
+          "tr": "The Old Belfast Bardak Altlığı Seti",
+          "en": "The Old Belfast Coaster Set",
+          "ru": "Набор подставок The Old Belfast"
+        },
+        "subtitle": {
+          "tr": "6'lı · meşe",
+          "en": "Set of 6 · oak",
+          "ru": "Набор из 6 · дуб"
+        },
+        "description": {
+          "tr": "Masif meşeden kesilip lazerle kazınmış altılı bardak altlığı seti. Pint'inizin altına küçük bir Belfast hatırası.",
+          "en": "Six coasters cut from solid oak and laser engraved — a little piece of Belfast under your pint.",
+          "ru": "Шесть подставок из массива дуба с лазерной гравировкой — частичка Белфаста под вашей пинтой."
+        },
+        "details": {
+          "tr": [
+            "6 adet · Ø 10 cm",
+            "Masif meşe, doğal yağ cilası",
+            "Kaymaz mantar taban"
+          ],
+          "en": [
+            "6 pieces · Ø 10 cm",
+            "Solid oak, natural oil finish",
+            "Non-slip cork base"
+          ],
+          "ru": [
+            "6 шт. · Ø 10 см",
+            "Массив дуба, натуральное масло",
+            "Нескользящая пробковая основа"
+          ]
+        },
+        "pos": null,
+        "posM": null
+      }
+    ]
+  },
+  "locations": [
+    {
+      "id": "liman",
+      "slug": "liman",
+      "order": 1,
+      "hidden": false,
+      "name": {
+        "tr": "The Old Belfast Liman",
+        "en": "The Old Belfast Liman",
+        "ru": "The Old Belfast Лиман"
+      },
+      "city": "Konyaaltı · Antalya",
+      "country": "Türkiye",
+      "address": "Liman Mah., Atatürk Blv. No: 265 A, 07130 Konyaaltı/Antalya",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "https://www.google.com/maps/place/Belfast+Irish+Pub+Liman/@36.8504394,30.6156222,17z",
+      "directionsUrl": "",
+      "instagram": "https://www.instagram.com/belfast.liman/",
+      "hours": {
+        "tr": "Her gün 12:00 – 02:00",
+        "en": "Daily 12:00 – 02:00",
+        "ru": "Ежедневно 12:00 – 02:00"
+      },
+      "description": {
+        "tr": "Ahşap, pirinç ve loş amber ışığın altında fıçı biralar, imza kokteyller, viski seçkisi ve pub mutfağı.",
+        "en": "Draught beer, signature cocktails, a whisky selection and pub food under wood, brass and low amber light.",
+        "ru": "Разливное пиво, фирменные коктейли, подборка виски и паб-кухня среди дерева, латуни и тёплого янтарного света."
+      },
+      "lat": 36.8504394,
+      "lng": 30.6156222,
+      "desktop": {
+        "src": "img/v2/venue-pano-1536.webp",
+        "w": 1536,
+        "h": 683
+      },
+      "mobile": {
+        "src": "img/v2/reserve-bar-1536.webp",
+        "w": 864,
+        "h": 1152
+      },
+      "gallery": [
+        {
+          "src": "img/v2/gal-booths-1536.webp",
+          "w": 852,
+          "h": 639
+        },
+        {
+          "src": "img/v2/gal-bar-1536.webp",
+          "w": 648,
+          "h": 864
+        },
+        {
+          "src": "img/v2/gal-taps-1536.webp",
+          "w": 1536,
+          "h": 659
+        },
+        {
+          "src": "img/v2/gal-glasses-1536.webp",
+          "w": 960,
+          "h": 720
+        },
+        {
+          "src": "img/v2/story-main-1536.webp",
+          "w": 692,
+          "h": 865
+        }
+      ],
+      "sources": [
+        "https://www.instagram.com/belfastirishpub/",
+        "https://www.instagram.com/belfast.liman/",
+        "https://maps.app.goo.gl/sBQZ6qwpjQQk3Pnt6"
+      ],
+      "verifyNote": "Adres ve saatler sitenin mevcut ayarlarından (Genel Ayarlar). Konum: ana hesabın bio'sundaki Google Haritalar bağlantısı. Telefon/WhatsApp henüz eklenmedi."
+    },
+    {
+      "id": "manavgat",
+      "slug": "manavgat",
+      "order": 2,
+      "hidden": false,
+      "name": {
+        "tr": "The Old Belfast Manavgat",
+        "en": "The Old Belfast Manavgat",
+        "ru": "The Old Belfast Манавгат"
+      },
+      "city": "Manavgat · Antalya",
+      "country": "Türkiye",
+      "address": "Sorkun Mah., Herford Cd. No:24/A, 07600 Manavgat/Antalya",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "https://www.google.com/maps/place/Belfast+Irish+Pub+Manavgat/@36.7719294,31.4454025,17z",
+      "directionsUrl": "",
+      "instagram": "https://www.instagram.com/belfast.manavgat/",
+      "hours": {
+        "tr": "14:00 – 01:00",
+        "en": "14:00 – 01:00",
+        "ru": "14:00 – 01:00"
+      },
+      "description": {
+        "tr": "Özenle dökülmüş pintler, iyi bir topluluk; canlı müzik ve Belfast geceleri.",
+        "en": "Crafted pints and great company — live music and Belfast nights.",
+        "ru": "Пинты, налитые с душой, и отличная компания — живая музыка и вечера в стиле Белфаста."
+      },
+      "lat": 36.7719294,
+      "lng": 31.4454025,
+      "desktop": null,
+      "mobile": null,
+      "gallery": [],
+      "sources": [
+        "https://www.instagram.com/belfast.manavgat/",
+        "https://www.instagram.com/belfast.manavgat/p/DgpM-jeipwg/",
+        "https://www.google.com/maps/place/Belfast+Irish+Pub+Manavgat/@36.7719294,31.4454025,17z"
+      ],
+      "verifyNote": "Saatler Instagram bio'sundan (Açılış 14:00 / Kapanış 01:00; her gün mü bilinmiyor). Adres Google Haritalar kaydından. Google'daki telefon 0549 177 67 07 — şubeyle teyit edilmeden yayınlanmadı. Fotoğraf yok: şubeye ait gerçek fotoğraf yükleyin."
+    },
+    {
+      "id": "kemer",
+      "slug": "kemer",
+      "order": 3,
+      "hidden": false,
+      "name": {
+        "tr": "The Old Belfast Kemer",
+        "en": "The Old Belfast Kemer",
+        "ru": "The Old Belfast Кемер"
+      },
+      "city": "Kemer · Antalya",
+      "country": "Türkiye",
+      "address": "Merkez Mah., Deniz Cd. No:3/1, 07980 Kemer/Antalya",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "https://www.google.com/maps/place/Belfast+Irish+Pub+Kemer/@36.6051735,30.5645507,17z",
+      "directionsUrl": "",
+      "instagram": "https://www.instagram.com/belfast.kemer/",
+      "hours": {
+        "tr": "",
+        "en": "",
+        "ru": ""
+      },
+      "description": {
+        "tr": "Şehrin en seçkin bira listesi, Kemer'in merkezinde.",
+        "en": "The finest selection of beer in town, in the heart of Kemer.",
+        "ru": "Лучший выбор пива в городе — в самом центре Кемера."
+      },
+      "lat": 36.6051735,
+      "lng": 30.5645507,
+      "desktop": null,
+      "mobile": null,
+      "gallery": [],
+      "sources": [
+        "https://www.instagram.com/belfast.kemer/",
+        "https://www.instagram.com/belfast.kemer/p/Dd1WdeUDdTh/",
+        "https://www.google.com/maps/place/Belfast+Irish+Pub+Kemer/@36.6051735,30.5645507,17z"
+      ],
+      "verifyNote": "Adres Google Haritalar kaydından. Google'da saatler 18:00 – 04:00 görünüyor — teyit edilmeden yayınlanmadı. Son Instagram gönderisi 28 Eylül 2026; şubenin hâlâ açık olduğunu teyit edin. Telefon bulunamadı. Fotoğraf yok."
+    }
+  ]
 }

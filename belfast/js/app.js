@@ -159,6 +159,10 @@
     $("#approxNote").hidden = !st.showConversion || currency === "TRY";
     $(".currency").hidden = !st.showConversion;
     renderFacts(); renderEvents(); renderGallery(); renderStats(); renderSignature(); renderPromos(); renderMenu(); renderLegend(); renderCart();
+    renderHomeLocs();
+    fitNav();
+    // Alt sayfalara giden bağlantılar seçili dili taşısın
+    $$("a[data-keep-lang]").forEach((a) => { const u = new URL(a.getAttribute("href"), location.origin); u.searchParams.set("lang", lang); a.href = u.pathname + u.search + u.hash; });
     if (sheetId) paintSheet();
     tick();
   }
@@ -209,6 +213,28 @@
     $("#factsList").innerHTML = (S.facts || []).map((f) => `<li>${icon(f.icon)}<span>${esc(tx(f.text))}</span></li>`).join("");
     $(".facts").hidden = !(S.facts || []).length;
   }
+  /* Masaüstünde bağlantılar logoya çarpıyorsa menü düğmesine geç (dil ve genişlikten bağımsız) */
+  function fitNav() {
+    const nav = $("#nav"), links = $("#navLinks"), brand = $(".brand-center");
+    nav.classList.remove("nav-collapsed");
+    if (innerWidth <= 1100) return;
+    if (links.getBoundingClientRect().right > brand.getBoundingClientRect().left - 20) nav.classList.add("nav-collapsed");
+  }
+  addEventListener("resize", () => S && fitNav());
+  document.fonts?.ready.then(() => S && fitNav());
+
+  /* Lokasyonlarımız (yalnızca yayındaki şubeler) + franchise çağrısı */
+  function renderHomeLocs() {
+    const locs = S.locations || [];
+    $("#lokasyonlar").hidden = !locs.length;
+    $("#homeLocs").innerHTML = locs.map((l) => {
+      const ph = l.mobile || l.desktop; // dikey kart: varsa mobil dikey kapak
+      const img = ph ? pic(ph.src, tx(l.name), "(max-width: 680px) 78vw, 30vw") : `<div class="loc-ph" aria-hidden="true"><span>${esc((l.city || tx(l.name)).split(/[·,\s]/)[0])}</span><small>The Old Belfast</small></div>`;
+      return `<li><a href="/lokasyonlar/${encodeURIComponent(l.slug)}?lang=${lang}">${img}<span class="home-loc-cap"><small>${esc([l.city, l.country].filter(Boolean).join(" · "))}</small><strong>${esc(tx(l.name))}</strong></span></a></li>`;
+    }).join("");
+    $("#buyuyun").hidden = S.franchise?.enabled === false;
+  }
+
   function renderEvents() {
     const ev = (S.events || []).filter((e) => !e.hidden);
     $("#events").innerHTML = ev.map((e) => `<li class="event">
@@ -503,6 +529,11 @@
     const drawer = $("#drawer"), backdrop = $("#backdrop");
     const openCart = () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", false); backdrop.hidden = false; document.body.classList.add("lock"); };
     const closeCart = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", true); backdrop.hidden = true; document.body.classList.remove("lock"); };
+    // Alt sayfalardaki sepet düğmesi: /?cart=1 → sepet açık gelir
+    if (new URLSearchParams(location.search).get("cart") === "1") {
+      setTimeout(openCart, 300);
+      const u = new URL(location.href); u.searchParams.delete("cart"); history.replaceState(null, "", u);
+    }
     $("#cartOpen").addEventListener("click", openCart);
     $("#qCart").addEventListener("click", openCart);
     $("#cartClose").addEventListener("click", closeCart);

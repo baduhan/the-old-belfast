@@ -11,6 +11,8 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL || (exportMode ? "/" : "http://localhost:5510"),
+    // Shop verisi ve görseller: /shop/ altında aynı origin; geliştirmede ana sitenin sunucusu
+    NEXT_PUBLIC_API_ORIGIN: exportMode ? "" : process.env.NEXT_PUBLIC_API_ORIGIN || "http://localhost:5510",
   },
 };
 export default nextConfig;

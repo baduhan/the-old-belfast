@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
 
@@ -42,9 +43,11 @@
       <nav class="nav-links" id="navLinks">
         <a href="#menu" data-i18n="nav.menu"></a>
         <a href="#mekan" data-i18n="nav.venue"></a>
+        <a href="/lokasyonlar/" data-keep-lang data-i18n="nav.locations"></a>
         <a href="#etkinlik" data-i18n="nav.whatson"></a>
         <a href="#iletisim" data-i18n="nav.contact"></a>
         <a href="#hikaye" class="drawer-only" data-i18n="nav.story"></a>
+        <a href="/franchise/" data-keep-lang class="drawer-only" data-i18n="nav.franchise"></a>
         <a href="#rezervasyon" class="drawer-only" data-i18n="nav.reserve"></a>
         <a class="drawer-only drawer-shop" data-shop><span data-i18n="nav.shop"></span> <em data-i18n="nav.shopSub"></em></a>
       </nav>
@@ -268,6 +271,34 @@
     </div>
   </section>
 
+  <!-- Lokasyonlarımız — yayındaki şubeler (admin: Lokasyon Yönetimi) -->
+  <section class="home-locs" id="lokasyonlar" hidden>
+    <div class="wrap">
+      <div class="home-locs-head reveal">
+        <div>
+          <p class="label"><span class="num">✦</span><span data-i18n="loc.eyebrow"></span></p>
+          <h2><span data-i18n="home.locTitle1"></span> <em data-i18n="home.locTitle2"></em></h2>
+        </div>
+        <a class="more" href="/lokasyonlar/" data-keep-lang><span data-i18n="home.locAll"></span> →</a>
+      </div>
+      <ul class="home-loc-list" id="homeLocs"></ul>
+    </div>
+  </section>
+
+  <!-- The Old Belfast ile büyüyün — franchise çağrısı -->
+  <section class="grow" id="buyuyun" hidden>
+    <div class="wrap grow-inner reveal">
+      <div>
+        <p class="label"><span class="num">✦</span><span data-i18n="home.growEyebrow"></span></p>
+        <h2><span data-i18n="home.growTitle1"></span> <em data-i18n="home.growTitle2"></em></h2>
+      </div>
+      <div>
+        <p data-i18n="home.growText"></p>
+        <a class="btn btn-line" href="/franchise/" data-keep-lang><span data-i18n="home.growCta"></span> →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- X · İLETİŞİM — büyük adres tipografisi + harita -->
   <section class="contact" id="iletisim">
     <div class="wrap contact-grid">
@@ -294,6 +325,11 @@
 <footer class="footer">
   <div class="wrap footer-inner">
     <div class="brand"><img data-img="logo" alt=""><span><strong>The Old Belfast</strong><small>Irish Pub · Liman</small></span></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/lokasyonlar/" data-keep-lang data-i18n="footer.locations"></a>
+      <a href="/franchise/" data-keep-lang data-i18n="footer.franchise"></a>
+      <a data-shop data-i18n="nav.shop"></a>
+    </nav>
     <div class="lang-pills" data-lang-switch></div>
     <p class="muted small" data-t="footerNote"></p>
     <p class="muted small">© <span id="year"></span> The Old Belfast Irish Pub · <span data-i18n="footer.rights"></span></p>

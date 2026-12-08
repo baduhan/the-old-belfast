@@ -9,6 +9,12 @@ belfast-shop/next-env.d.ts
 belfast/data/.admin-password
 belfast/data/backups/
 belfast/data/site.json.tmp
+# Kişisel veri içerir (franchise başvuruları) ve bildirim alıcıları — yerel geliştirme kopyaları
+belfast/data/applications.json
+belfast/data/applications.json.tmp
+belfast/data/notify.json
+belfast/data/notify.json.tmp
+belfast/data/*.tmp
 belfast/img/uploads/*
 !belfast/img/uploads/.gitkeep
 .env*

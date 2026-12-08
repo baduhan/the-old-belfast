@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Franchise & İş Ortaklığı · The Old Belfast Irish Pub</title>
+  <meta name="description" content="The Old Belfast Irish Pub franchise ve iş ortaklığı başvurusu. Franchise & partnership · Франшиза и партнёрство.">
+  <meta name="theme-color" content="#0d0f0c">
+  <link rel="icon" href="https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="subpage">
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-left">
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/#menu" data-keep-lang data-i18n="nav.menu"></a>
+        <a href="/#mekan" data-keep-lang data-i18n="nav.venue"></a>
+        <a href="/lokasyonlar/" data-keep-lang data-i18n="nav.locations"></a>
+        <a href="/#etkinlik" data-keep-lang data-i18n="nav.whatson"></a>
+        <a href="/#iletisim" data-keep-lang data-i18n="nav.contact"></a>
+        <a href="/franchise/" data-keep-lang class="drawer-only" data-i18n="nav.franchise" aria-current="page"></a>
+        <a href="/#rezervasyon" data-keep-lang class="drawer-only" data-i18n="nav.reserve"></a>
+        <a class="drawer-only drawer-shop" data-shop><span data-i18n="nav.shop"></span> <em data-i18n="nav.shopSub"></em></a>
+      </nav>
+    </div>
+    <a href="/" data-keep-lang class="brand brand-center" aria-label="The Old Belfast">
+      <img data-img="logo" alt="">
+      <span><strong>The Old Belfast</strong><small>Irish Pub</small></span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-shop" data-shop>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 9Z"/><path d="M8.5 9 10 4M15.5 9 14 4"/></svg>
+        <span data-i18n="nav.shop"></span>
+      </a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="lang-dd" id="langDd">
+        <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="lang-menu" id="langMenu" role="menu" hidden></div>
+      </div>
+      <a class="cart-btn" href="/?cart=1" data-keep-lang data-i18n-aria="cart.title">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+      <a href="/#rezervasyon" data-keep-lang class="nav-cta" data-i18n="nav.reserve"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- I · Hero -->
+  <section class="fr-hero">
+    <div class="fr-media" id="frHeroMedia"></div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap fr-hero-copy">
+      <p class="label" data-f="heroEyebrow"></p>
+      <h1><span data-f="heroTitle1"></span> <em data-f="heroTitle2"></em></h1>
+      <p class="fr-lead" data-f="heroLead"></p>
+      <a class="btn btn-gold" href="#basvuru" data-i18n="fr.apply"></a>
+    </div>
+  </section>
+
+  <!-- II · Marka hikâyesi -->
+  <section class="fr-story">
+    <div class="wrap fr-split">
+      <figure class="fr-photo reveal" id="frStoryPhoto"></figure>
+      <div class="fr-text reveal">
+        <p class="label"><span class="num">I</span><span>The Old Belfast</span></p>
+        <h2 data-f="storyTitle"></h2>
+        <p data-f="storyText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- III · Mekân konsepti -->
+  <section class="fr-concept">
+    <figure class="fr-band reveal" id="frConceptPhoto"></figure>
+    <div class="wrap">
+      <p class="label"><span class="num">II</span><span data-f="conceptTitle"></span></p>
+      <ol class="fr-pillars" id="frPillars"></ol>
+    </div>
+  </section>
+
+  <!-- IV · Lokasyon ve büyüme vizyonu -->
+  <section class="fr-vision">
+    <div class="wrap fr-split flip">
+      <figure class="fr-photo reveal" id="frVisionPhoto"></figure>
+      <div class="fr-text reveal">
+        <p class="label"><span class="num">III</span><span data-f="visionTitle"></span></p>
+        <h2 data-f="visionTitle"></h2>
+        <p data-f="visionText"></p>
+        <div id="frToday" hidden>
+          <p class="fr-sub" data-i18n="fr.today"></p>
+          <ul class="fr-locs" id="frLocs"></ul>
+        </div>
+        <p class="fr-note" data-f="visionNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- V · Davet -->
+  <section class="fr-invite">
+    <div class="wrap reveal">
+      <p class="label"><span class="num">IV</span><span data-i18n="home.growEyebrow"></span></p>
+      <h2><span data-f="inviteTitle1"></span> <em data-f="inviteTitle2"></em></h2>
+      <p data-f="inviteText"></p>
+      <a class="btn btn-gold" href="#basvuru" data-i18n="fr.apply"></a>
+    </div>
+  </section>
+
+  <!-- VI · Başvuru formu -->
+  <section class="fr-apply" id="basvuru">
+    <div class="wrap fr-form-grid">
+      <div class="fr-form-intro">
+        <p class="label"><span class="num">V</span><span data-f="formTitle"></span></p>
+        <h2 data-f="formTitle"></h2>
+        <p data-f="formIntro"></p>
+      </div>
+
+      <div class="fr-form-box">
+        <form id="frForm" class="fr-form" novalidate>
+          <p class="fr-err-sum" id="frErrSum" role="alert" hidden></p>
+          <div class="fr-row">
+            <div class="fld" data-field="name"><label for="f-name"><span data-i18n="f.name"></span> <i aria-hidden="true">*</i></label><input id="f-name" name="name" autocomplete="name" maxlength="100" required><p class="fld-err" id="e-name"></p></div>
+            <div class="fld" data-field="company"><label for="f-company"><span data-i18n="f.company"></span> <small data-i18n="f.optional"></small></label><input id="f-company" name="company" autocomplete="organization" maxlength="120"><p class="fld-err" id="e-company"></p></div>
+          </div>
+          <div class="fr-row">
+            <div class="fld" data-field="email"><label for="f-email"><span data-i18n="f.email"></span> <i aria-hidden="true">*</i></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required><p class="fld-err" id="e-email"></p></div>
+            <div class="fld" data-field="phone"><label for="f-phone"><span data-i18n="f.phone"></span> <i aria-hidden="true">*</i></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" data-i18n-ph="f.phonePh" required><p class="fld-err" id="e-phone"></p></div>
+          </div>
+          <div class="fr-row">
+            <div class="fld" data-field="country"><label for="f-country"><span data-i18n="f.country"></span> <i aria-hidden="true">*</i></label><input id="f-country" name="country" autocomplete="country-name" maxlength="60" required><p class="fld-err" id="e-country"></p></div>
+            <div class="fld" data-field="city"><label for="f-city"><span data-i18n="f.city"></span> <i aria-hidden="true">*</i></label><input id="f-city" name="city" autocomplete="address-level2" maxlength="60" required><p class="fld-err" id="e-city"></p></div>
+          </div>
+          <div class="fld" data-field="location"><label for="f-location"><span data-i18n="f.location"></span> <i aria-hidden="true">*</i></label><input id="f-location" name="location" maxlength="120" data-i18n-ph="f.locationPh" required><p class="fld-err" id="e-location"></p></div>
+          <div class="fld" data-field="type"><label for="f-type"><span data-i18n="f.type"></span> <i aria-hidden="true">*</i></label>
+            <select id="f-type" name="type" required>
+              <option value="" data-i18n="f.select"></option>
+              <option value="franchise" data-i18n="f.type.franchise"></option>
+              <option value="location" data-i18n="f.type.location"></option>
+              <option value="partnership" data-i18n="f.type.partnership"></option>
+              <option value="other" data-i18n="f.type.other"></option>
+            </select><p class="fld-err" id="e-type"></p></div>
+          <div class="fr-row">
+            <div class="fld" data-field="budget"><label for="f-budget"><span data-i18n="f.budget"></span> <small data-i18n="f.optional"></small></label><select id="f-budget" name="budget"></select><p class="fld-err" id="e-budget"></p></div>
+            <div class="fld" data-field="experience"><label for="f-experience"><span data-i18n="f.experience"></span> <small data-i18n="f.optional"></small></label>
+              <select id="f-experience" name="experience">
+                <option value="" data-i18n="f.budgetNone"></option>
+                <option value="none" data-i18n="f.exp.none"></option>
+                <option value="business" data-i18n="f.exp.business"></option>
+                <option value="hospitality" data-i18n="f.exp.hospitality"></option>
+                <option value="multi" data-i18n="f.exp.multi"></option>
+              </select><p class="fld-err" id="e-experience"></p></div>
+          </div>
+          <div class="fld" data-field="message"><label for="f-message"><span data-i18n="f.message"></span> <small data-i18n="f.optional"></small></label><textarea id="f-message" name="message" rows="5" maxlength="3000" data-i18n-ph="f.messagePh"></textarea><p class="fld-err" id="e-message"></p></div>
+
+          <!-- Bot tuzağı: insanlar görmez, botlar doldurur -->
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <fieldset class="fr-kvkk">
+            <legend data-i18n="f.kvkkTitle"></legend>
+            <details>
+              <summary data-i18n="f.kvkkShow"></summary>
+              <p data-f="kvkkText"></p>
+            </details>
+            <div class="fld chk" data-field="consentKvkk"><label><input type="checkbox" name="consentKvkk" required> <span data-i18n="f.kvkkRead"></span> <i aria-hidden="true">*</i></label><p class="fld-err" id="e-consentKvkk"></p></div>
+            <div class="fld chk" data-field="consentContact"><label><input type="checkbox" name="consentContact" required> <span data-i18n="f.consent"></span> <i aria-hidden="true">*</i></label><p class="fld-err" id="e-consentContact"></p></div>
+          </fieldset>
+
+          <button class="btn btn-gold btn-block" type="submit" id="frSubmit"><span data-i18n="f.submit"></span></button>
+          <p class="fr-req"><i aria-hidden="true">*</i> <span data-i18n="f.req"></span></p>
+        </form>
+
+        <div class="fr-success" id="frSuccess" tabindex="-1" hidden>
+          <p class="label"><span class="num">✓</span><span>The Old Belfast</span></p>
+          <h2 data-f="successTitle"></h2>
+          <p data-f="successText"></p>
+          <a class="btn btn-line" href="/" data-keep-lang data-i18n="f.again"></a>
+        </div>
+        <div class="fr-closed" id="frClosed" hidden><p data-i18n="err.closed"></p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="brand"><img data-img="logo" alt=""><span><strong>The Old Belfast</strong><small>Irish Pub</small></span></div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/lokasyonlar/" data-keep-lang data-i18n="footer.locations"></a>
+      <a href="/franchise/" data-keep-lang data-i18n="footer.franchise"></a>
+      <a data-shop data-i18n="nav.shop"></a>
+    </nav>
+    <div class="lang-pills" data-lang-switch></div>
+    <p class="muted small">© <span id="year"></span> The Old Belfast Irish Pub · <span data-i18n="footer.rights"></span></p>
+  </div>
+</footer>
+
+<script src="/js/i18n.js"></script>
+<script src="/js/page.js"></script>
+<script src="/js/franchise.js"></script>
+</body>
+</html>
