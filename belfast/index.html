@@ -37,6 +37,12 @@
 </div>
 
 <header class="nav" id="nav">
+  <a class="nav-strip" href="#franchise">
+    <span class="nav-strip-k" data-i18n="strip.k"></span>
+    <span class="nav-strip-long" data-i18n="strip.text"></span>
+    <span class="nav-strip-short" data-i18n="strip.short"></span>
+    <b aria-hidden="true">→</b>
+  </a>
   <div class="nav-inner">
     <div class="nav-left">
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -81,6 +87,7 @@
     <div class="hero-frame">
       <div class="hero-media" data-pic="hero" data-pic-m="heroMobile" data-sizes="100vw" data-eager></div>
       <!-- Sinematik arka plan videosu (admin → Görseller & Galeri). Yüklenene kadar ve oynatılamazsa fotoğraf görünür. -->
+      <video class="hero-video-bg" id="heroVideoBg" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
       <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
       <div class="hero-veil" aria-hidden="true"></div>
       <p class="hero-side" aria-hidden="true">Liman · Konyaaltı · Antalya</p>

@@ -275,3 +275,8 @@ Object.assign(window.I18N.ru, {
   "shopPromo.z1": "VIP-стол", "shopPromo.z2": "Барная стойка", "shopPromo.z3": "Одежда", "shopPromo.z4": "Аксессуары и подарки",
   "shopPromo.cta": "Осмотреть паб",
 });
+
+/* Üstteki franchise şeridi */
+Object.assign(window.I18N.tr, { "strip.k": "Franchise", "strip.text": "The Old Belfast'ı şehrinize taşıyın — iş ortaklığı fırsatlarını keşfedin", "strip.short": "İş ortaklığı fırsatları" });
+Object.assign(window.I18N.en, { "strip.k": "Franchise", "strip.text": "Bring The Old Belfast to your city — explore partnership opportunities", "strip.short": "Partnership opportunities" });
+Object.assign(window.I18N.ru, { "strip.k": "Франшиза", "strip.text": "Откройте The Old Belfast в своём городе — узнайте о партнёрстве", "strip.short": "Возможности партнёрства" });

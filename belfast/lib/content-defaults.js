@@ -118,7 +118,7 @@ function normalizeFranchise(f) {
 const vpath = (s) => { const v = str(s, 300); return /^(img\/)[\w./-]+\.(mp4|webm)$/i.test(v) ? v : ""; };
 const pos = (s, d) => { const v = str(s, 30); return /^\d{1,3}% \d{1,3}%$/.test(v) ? v : d; };
 function normalizeVideo(v) {
-  const d = { enabled: true, desktop: "img/video/hero-1280.mp4", mobile: "img/video/hero-mobile-540.mp4", poster: "img/video/hero-poster.webp", posterMobile: "img/video/hero-poster-m.webp", posDesktop: "50% 50%", posMobile: "50% 50%" };
+  const d = { enabled: true, desktop: "img/video/hero-1280.mp4", mobile: "", poster: "img/video/hero-poster.webp", posterMobile: "", posDesktop: "50% 50%", posMobile: "50% 50%" };
   if (!v || typeof v !== "object") return d;
   return {
     enabled: v.enabled !== false,

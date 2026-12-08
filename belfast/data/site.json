@@ -4791,9 +4791,9 @@
           "h": 966
         },
         "mobile": {
-          "src": "shop/photos/v2/m-bar.webp",
-          "w": 1152,
-          "h": 2048
+          "src": "shop/photos/v2/m-bar-front.webp",
+          "w": 1005,
+          "h": 1256
         },
         "spot": {
           "x": 0.78,
@@ -4821,9 +4821,9 @@
           "ru": "Паб, который можно надеть"
         },
         "desktop": {
-          "src": "shop/photos/v2/apparel.webp",
-          "w": 1200,
-          "h": 675
+          "src": "shop/photos/v2/jersey-wide.webp",
+          "w": 1536,
+          "h": 1025
         },
         "mobile": {
           "src": "shop/photos/v2/m-jersey.webp",
@@ -4856,9 +4856,9 @@
           "ru": "Небольшие сувениры на память"
         },
         "desktop": {
-          "src": "shop/photos/v2/gifts.webp",
-          "w": 1251,
-          "h": 704
+          "src": "shop/photos/v2/mugs-wide.webp",
+          "w": 1536,
+          "h": 1025
         },
         "mobile": {
           "src": "shop/photos/v2/m-mugs.webp",
@@ -5075,14 +5075,14 @@
           ]
         },
         "pos": {
-          "x": 0.39,
-          "y": 0.444,
+          "x": 0.395,
+          "y": 0.436,
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.8455,
-          "y": 0.3589,
-          "src": "shop/photos/v2/m-bar.webp"
+          "x": 0.134,
+          "y": 0.436,
+          "src": "shop/photos/v2/m-bar-front.webp"
         }
       },
       {
@@ -5126,14 +5126,14 @@
           ]
         },
         "pos": {
-          "x": 0.605,
-          "y": 0.428,
+          "x": 0.614,
+          "y": 0.448,
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.7292,
-          "y": 0.4346,
-          "src": "shop/photos/v2/m-bar.webp"
+          "x": 0.716,
+          "y": 0.448,
+          "src": "shop/photos/v2/m-bar-front.webp"
         }
       },
       {
@@ -5177,14 +5177,14 @@
           ]
         },
         "pos": {
-          "x": 0.7,
-          "y": 0.417,
+          "x": 0.668,
+          "y": 0.436,
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.5556,
-          "y": 0.4761,
-          "src": "shop/photos/v2/m-bar.webp"
+          "x": 0.858,
+          "y": 0.436,
+          "src": "shop/photos/v2/m-bar-front.webp"
         }
       },
       {
@@ -5228,9 +5228,9 @@
           ]
         },
         "pos": {
-          "x": 0.63,
-          "y": 0.17,
-          "src": "shop/photos/v2/apparel.webp"
+          "x": 0.51,
+          "y": 0.62,
+          "src": "shop/photos/v2/jersey-wide.webp"
         },
         "posM": {
           "x": 0.48,
@@ -5279,9 +5279,9 @@
           ]
         },
         "pos": {
-          "x": 0.53,
-          "y": 0.4,
-          "src": "shop/photos/v2/apparel.webp"
+          "x": 0.3,
+          "y": 0.52,
+          "src": "shop/photos/v2/jersey-wide.webp"
         },
         "posM": {
           "x": 0.7,
@@ -5330,9 +5330,9 @@
           ]
         },
         "pos": {
-          "x": 0.74,
-          "y": 0.53,
-          "src": "shop/photos/v2/apparel.webp"
+          "x": 0.7,
+          "y": 0.47,
+          "src": "shop/photos/v2/jersey-wide.webp"
         },
         "posM": {
           "x": 0.55,
@@ -5381,9 +5381,9 @@
           ]
         },
         "pos": {
-          "x": 0.42,
-          "y": 0.38,
-          "src": "shop/photos/v2/gifts.webp"
+          "x": 0.56,
+          "y": 0.56,
+          "src": "shop/photos/v2/mugs-wide.webp"
         },
         "posM": {
           "x": 0.52,
@@ -5432,9 +5432,9 @@
           ]
         },
         "pos": {
-          "x": 0.53,
-          "y": 0.71,
-          "src": "shop/photos/v2/gifts.webp"
+          "x": 0.2,
+          "y": 0.36,
+          "src": "shop/photos/v2/mugs-wide.webp"
         },
         "posM": {
           "x": 0.28,
@@ -5483,9 +5483,9 @@
           ]
         },
         "pos": {
-          "x": 0.78,
-          "y": 0.45,
-          "src": "shop/photos/v2/gifts.webp"
+          "x": 0.8,
+          "y": 0.68,
+          "src": "shop/photos/v2/mugs-wide.webp"
         },
         "posM": {
           "x": 0.76,
@@ -5650,5 +5650,192 @@
       ],
       "verifyNote": "Adres Google Haritalar kaydından. Google'da saatler 18:00 – 04:00 görünüyor — teyit edilmeden yayınlanmadı. Son Instagram gönderisi 28 Eylül 2026; şubenin hâlâ açık olduğunu teyit edin. Telefon bulunamadı. Fotoğraf yok."
     }
+  ],
+  "franchise": {
+    "enabled": true,
+    "consentVersion": "2026-12",
+    "images": {
+      "home": "img/v2/bar-front-1536.webp",
+      "homeMobile": "img/v2/fr-hall-1536.webp",
+      "hero": "img/v2/venue-pano-1536.webp",
+      "heroMobile": "img/v2/reserve-bar-1536.webp",
+      "story": "img/v2/story-main-1536.webp",
+      "concept": "img/v2/gal-taps-1536.webp",
+      "vision": "img/v2/gal-booths-1536.webp"
+    },
+    "heroEyebrow": {
+      "tr": "İş ortaklığı",
+      "en": "Partnership",
+      "ru": "Партнёрство"
+    },
+    "heroTitle1": {
+      "tr": "Pub kültürünü",
+      "en": "Let's grow",
+      "ru": "Давайте вместе"
+    },
+    "heroTitle2": {
+      "tr": "birlikte büyütelim.",
+      "en": "pub culture together.",
+      "ru": "растить культуру паба."
+    },
+    "heroLead": {
+      "tr": "The Old Belfast'ı yeni şehirlere ve yeni masalara taşımak isteyen girişimcilerle tanışmak istiyoruz.",
+      "en": "We'd like to meet entrepreneurs who want to bring The Old Belfast to new cities and new tables.",
+      "ru": "Мы хотим познакомиться с предпринимателями, которые хотят открыть The Old Belfast в новых городах."
+    },
+    "storyTitle": {
+      "tr": "Bir pint, bir hikâye.",
+      "en": "A pint, a story.",
+      "ru": "Пинта и история."
+    },
+    "storyText": {
+      "tr": "The Old Belfast; ahşap, pirinç ve loş amber ışığın altında, iyi bir biranın ve iyi bir sohbetin etrafında toplanan insanlar için var. Bizim için pub bir mekândan fazlası: mahallenin oturma odası.",
+      "en": "The Old Belfast exists for people who gather around a good beer and a good conversation, under wood, brass and low amber light. To us a pub is more than a venue — it's the neighbourhood's living room.",
+      "ru": "The Old Belfast — для тех, кто собирается за хорошим пивом и хорошей беседой среди дерева, латуни и тёплого янтарного света. Для нас паб — больше, чем заведение: это гостиная всего района."
+    },
+    "conceptTitle": {
+      "tr": "Mekân ve deneyim",
+      "en": "The venue & the experience",
+      "ru": "Атмосфера и впечатления"
+    },
+    "concept": [
+      {
+        "title": {
+          "tr": "Fıçıdan bardağa",
+          "en": "From keg to glass",
+          "ru": "Из бочки в бокал"
+        },
+        "text": {
+          "tr": "Özenle seçilmiş fıçı ve şişe biralar, doğru sıcaklıkta ve doğru bardakta.",
+          "en": "Carefully chosen draught and bottled beers, at the right temperature in the right glass.",
+          "ru": "Тщательно подобранное разливное и бутылочное пиво — правильной температуры и в правильном бокале."
+        }
+      },
+      {
+        "title": {
+          "tr": "Barmen imzası",
+          "en": "The bartender's signature",
+          "ru": "Почерк бармена"
+        },
+        "text": {
+          "tr": "Kendi tariflerimizle hazırlanan kokteyller ve viski seçkisi.",
+          "en": "Cocktails made to our own recipes and a considered whisky list.",
+          "ru": "Коктейли по нашим собственным рецептам и продуманная винная карта виски."
+        }
+      },
+      {
+        "title": {
+          "tr": "Masadaki sıcaklık",
+          "en": "Warmth at the table",
+          "ru": "Тепло за столом"
+        },
+        "text": {
+          "tr": "Canlı müzik, maç yayınları ve pub mutfağıyla uzun ve keyifli akşamlar.",
+          "en": "Live music, match screenings and pub food for long, easy evenings.",
+          "ru": "Живая музыка, трансляции матчей и паб-кухня для долгих приятных вечеров."
+        }
+      }
+    ],
+    "visionTitle": {
+      "tr": "Büyüme vizyonu",
+      "en": "Our vision for growth",
+      "ru": "Видение роста"
+    },
+    "visionText": {
+      "tr": "Yeni lokasyonlarda aynı sıcaklığı ve aynı özeni korumak önceliğimiz. Her yeni şubeyi mekânın ruhu, ekibi ve bulunduğu şehirle birlikte değerlendiriyoruz.",
+      "en": "Keeping the same warmth and the same care in every new location is our priority. We assess each new branch together with its space, its team and its city.",
+      "ru": "Наш приоритет — сохранить то же тепло и ту же заботу в каждом новом месте. Каждый новый филиал мы оцениваем вместе с его пространством, командой и городом."
+    },
+    "visionNote": {
+      "tr": "Franchise koşulları, yatırım bilgileri ve süreç ayrıntıları; başvurunuz değerlendirildikten sonra birebir görüşmede paylaşılır.",
+      "en": "Franchise terms, investment details and the process are shared in a one-to-one meeting after your application has been reviewed.",
+      "ru": "Условия франшизы, инвестиционные детали и порядок работы обсуждаются на личной встрече после рассмотрения заявки."
+    },
+    "inviteTitle1": {
+      "tr": "Masaya bir",
+      "en": "Pull up",
+      "ru": "Ещё один стул"
+    },
+    "inviteTitle2": {
+      "tr": "sandalye daha.",
+      "en": "another chair.",
+      "ru": "к нашему столу."
+    },
+    "inviteText": {
+      "tr": "Kendi şehrinizde bir The Old Belfast açmayı, mekânınızı önermeyi ya da iş ortaklığı görüşmeyi düşünüyorsanız sizi dinlemek isteriz.",
+      "en": "If you're thinking of opening a The Old Belfast in your city, suggesting a venue or discussing a partnership, we'd love to hear from you.",
+      "ru": "Если вы думаете открыть The Old Belfast в своём городе, предложить помещение или обсудить партнёрство — мы будем рады вас выслушать."
+    },
+    "formTitle": {
+      "tr": "Başvuru formu",
+      "en": "Application form",
+      "ru": "Форма заявки"
+    },
+    "formIntro": {
+      "tr": "Formu doldurun; ekibimiz başvurunuzu inceleyip sizinle iletişime geçsin. Zorunlu alanlar * ile işaretlidir.",
+      "en": "Fill in the form and our team will review your application and get in touch. Required fields are marked *.",
+      "ru": "Заполните форму — наша команда рассмотрит заявку и свяжется с вами. Обязательные поля отмечены *."
+    },
+    "successTitle": {
+      "tr": "Teşekkür ederiz.",
+      "en": "Thank you.",
+      "ru": "Спасибо."
+    },
+    "successText": {
+      "tr": "Başvurunuz bize ulaştı. Ekibimiz bilgilerinizi inceleyecek ve uygun görülmesi hâlinde belirttiğiniz iletişim bilgileri üzerinden sizinle iletişime geçecek.",
+      "en": "Your application has reached us. Our team will review it and, where appropriate, contact you using the details you provided.",
+      "ru": "Ваша заявка получена. Наша команда рассмотрит её и при необходимости свяжется с вами по указанным контактам."
+    },
+    "kvkkText": {
+      "tr": "Bu formda paylaştığınız ad soyad, iletişim bilgileri, şehir/ülke ve başvuru ayrıntıları; yalnızca franchise ve iş ortaklığı başvurunuzun değerlendirilmesi ve sizinle bu amaçla iletişime geçilmesi için işlenir. Verileriniz üçüncü kişilerle paylaşılmaz, yalnızca yetkili ekip tarafından görüntülenir ve başvurunun değerlendirilmesi için gerekli süre boyunca saklanır. 6698 sayılı KVKK'nın 11. maddesi kapsamındaki haklarınızı kullanmak (bilgi talebi, düzeltme, silme) için bizimle iletişime geçebilirsiniz.",
+      "en": "The name, contact details, city/country and application details you share in this form are processed only to review your franchise/partnership application and to contact you about it. Your data is not shared with third parties, is viewed only by the authorised team and is kept only as long as needed to review the application. You may contact us to exercise your rights under Turkish data protection law (KVKK, Article 11), including access, correction and deletion.",
+      "ru": "Указанные в форме имя, контакты, город/страна и детали заявки обрабатываются только для рассмотрения заявки на франшизу/партнёрство и связи с вами по этому вопросу. Данные не передаются третьим лицам, доступны только уполномоченной команде и хранятся только в течение срока, необходимого для рассмотрения заявки. Вы можете связаться с нами, чтобы воспользоваться правами по закону Турции о защите персональных данных (KVKK, ст. 11): запросить сведения, исправить или удалить данные."
+    },
+    "budgets": [
+      {
+        "id": "b1",
+        "label": {
+          "tr": "2 milyon ₺'ye kadar",
+          "en": "Up to ₺2 million",
+          "ru": "До 2 млн ₺"
+        }
+      },
+      {
+        "id": "b2",
+        "label": {
+          "tr": "2 – 5 milyon ₺",
+          "en": "₺2 – 5 million",
+          "ru": "2 – 5 млн ₺"
+        }
+      },
+      {
+        "id": "b3",
+        "label": {
+          "tr": "5 – 10 milyon ₺",
+          "en": "₺5 – 10 million",
+          "ru": "5 – 10 млн ₺"
+        }
+      },
+      {
+        "id": "b4",
+        "label": {
+          "tr": "10 milyon ₺ ve üzeri",
+          "en": "₺10 million or more",
+          "ru": "От 10 млн ₺"
+        }
+      }
+    ]
+  },
+  "video": {
+    "enabled": true,
+    "desktop": "img/video/hero-1280.mp4",
+    "mobile": "",
+    "poster": "img/video/hero-poster.webp",
+    "posterMobile": "",
+    "posDesktop": "50% 50%",
+    "posMobile": "50% 50%"
+  },
+  "migrations": [
+    "2026-12-08-shop-scenes-and-photos"
   ]
 }

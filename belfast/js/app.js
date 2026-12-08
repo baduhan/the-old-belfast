@@ -92,12 +92,23 @@
     if (V.poster || V.posterMobile) $(".hero-media").innerHTML = pic(V.poster || V.posterMobile, "The Old Belfast Irish Pub", "100vw", true, V.posterMobile || null);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = navigator.connection && navigator.connection.saveData;
-    if (reduce.matches || saveData) return;
+    /* Mobil "sinema kadrajı": yatay video telefonda zorla kırpılıp büyütülmez; orijinal 16:9 oranında, keskin olarak
+       gösterilir, arkasını aynı videonun bulanık kopyası doldurur. Ayrı dikey bir mobil video yüklenmişse tam ekran kaplar. */
+    const bg = $("#heroVideoBg");
+    const setLetterbox = (on) => {
+      hero.classList.toggle("vid-letterbox", on);
+      if (on) { el.poster = V.poster ? V.poster : ""; el.hidden = false; }
+      else { el.removeAttribute("poster"); if (bg) { bg.pause(); bg.removeAttribute("src"); bg.hidden = true; } }
+    };
+    const mobileIsLandscape = () => !V.mobile; // ayrı mobil video yoksa masaüstü (yatay) video kullanılır
+    if (mq.matches) setLetterbox(mobileIsLandscape());
+    if (reduce.matches || saveData) return; // yalnızca kapak (mobilde kadraj içinde kapak görüntüsü)
     let current = "";
     const load = () => {
       const mobile = mq.matches;
       const src = (mobile ? V.mobile || V.desktop : V.desktop || V.mobile) || "";
       el.style.objectPosition = mobile ? V.posMobile : V.posDesktop;
+      setLetterbox(mobile && mobileIsLandscape());
       if (!src) { el.hidden = true; hero.classList.remove("has-video"); return; }
       if (src === current) return;
       current = src;
@@ -107,10 +118,21 @@
       el.load();
       const p = el.play();
       if (p && p.catch) p.catch(() => fail());
+      if (bg && hero.classList.contains("vid-letterbox")) { bg.hidden = false; bg.src = src; bg.play().catch(() => {}); }
     };
-    const fail = () => { el.hidden = true; el.removeAttribute("src"); hero.classList.remove("video-on", "has-video"); };
+    const fail = () => {
+      el.hidden = true; el.removeAttribute("src"); hero.classList.remove("video-on", "has-video", "vid-letterbox");
+      if (bg) { bg.pause(); bg.removeAttribute("src"); bg.hidden = true; }
+    };
     el.addEventListener("playing", () => hero.classList.add("video-on"));
     el.addEventListener("error", fail);
+    // Admin'den yüklenen mobil video yatay çıkarsa o da kadraj içinde gösterilir
+    el.addEventListener("loadedmetadata", () => {
+      if (!mq.matches || !V.mobile) return;
+      const land = el.videoWidth > el.videoHeight;
+      setLetterbox(land);
+      if (land && bg) { bg.hidden = false; bg.src = el.currentSrc; bg.play().catch(() => {}); }
+    });
     hero.classList.add("has-video");
     // Sayfanın ilk çizimini geciktirmesin: yükleme bittikten sonra başlat
     const start = () => load();
@@ -118,7 +140,11 @@
     mq.addEventListener("change", load);
     reduce.addEventListener("change", (e) => { if (e.matches) { el.pause(); fail(); } });
     // Sekme arka plandayken durdur, dönünce devam et
-    document.addEventListener("visibilitychange", () => { if (el.hidden) return; if (document.hidden) el.pause(); else el.play().catch(() => {}); });
+    document.addEventListener("visibilitychange", () => {
+      if (el.hidden || !el.src) return;
+      const vids = [el, ...(bg && !bg.hidden ? [bg] : [])];
+      vids.forEach((v) => (document.hidden ? v.pause() : v.play().catch(() => {})));
+    });
   }
 
   const priceHTML = (n) => {

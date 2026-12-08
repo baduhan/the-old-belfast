@@ -127,17 +127,21 @@ function CloseUp({
     };
     const { cw, ch, left, top, sx, sy, ox, oy, limX } = fit(1);
     // Noktalar ürünün üstünde kalır; yalnızca ekran kenarından taşmaz ve birbirine çok yaklaşırsa hafifçe ayrılır
+    // Kaydırılabilir sahnede (fotoğraf ekrandan genişse) noktalar yatayda fotoğraf sınırında kalır: ürünün üstünden kaymaz
+    const pan = limX > 24;
     const b = {
-      x0: Math.max(22, 22 - ox), x1: Math.min(cw - 22, vp.w - 22 - ox),
+      x0: pan ? 22 : Math.max(22, 22 - ox), x1: pan ? cw - 22 : Math.min(cw - 22, vp.w - 22 - ox),
       y0: Math.max(22, (portrait ? 84 : 96) - oy), y1: Math.min(ch - 22, vp.h - 22 - oy),
     };
     const dots = relax(placed.map((p) => ({ id: p.id, x: p[key]!.x * cw, y: p[key]!.y * ch })), b, portrait ? 48 : 40);
-    return { cw, ch, left, top, sx, sy, limX, dots };
+    const offscreen = Object.values(dots).some((q) => ox + q.x < 18 || ox + q.x > vp.w - 18);
+    return { cw, ch, left, top, sx, sy, limX, dots, offscreen };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vp.w, vp.h, photo.src, placed.map((p) => p.id + p[key]!.x + p[key]!.y).join()]);
 
   const x = useMotionValue(L.sx);
-  const draggable = L.limX > 24 && !portrait;
+  const draggable = L.limX > 24;
+  const [swiped, setSwiped] = useState(false);
 
   return (
     <motion.div
@@ -153,6 +157,7 @@ function CloseUp({
         dragConstraints={{ left: -L.limX, right: L.limX }}
         dragElastic={0.08}
         dragMomentum={false}
+        onDragStart={() => setSwiped(true)}
         initial={{ scale: 1.15 }}
         animate={{ scale: 1, transition: { delay: 0.8, duration: 1.3, ease: [0.22, 1, 0.36, 1] } }}
         exit={{ scale: 1.05, transition: { duration: 0.6 } }}
@@ -164,6 +169,21 @@ function CloseUp({
           <Hotspot key={p.id} product={p} left={L.dots[p.id].x} top={L.dots[p.id].y} index={i} active={selectedId === p.id} lang={lang} t={t} onSelect={onSelect} />
         ))}
       </motion.div>
+      {/* Bazı ürünler ekran dışında kaldıysa: sahneyi yana kaydırma ipucu (ilk kaydırmada kaybolur) */}
+      <AnimatePresence>
+        {L.offscreen && draggable && !swiped && (
+          <motion.p
+            key="swipe"
+            className="pointer-events-none absolute left-1/2 top-[max(5.5rem,calc(env(safe-area-inset-top)+4.5rem))] z-10 -translate-x-1/2 whitespace-nowrap rounded-full border border-brass/35 bg-black/60 px-4 py-2 text-xs font-medium text-cream backdrop-blur-md"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0, transition: { delay: 2.2, duration: 0.5 } }}
+            exit={{ opacity: 0, transition: { duration: 0.3 } }}
+          >
+            <span aria-hidden="true" className="mr-1.5 text-brass-light">⇆</span>
+            {t("swipe")}
+          </motion.p>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
