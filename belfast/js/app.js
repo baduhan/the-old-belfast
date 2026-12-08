@@ -56,6 +56,27 @@
     const v = n * r;
     return "≈ " + new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency, maximumFractionDigits: v < 20 ? 2 : 0 }).format(v);
   }
+  /* ---------- Duyarlı görseller ----------
+     img/v2/<ad>-<genişlik>.webp biçimindeki (grade-v2 çıktısı) görseller için AVIF + WebP srcset üretir;
+     admin panelinden yüklenen diğer görseller düz <img> olarak gösterilir. */
+  const V2 = /^(.*\/v2\/[\w-]+)-(\d+)\.webp$/;
+  const srcset = (base, ext) => [640, 1024, 1536].map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+  function pic(src, alt = "", sizes = "100vw", eager = false, mobileSrc = null) {
+    if (!src) return "";
+    const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+    const m = V2.exec(src), mm = mobileSrc && V2.exec(mobileSrc);
+    if (!m) return `<img src="${esc(src)}" alt="${esc(alt)}" ${load} decoding="async">`;
+    const mob = mm ? `<source media="(max-width: 680px)" type="image/avif" srcset="${srcset(mm[1], "avif")}" sizes="100vw"><source media="(max-width: 680px)" type="image/webp" srcset="${srcset(mm[1], "webp")}" sizes="100vw">` : "";
+    return `<picture>${mob}<source type="image/avif" srcset="${srcset(m[1], "avif")}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(m[1], "webp")}" sizes="${sizes}"><img src="${esc(src)}" alt="${esc(alt)}" sizes="${sizes}" ${load} decoding="async"></picture>`;
+  }
+  function fillPics() {
+    $$("[data-pic]").forEach((el) => {
+      const src = S.images[el.dataset.pic];
+      el.hidden = !src;
+      el.innerHTML = pic(src, "The Old Belfast Irish Pub, Liman", el.dataset.sizes || "100vw", "eager" in el.dataset, el.dataset.picM ? S.images[el.dataset.picM] : null);
+    });
+  }
+
   const priceHTML = (n) => {
     const a = approx(n);
     return `<span class="price">${fmt(n)}</span>${a ? `<span class="approx-p">${a}</span>` : ""}`;
@@ -75,6 +96,7 @@
     const st = S.settings, img = S.images;
     $$("[data-img]").forEach((el) => { if (img[el.dataset.img]) el.src = img[el.dataset.img]; });
     $$("[data-bg]").forEach((el) => { if (img[el.dataset.bg]) el.style.backgroundImage = `url("${img[el.dataset.bg]}")`; });
+    fillPics();
     $("#priceUpdate").textContent = st.priceUpdate || "";
     $("#phoneLink").textContent = st.phoneDisplay;
     $("#phoneLink").href = "tel:+" + st.whatsapp;
@@ -189,17 +211,21 @@
   }
   function renderEvents() {
     const ev = (S.events || []).filter((e) => !e.hidden);
-    $("#events").innerHTML = ev.map((e) => `<article class="event reveal in">
-        <div class="ev-icon">${icon(e.type)}</div>
-        <div><p class="ev-day">${esc(tx(e.day))}</p><h3>${esc(tx(e.title))}</h3><p class="muted">${esc(tx(e.desc))}</p></div>
-        <a href="#rezervasyon" class="ev-cta">${esc(t("whatson.book"))} →</a>
-      </article>`).join("");
+    $("#events").innerHTML = ev.map((e) => `<li class="event">
+        <p class="ev-day">${icon(e.type)}<span>${esc(tx(e.day))}</span></p>
+        <div class="ev-body"><h3>${esc(tx(e.title))}</h3><p>${esc(tx(e.desc))}</p></div>
+        <a href="#rezervasyon" class="ev-cta">${esc(t("whatson.book"))} <span aria-hidden="true">→</span></a>
+      </li>`).join("");
     $("#etkinlik").hidden = !ev.length;
   }
   let figs = [];
   function renderGallery() {
     figs = S.gallery || [];
-    $("#gallery").innerHTML = figs.map((g, i) => `<figure class="${i === 0 ? "g-wide" : i === 1 ? "g-tall" : ""}" data-gi="${i}"><img src="${esc(g.src)}" alt="${esc(tx(g.caption))}" loading="lazy"><figcaption>${esc(tx(g.caption))}</figcaption></figure>`).join("");
+    $("#gallery").innerHTML = figs.map((g, i) => `<li class="frame-${i % 3}">
+        <figure data-gi="${i}" tabindex="0" role="button" aria-label="${esc(tx(g.caption))}">
+          ${pic(g.src, tx(g.caption), "(max-width: 680px) 80vw, 34vw")}
+          <figcaption><span>${String(i + 1).padStart(2, "0")}</span>${esc(tx(g.caption))}</figcaption>
+        </figure></li>`).join("");
   }
   function renderStats() {
     const count = (ids, skip) => S.categories.filter((c) => ids.includes(c.id)).reduce((s, c) => s + c.items.filter((i) => !i.hidden && !(skip && skip(i))).length, 0);
@@ -221,19 +247,26 @@
 
   function renderSignature() {
     const items = (S.signature || []).map((id) => P.get(String(id))).filter(visible);
-    $("#sigGrid").innerHTML = items.map((p) => `<article class="sig-card">
-        <div class="img" data-open="${p.id}">${p.img ? `<img src="${esc(p.img)}" alt="${esc(tx(p.name))}" loading="lazy">` : ""}</div>
-        <div class="body"><span class="kicker">${esc(tx(p.cat.title))}</span><h3 data-open="${p.id}">${esc(tx(p.name))}</h3><p>${esc(tx(p.desc))}</p>
-        <div class="foot"><span class="price-wrap">${priceHTML(p.price)}</span>${ctrl(p.id)}</div></div></article>`).join("");
+    $("#sigGrid").innerHTML = items.map((p, i) => `<li class="sig-item">
+        <span class="sig-no">${String(i + 1).padStart(2, "0")}</span>
+        <div class="sig-main" data-open="${p.id}">
+          <span class="kicker">${esc(tx(p.cat.title))}</span>
+          <h3>${esc(tx(p.name))}</h3>
+          <p>${esc(tx(p.desc))}</p>
+        </div>
+        <div class="sig-side"><span class="price-wrap">${priceHTML(p.price)}</span>${ctrl(p.id)}</div>
+      </li>`).join("");
     $("#imza").hidden = !items.length;
   }
   function renderPromos() {
     const c = S.categories.find((x) => x.promo && !x.hidden);
     const items = c ? c.items.map((i) => P.get(i.id)).filter(visible) : [];
-    $("#promoGrid").innerHTML = items.map((p) => `<article class="promo">
-        <div class="thumb" data-open="${p.id}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ""}</div>
-        <div style="flex:1;min-width:0"><h3 data-open="${p.id}">${esc(tx(p.name))}</h3>${tx(p.desc) ? `<p class="small muted">${esc(tx(p.desc))}</p>` : ""}
-        <div class="row-end"><span class="price-wrap">${priceHTML(p.price)}</span>${ctrl(p.id)}</div></div></article>`).join("");
+    $("#promoGrid").innerHTML = items.map((p) => `<li class="deal">
+        <div class="deal-name" data-open="${p.id}"><h3>${esc(tx(p.name))}</h3>${tx(p.desc) ? `<p>${esc(tx(p.desc))}</p>` : ""}</div>
+        <span class="dots" aria-hidden="true"></span>
+        <span class="price-wrap">${priceHTML(p.price)}</span>
+        <div class="deal-act">${ctrl(p.id)}</div>
+      </li>`).join("");
     $("#kampanyalar").hidden = !items.length;
     const more = $("#dealsMore"), grid = $("#promoGrid");
     more.hidden = items.length <= 4;
@@ -255,9 +288,12 @@
         <h4><span class="li-name" data-open="${p.id}">${esc(tx(p.name))}${badge(p.badge, true)} ${tagsHTML(p.tags)}</span><span class="dots"></span><span class="price-wrap">${priceHTML(p.price)}</span></h4>
         ${tx(p.desc) ? `<p>${esc(tx(p.desc))}</p>` : ""}<div class="act">${ctrl(p.id)}</div></div>`;
 
-    $("#menuList").innerHTML = shown.map((c) => {
+    const photos = !!S.settings.showProductPhotos; // kaynağı doğrulanmamış ürün fotoğrafları varsayılan kapalı
+    const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
+    $("#menuList").innerHTML = shown.map((c, ci) => {
       const items = c.items.filter((i) => !i.hidden).map((i) => P.get(i.id));
-      const isVisual = items.filter((p) => p.img).length > items.length / 2;
+      const isVisual = photos && items.filter((p) => p.img).length > items.length / 2;
+      const banner = S.banners?.[c.id];
       const groups = [];
       items.forEach((p) => {
         const k = p.sub ? tx(p.sub) : "";
@@ -265,8 +301,9 @@
         if (!g) groups.push((g = { k, items: [] }));
         g.items.push(p);
       });
-      return `<section class="cat" id="cat-${esc(c.id)}">
-        <div class="cat-head"><h3>${esc(tx(c.title))}</h3><span class="line"></span><span class="count">${esc(t("menu.items", { n: items.length }))}</span></div>
+      return `<section class="cat${banner ? " has-banner" : ""}" id="cat-${esc(c.id)}">
+        ${banner ? `<figure class="cat-banner">${pic(banner, tx(c.title), "(max-width: 680px) 100vw, 1200px")}</figure>` : ""}
+        <div class="cat-head"><span class="cat-no">${ROMAN[ci] || ci + 1}</span><h3>${esc(tx(c.title))}</h3><span class="line"></span><span class="count">${esc(t("menu.items", { n: items.length }))}</span></div>
         ${groups.map((g) => `<div class="grp">${g.k ? `<p class="sub-title">${esc(g.k)}</p>` : ""}<div class="${isVisual ? "grid" : "list"}">${g.items.map(isVisual ? card : li).join("")}</div></div>`).join("")}
       </section>`;
     }).join("");
@@ -315,7 +352,7 @@
     const p = P.get(sheetId);
     const tagLine = (p.tags || []).map((g) => `<span class="tag-l">${tagsHTML([g])} ${esc(t("tag." + g))}</span>`).join("");
     $("#sheetBody").innerHTML = `
-      ${p.img ? `<div class="sheet-img"><img src="${esc(p.img)}" alt="${esc(tx(p.name))}"></div>` : ""}
+      ${p.img && S.settings.showProductPhotos ? `<div class="sheet-img"><img src="${esc(p.img)}" alt="${esc(tx(p.name))}"></div>` : ""}
       <div class="sheet-content">
         <p class="kicker">${esc(tx(p.cat.title))}${p.sub ? " · " + esc(tx(p.sub)) : ""} ${badge(p.badge, true)}</p>
         <h3>${esc(tx(p.name))}</h3>
@@ -367,7 +404,7 @@
     }
     body.innerHTML = Object.entries(cart).map(([id, q]) => {
       const p = P.get(id);
-      return `<div class="ci"><div class="th">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : "🍺"}</div>
+      return `<div class="ci"><div class="th">${p.img && S.settings.showProductPhotos ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : esc(tx(p.name).trim().charAt(0))}</div>
         <div><h4>${esc(tx(p.name))}</h4><small>${fmt(p.price * q)}</small></div>${ctrl(id)}</div>`;
     }).join("");
   }

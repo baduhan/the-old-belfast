@@ -1,4 +1,4 @@
-/* Tüm koordinatlar ilgili fotoğrafın piksel uzayındadır (public/photos/*). */
+﻿/* Tüm koordinatlar ilgili fotoğrafın piksel uzayındadır (public/photos/*). */
 
 export type ZoneId = "bar" | "vip";
 export type ArtId = "pint" | "straws" | "kit" | "shaker" | "jigger" | "glass";
@@ -12,9 +12,9 @@ export interface Shot {
 /** /shop altında yayınlanınca görsel yollarının başına eklenir */
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-export const OVERVIEW: Shot = { src: `${BASE}/photos/overview.webp`, w: 2048, h: 910 };
+export const OVERVIEW: Shot = { src: `${BASE}/photos/v2/overview.webp`, w: 2048, h: 910 };
 /** Telefon (dikey ekran) için ana sahne: bar boyunca çekilmiş dikey kare */
-export const OVERVIEW_M: Shot = { src: `${BASE}/photos/m-overview.webp`, w: 1152, h: 2048 };
+export const OVERVIEW_M: Shot = { src: `${BASE}/photos/v2/m-overview.webp`, w: 1152, h: 2048 };
 
 /** Dikey ekranda kullanılan sahne ayarları (koordinatlar dikey fotoğrafın pikselinde) */
 export interface ZoneMobile {
@@ -64,13 +64,13 @@ export const ZONES: Record<ZoneId, Zone> = {
     rect: { x: 1120, y: 330, w: 760, h: 560 },
     focus: { x: 1640, y: 610 },
     zoom: 2.2,
-    shot: { src: `${BASE}/photos/bar.webp`, w: 1780, h: 940 },
+    shot: { src: `${BASE}/photos/v2/bar.webp`, w: 1572, h: 830 },
     m: {
       rect: { x: 720, y: 640, w: 432, h: 1340 },
       label: { x: 790, y: 860 },
       focus: { x: 900, y: 1000 },
       zoom: 1.7,
-      shot: { src: `${BASE}/photos/m-bar.webp`, w: 1152, h: 2048 },
+      shot: { src: `${BASE}/photos/v2/m-bar.webp`, w: 1152, h: 2048 },
     },
   },
   vip: {
@@ -80,13 +80,13 @@ export const ZONES: Record<ZoneId, Zone> = {
     rect: { x: 700, y: 560, w: 470, h: 330 },
     focus: { x: 935, y: 730 },
     zoom: 2.6,
-    shot: { src: `${BASE}/photos/vip.webp`, w: 1882, h: 1108 },
+    shot: { src: `${BASE}/photos/v2/vip.webp`, w: 1882, h: 1108 },
     m: {
       rect: { x: 0, y: 560, w: 430, h: 520 },
       label: { x: 340, y: 760 },
       focus: { x: 220, y: 820 },
       zoom: 2.2,
-      shot: { src: `${BASE}/photos/m-vip.webp`, w: 1152, h: 2048 },
+      shot: { src: `${BASE}/photos/v2/m-vip.webp`, w: 1152, h: 2048 },
     },
   },
 };
@@ -143,7 +143,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Negroni ve viski bazlı kokteyllerimizin servis edildiği kesme desenli kristal bardaklar. Ağır tabanı elde güzel bir ağırlık bırakır.",
     details: ["2 adet · 330 ml", "Kesme desenli kristal cam", "Elde yıkama önerilir"],
-    at: { x: 380, y: 390 },
+    at: { x: 242, y: 390 },
     atM: { x: 974, y: 735 },
   },
   {
@@ -156,7 +156,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Barmenlerimizin her gün kullandığı Japon tipi ölçü kapları. 25/50, 30/60 ve 15/30 ml çift taraflı; iç çizgilerle hassas ölçüm.",
     details: ["3 farklı ölçü", "Paslanmaz çelik + bakır kaplama", "İç ölçü çizgileri"],
-    at: { x: 1480, y: 430 },
+    at: { x: 1270, y: 430 },
     atM: { x: 840, y: 890 },
   },
   {
@@ -169,7 +169,7 @@ export const PRODUCTS: Product[] = [
     description:
       "Profesyonel barların tercihi iki parçalı ağırlıklı Boston shaker. Sıkı kapanır, hızlı soğutur, kolay açılır.",
     details: ["28 oz + 18 oz tin", "Ağırlıklı paslanmaz çelik", "Hawthorne süzgeçle uyumlu"],
-    at: { x: 1690, y: 380 },
+    at: { x: 1480, y: 380 },
     atM: { x: 640, y: 975 },
   },
 ];

@@ -30,14 +30,18 @@
     "ageGate": true,
     "mapQuery": "Belfast Irish Pub Liman, Atatürk Blv. No: 265 A, Konyaaltı/Antalya",
     "mapsUrl": "https://maps.google.com/?cid=1343882766217136986",
-    "shopUrl": "/shop/"
+    "shopUrl": "/shop/",
+    "showProductPhotos": false
   },
   "images": {
     "logo": "https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp",
-    "hero": "img/hero.webp",
-    "story1": "img/story-glasses.webp",
-    "story2": "img/story-mugs.webp",
-    "happyHour": "https://cdn.pardonapp.co/popup/98ca1770-40de-4bcb-8ad6-85ca87e0bd81.webp"
+    "hero": "img/v2/hero-wide-1536.webp",
+    "story1": "img/v2/story-main-1536.webp",
+    "story2": "img/v2/story-detail-1536.webp",
+    "happyHour": "https://cdn.pardonapp.co/popup/98ca1770-40de-4bcb-8ad6-85ca87e0bd81.webp",
+    "heroMobile": "img/v2/hero-tall-1536.webp",
+    "venue": "img/v2/venue-pano-1536.webp",
+    "reserve": "img/v2/reserve-bar-1536.webp"
   },
   "texts": {
     "heroEyebrow": {
@@ -222,51 +226,51 @@
   ],
   "gallery": [
     {
-      "src": "img/g-salon.webp",
+      "src": "img/v2/gal-bar-1536.webp",
       "caption": {
-        "tr": "Ana salon",
-        "en": "Main room",
-        "ru": "Главный зал"
+        "tr": "Yeşil bar",
+        "en": "The green bar",
+        "ru": "Зелёная стойка"
       }
     },
     {
-      "src": "img/g-bar.webp",
+      "src": "img/v2/gal-taps-1536.webp",
       "caption": {
-        "tr": "Bar tezgahı",
-        "en": "The bar",
-        "ru": "Барная стойка"
+        "tr": "Sekiz musluk",
+        "en": "Eight taps",
+        "ru": "Восемь кранов"
       }
     },
     {
-      "src": "img/g-taps.webp",
+      "src": "img/v2/gal-booths-1536.webp",
       "caption": {
-        "tr": "8 musluk",
-        "en": "8 taps",
-        "ru": "8 кранов"
+        "tr": "Chesterfield localar",
+        "en": "Chesterfield booths",
+        "ru": "Диваны честерфилд"
       }
     },
     {
-      "src": "img/g-booths.webp",
+      "src": "img/v2/gal-glasses-1536.webp",
       "caption": {
-        "tr": "Localar",
-        "en": "Booths",
-        "ru": "Ложи"
+        "tr": "Arka bar",
+        "en": "Back bar",
+        "ru": "Задняя стойка"
       }
     },
     {
-      "src": "img/g-counter.webp",
-      "caption": {
-        "tr": "Barmen tezgahı",
-        "en": "Behind the bar",
-        "ru": "За стойкой"
-      }
-    },
-    {
-      "src": "img/g-jersey.webp",
+      "src": "img/v2/gal-jersey-1536.webp",
       "caption": {
         "tr": "Maç köşesi",
         "en": "Match corner",
         "ru": "Футбольный уголок"
+      }
+    },
+    {
+      "src": "img/v2/counter-tools-1536.webp",
+      "caption": {
+        "tr": "Barmenin aletleri",
+        "en": "Bartender's tools",
+        "ru": "Инструменты бармена"
       }
     }
   ],
@@ -4711,5 +4715,9 @@
         }
       ]
     }
-  ]
+  ],
+  "banners": {
+    "fici-bira": "img/v2/gal-taps-1536.webp",
+    "kokteyl": "img/v2/counter-tools-1536.webp"
+  }
 }

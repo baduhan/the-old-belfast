@@ -277,6 +277,7 @@
             h("button", { class: "btn sm", onclick: (e) => { st.priceUpdate = new Date().toLocaleDateString("tr-TR"); e.target.previousSibling.value = st.priceUpdate; mark(); } }, "Bugün")))),
         h("div", { class: "row", style: { marginTop: "12px", gap: "18px" } },
           checkbox(st, "showConversion", "Yaklaşık döviz fiyatlarını göster"),
+          checkbox(st, "showProductPhotos", "Menüde ürün fotoğraflarını göster (yalnızca işletmeye ait gerçek fotoğraflar doğrulandıysa açın)"),
           checkbox(st, "ageGate", "18+ yaş doğrulamasını göster"))));
   }
 

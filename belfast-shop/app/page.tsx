@@ -72,8 +72,9 @@ function CloseUp({
   const { cw, ch } = cover(vp, shot);
   const items = PRODUCTS.filter((p) => p.zone === zone);
   const limit = Math.max(0, (cw - vp.w) / 2);
-  // Ürünlerin ortasına hizala (dikey karelerde tüm ürünler zaten ekranda)
-  const cx = items.reduce((s, p) => s + pos(p).x, 0) / items.length;
+  // Ürün noktalarını çevreleyen kutunun ortasına hizala (ağırlık merkezi kenardaki ürünü dışarıda bırakabiliyor)
+  const xs = items.map((p) => pos(p).x);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
   const startX = Math.max(-limit, Math.min(limit, -(cx / shot.w - 0.5) * cw));
   const x = useMotionValue(startX);
   const draggable = limit > 24 && !portrait;
@@ -344,8 +345,9 @@ export default function Home() {
                   Bir masaya <em className="text-brass-light">yaklaşın.</em>
                 </h1>
                 <p className="mt-3 max-w-md text-sm text-cream/70 md:text-base">
-                  Işıklı bölgelere dokunun; masadaki her şey satın alınabilir.
+                  Işıklı bölgelere dokunun, pub&apos;ın ürünlerini keşfedin.
                 </p>
+                <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.22em] text-brass/80">Örnek ürünler · Shop prototipi</p>
               </div>
               <div className="pointer-events-auto grid w-full grid-cols-2 gap-3 md:flex md:w-auto">
                 {(Object.keys(ZONES) as ZoneId[]).map((id) => (

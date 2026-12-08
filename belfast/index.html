@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Old Belfast Irish Pub · Liman, Antalya</title>
   <meta name="description" content="The Old Belfast Irish Pub — Antalya, Liman. Draught & craft beer, signature cocktails, whisky, pub food, live sports. Menu in English, Türkçe, Русский.">
-  <meta name="theme-color" content="#0c120e">
+  <meta name="theme-color" content="#0d0f0c">
   <meta property="og:title" content="The Old Belfast Irish Pub · Liman, Antalya">
   <meta property="og:description" content="Draught beer, cocktails & pub food · Fıçı bira, kokteyl & pub mutfağı · Пиво, коктейли и паб-кухня">
-  <meta property="og:image" content="img/hero.webp">
+  <meta property="og:image" content="img/v2/hero-wide-1536.webp">
   <link rel="alternate" hreflang="tr" href="?lang=tr">
   <link rel="alternate" hreflang="en" href="?lang=en">
   <link rel="alternate" hreflang="ru" href="?lang=ru">
   <link rel="icon" href="https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -73,20 +73,25 @@
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" data-bg="hero"></div>
-    <div class="hero-shade"></div>
-    <div class="hero-content wrap">
-      <p class="hero-open reveal" id="heroOpen"></p>
-      <p class="eyebrow reveal" data-t="heroEyebrow"></p>
-      <h1 class="reveal"><span data-t="heroTitle1"></span><br><em data-t="heroTitle2"></em></h1>
-      <p class="lead reveal" data-t="heroLead"></p>
-      <div class="hero-cta reveal">
-        <a href="#menu" class="btn btn-gold" data-i18n="hero.menu"></a>
-        <a href="#rezervasyon" class="btn btn-ghost" data-i18n="hero.reserve"></a>
+  <!-- I · HERO — sinema karesi (masaüstü 21:9 · mobil 4:5) -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-frame">
+      <div class="hero-media" data-pic="hero" data-pic-m="heroMobile" data-sizes="100vw" data-eager></div>
+      <div class="hero-veil" aria-hidden="true"></div>
+      <p class="hero-side" aria-hidden="true">Liman · Konyaaltı · Antalya</p>
+      <div class="hero-copy wrap">
+        <p class="hero-open" id="heroOpen"></p>
+        <p class="label" data-t="heroEyebrow"></p>
+        <h1 id="heroTitle"><span data-t="heroTitle1"></span> <em data-t="heroTitle2"></em></h1>
       </div>
-      <dl class="hero-facts reveal">
+    </div>
+    <div class="hero-foot wrap">
+      <p class="hero-lead" data-t="heroLead"></p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-gold" data-i18n="hero.menu"></a>
+        <a href="#rezervasyon" class="btn btn-line" data-i18n="hero.reserve"></a>
+      </div>
+      <dl class="hero-facts">
         <div><dt data-i18n="hero.daily"></dt><dd id="heroHours"></dd></div>
         <div id="heroHappy"><dt data-i18n="hero.happy"></dt><dd id="heroHappyVal"></dd></div>
         <div><dt data-i18n="hero.taps"></dt><dd data-i18n="hero.tapsVal"></dd></div>
@@ -94,103 +99,113 @@
     </div>
   </section>
 
-  <!-- BİLMENİZ GEREKENLER -->
+  <!-- Bilmeniz gerekenler — tek satır, ince çizgili -->
   <section class="facts" aria-labelledby="factsTitle">
     <div class="wrap facts-inner">
-      <h2 class="facts-title" id="factsTitle" data-i18n="facts.title"></h2>
+      <h2 class="facts-title label" id="factsTitle" data-i18n="facts.title"></h2>
       <ul class="facts-list" id="factsList"></ul>
     </div>
   </section>
 
-  <!-- HİKÂYE -->
-  <section class="story wrap" id="hikaye">
-    <div class="story-media reveal">
-      <div class="frame"><img data-img="story1" alt="" loading="lazy"></div>
-      <div class="frame small"><img data-img="story2" alt="" loading="lazy"></div>
-    </div>
-    <div class="story-text reveal">
-      <p class="eyebrow" data-i18n="story.eyebrow"></p>
-      <h2><span data-t="storyTitle1"></span><br><em data-t="storyTitle2"></em></h2>
-      <p data-t="storyP1"></p>
-      <p data-t="storyP2"></p>
-      <div class="stats">
-        <div><strong data-count="cocktails">0</strong><span data-i18n="stats.cocktails"></span></div>
-        <div><strong data-count="whisky">0</strong><span data-i18n="stats.whisky"></span></div>
-        <div><strong data-count="beers">0</strong><span data-i18n="stats.beers"></span></div>
+  <!-- II · HİKÂYE — asimetrik: büyük dikey kare + dar metin sütunu + üst üste binen detay -->
+  <section class="story" id="hikaye">
+    <div class="wrap story-grid">
+      <figure class="story-main reveal" data-pic="story1" data-sizes="(max-width: 680px) 100vw, 46vw"></figure>
+      <div class="story-text reveal">
+        <p class="label"><span class="num">II</span><span data-i18n="story.eyebrow"></span></p>
+        <h2><span data-t="storyTitle1"></span> <em data-t="storyTitle2"></em></h2>
+        <p class="story-p1 dropcap" data-t="storyP1"></p>
+        <p data-t="storyP2"></p>
+        <dl class="stats">
+          <div><dt data-i18n="stats.cocktails"></dt><dd data-count="cocktails">0</dd></div>
+          <div><dt data-i18n="stats.whisky"></dt><dd data-count="whisky">0</dd></div>
+          <div><dt data-i18n="stats.beers"></dt><dd data-count="beers">0</dd></div>
+        </dl>
       </div>
+      <figure class="story-detail reveal" data-pic="story2" data-sizes="(max-width: 680px) 70vw, 24vw"></figure>
     </div>
   </section>
 
-  <!-- MEKÂN -->
+  <!-- III · MEKÂN — başlık + kenardan kenara panorama -->
   <section class="venue" id="mekan">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="venue.eyebrow"></p>
-        <h2><span data-t="venueTitle1"></span><br><em data-t="venueTitle2"></em></h2>
-        <p class="muted" data-t="venueText"></p>
-      </div>
-      <div class="gallery" id="gallery"></div>
+    <div class="wrap venue-head reveal">
+      <p class="label"><span class="num">III</span><span data-i18n="venue.eyebrow"></span></p>
+      <h2><span data-t="venueTitle1"></span> <em data-t="venueTitle2"></em></h2>
+      <p class="venue-text" data-t="venueText"></p>
+    </div>
+    <figure class="venue-pano reveal" data-pic="venue" data-sizes="100vw"></figure>
+    <!-- Galeri — kontakt baskı / film şeridi -->
+    <div class="filmstrip-wrap">
+      <ol class="filmstrip" id="gallery"></ol>
     </div>
   </section>
 
-  <!-- ETKİNLİKLER -->
+  <!-- IV · ETKİNLİKLER — editoryal liste, kart yok -->
   <section class="whatson" id="etkinlik">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="whatson.eyebrow"></p>
+    <div class="wrap whatson-grid">
+      <div class="whatson-head reveal">
+        <p class="label"><span class="num">IV</span><span data-i18n="whatson.eyebrow"></span></p>
         <h2 data-i18n="whatson.title"></h2>
         <p class="muted" data-i18n="whatson.text"></p>
       </div>
-      <div class="events" id="events"></div>
+      <ol class="events" id="events"></ol>
     </div>
   </section>
 
-  <!-- İMZA -->
+  <!-- V · İMZA — numaralı tipografik liste -->
   <section class="signature" id="imza">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="sig.eyebrow"></p>
+      <div class="sig-head reveal">
+        <p class="label"><span class="num">V</span><span data-i18n="sig.eyebrow"></span></p>
         <h2 data-i18n="sig.title"></h2>
         <p class="muted" data-i18n="sig.text"></p>
       </div>
-      <div class="sig-grid" id="sigGrid"></div>
+      <ol class="sig-list" id="sigGrid"></ol>
     </div>
   </section>
 
-  <!-- HAPPY HOUR -->
-  <section class="happy wrap reveal" id="happy">
-    <div class="happy-card">
-      <div class="happy-img" data-bg="happyHour"></div>
-      <div class="happy-body">
-        <p class="eyebrow" id="happyDaily"></p>
-        <h2>Happy Hour</h2>
-        <p data-t="happyText"></p>
-        <div class="countdown" aria-live="off">
-          <div><b data-cd="h">00</b><span data-i18n="cd.h"></span></div>
-          <div><b data-cd="m">00</b><span data-i18n="cd.m"></span></div>
-          <div><b data-cd="s">00</b><span data-i18n="cd.s"></span></div>
+  <!-- VI · HAPPY HOUR — pirinç tabela -->
+  <section class="happy" id="happy">
+    <div class="wrap">
+      <div class="happy-sign reveal">
+        <div class="happy-plate">
+          <p class="label" id="happyDaily"></p>
+          <h2>Happy Hour</h2>
+          <p class="happy-text" data-t="happyText"></p>
+          <div class="countdown" aria-live="off">
+            <div><b data-cd="h">00</b><span data-i18n="cd.h"></span></div>
+            <i aria-hidden="true">:</i>
+            <div><b data-cd="m">00</b><span data-i18n="cd.m"></span></div>
+            <i aria-hidden="true">:</i>
+            <div><b data-cd="s">00</b><span data-i18n="cd.s"></span></div>
+          </div>
+          <p class="cd-label" id="cdLabel"></p>
         </div>
-        <p class="cd-label muted" id="cdLabel"></p>
+        <figure class="happy-poster" data-pic="happyHour" data-sizes="(max-width: 680px) 80vw, 320px"></figure>
       </div>
     </div>
   </section>
 
-  <!-- KAMPANYALAR -->
-  <section class="wrap" id="kampanyalar">
-    <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="deals.eyebrow"></p>
-      <h2 data-i18n="deals.title"></h2>
-      <p class="muted" data-i18n="deals.text"></p>
+  <!-- VII · KAMPANYALAR — fiyat odaklı tablo -->
+  <section class="deals" id="kampanyalar">
+    <div class="wrap deals-grid">
+      <div class="deals-head reveal">
+        <p class="label"><span class="num">VII</span><span data-i18n="deals.eyebrow"></span></p>
+        <h2 data-i18n="deals.title"></h2>
+        <p class="muted" data-i18n="deals.text"></p>
+      </div>
+      <div>
+        <ol class="deal-table collapsed" id="promoGrid"></ol>
+        <div class="more-wrap"><button class="btn btn-line" id="dealsMore" type="button" hidden></button></div>
+      </div>
     </div>
-    <div class="promo-grid collapsed" id="promoGrid"></div>
-    <div class="more-wrap"><button class="btn btn-ghost" id="dealsMore" type="button" hidden></button></div>
   </section>
 
-  <!-- MENÜ -->
+  <!-- VIII · MENÜ — klasik pub menü kartı -->
   <section class="menu-section" id="menu">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow" data-i18n="menu.eyebrow"></p>
+      <div class="menu-head reveal">
+        <p class="label"><span class="num">VIII</span><span data-i18n="menu.eyebrow"></span></p>
         <h2 data-i18n="menu.title"></h2>
         <p class="muted"><span data-i18n="menu.text"></span> <span class="price-note"><span data-i18n="menu.updated"></span>: <span id="priceUpdate"></span></span></p>
       </div>
@@ -216,55 +231,59 @@
         </label>
       </div>
     </div>
-    <div class="wrap" id="menuList"></div>
+    <div class="wrap menu-card" id="menuList"></div>
     <p class="wrap empty" id="emptyState" hidden data-i18n="menu.empty"></p>
   </section>
 
-  <!-- REZERVASYON -->
-  <section class="reserve wrap" id="rezervasyon">
-    <div class="reserve-text reveal">
-      <p class="eyebrow" data-i18n="reserve.eyebrow"></p>
-      <h2><span data-i18n="reserve.title1"></span><br><em data-i18n="reserve.title2"></em></h2>
-      <p data-t="reserveText"></p>
-      <ul class="ticks">
-        <li data-i18n="reserve.t1"></li>
-        <li data-i18n="reserve.t2"></li>
-        <li data-i18n="reserve.t3"></li>
-      </ul>
+  <!-- IX · REZERVASYON — bölünmüş ekran: dikey bar fotoğrafı + form -->
+  <section class="reserve" id="rezervasyon">
+    <figure class="reserve-photo" data-pic="reserve" data-sizes="(max-width: 900px) 100vw, 45vw"></figure>
+    <div class="reserve-body">
+      <div class="reserve-text reveal">
+        <p class="label"><span class="num">IX</span><span data-i18n="reserve.eyebrow"></span></p>
+        <h2><span data-i18n="reserve.title1"></span> <em data-i18n="reserve.title2"></em></h2>
+        <p data-t="reserveText"></p>
+        <ul class="ticks">
+          <li data-i18n="reserve.t1"></li>
+          <li data-i18n="reserve.t2"></li>
+          <li data-i18n="reserve.t3"></li>
+        </ul>
+      </div>
+      <form class="reserve-form reveal" id="reserveForm" novalidate>
+        <div class="row">
+          <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="form.phone"></span><input name="phone" type="tel" required autocomplete="tel" data-i18n-ph="form.phonePh"></label>
+        </div>
+        <div class="row three">
+          <label><span data-i18n="form.date"></span><input name="date" type="date" required></label>
+          <label><span data-i18n="form.time"></span><input name="time" type="time" required value="20:00"></label>
+          <label><span data-i18n="form.guests"></span><select name="guests">
+            <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10+</option>
+          </select></label>
+        </div>
+        <label><span data-i18n="form.note"></span><textarea name="note" rows="3" data-i18n-ph="form.notePh"></textarea></label>
+        <button class="btn btn-gold btn-block" type="submit" data-i18n="form.submit"></button>
+        <p class="form-hint muted" data-i18n="form.hint"></p>
+      </form>
     </div>
-    <form class="reserve-form reveal" id="reserveForm" novalidate>
-      <div class="row">
-        <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
-        <label><span data-i18n="form.phone"></span><input name="phone" type="tel" required autocomplete="tel" data-i18n-ph="form.phonePh"></label>
-      </div>
-      <div class="row three">
-        <label><span data-i18n="form.date"></span><input name="date" type="date" required></label>
-        <label><span data-i18n="form.time"></span><input name="time" type="time" required value="20:00"></label>
-        <label><span data-i18n="form.guests"></span><select name="guests">
-          <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10+</option>
-        </select></label>
-      </div>
-      <label><span data-i18n="form.note"></span><textarea name="note" rows="3" data-i18n-ph="form.notePh"></textarea></label>
-      <button class="btn btn-gold btn-block" type="submit" data-i18n="form.submit"></button>
-      <p class="form-hint muted" data-i18n="form.hint"></p>
-    </form>
   </section>
 
-  <!-- İLETİŞİM -->
+  <!-- X · İLETİŞİM — büyük adres tipografisi + harita -->
   <section class="contact" id="iletisim">
     <div class="wrap contact-grid">
       <div class="contact-info reveal">
-        <p class="eyebrow" data-i18n="contact.eyebrow"></p>
-        <h2><span data-i18n="contact.title1"></span><br><em data-i18n="contact.title2"></em></h2>
+        <p class="label"><span class="num">X</span><span data-i18n="contact.eyebrow"></span></p>
+        <h2><span data-i18n="contact.title1"></span> <em data-i18n="contact.title2"></em></h2>
+        <p class="contact-addr"><span id="addr"></span></p>
+        <a class="maps-link" id="mapsLink" target="_blank" rel="noopener" data-i18n="contact.maps"></a>
         <dl>
-          <div><dt data-i18n="contact.address"></dt><dd><span id="addr"></span> <a class="maps-link" id="mapsLink" target="_blank" rel="noopener" data-i18n="contact.maps"></a></dd></div>
           <div><dt data-i18n="contact.hours"></dt><dd id="hoursVal"></dd></div>
           <div><dt data-i18n="contact.phone"></dt><dd><a id="phoneLink" href="#"></a></dd></div>
         </dl>
         <div class="contact-cta">
           <a class="btn btn-gold" id="directions" target="_blank" rel="noopener" data-i18n="contact.directions"></a>
-          <button class="btn btn-ghost" id="taxiBtn" type="button" data-i18n="contact.taxi"></button>
-          <a class="btn btn-ghost" id="instaLink" target="_blank" rel="noopener">Instagram</a>
+          <button class="btn btn-line" id="taxiBtn" type="button" data-i18n="contact.taxi"></button>
+          <a class="btn btn-line" id="instaLink" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
       <div class="map reveal"><iframe id="mapFrame" title="Map" loading="lazy"></iframe></div>

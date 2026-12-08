@@ -71,11 +71,18 @@ export default function ProductPanel({
               >
                 <div className="absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(ellipse_at_top,rgba(255,211,138,.25),transparent_70%)]" />
                 <ProductArt art={product.art} className="relative h-full w-full p-8" />
+                {/* Gerçek ürün fotoğrafı gelene kadar görselin çizim olduğu açıkça belirtilir */}
+                <span className="absolute bottom-3 left-3 border border-brass/30 bg-black/60 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[.18em] text-cream/70">
+                  Temsili çizim
+                </span>
               </motion.div>
 
               <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease, delay: 0.25 }}>
                 <h2 className="mt-7 font-serif text-[2.6rem] font-semibold leading-none text-cream">{product.name}</h2>
                 <p className="mt-2 text-sm text-brass-light/80">{product.tagline}</p>
+                <p className="mt-4 border-l-2 border-brass/50 pl-3 text-xs leading-relaxed text-cream/55">
+                  Örnek ürün — Shop prototipi. Ürün, fiyat ve stok bilgisi işletme tarafından onaylandığında güncellenecektir.
+                </p>
                 <p className="mt-5 text-[15px] leading-relaxed text-cream/75">{product.description}</p>
                 <ul className="mt-6 space-y-2.5 border-t border-brass/15 pt-5">
                   {product.details.map((d) => (
