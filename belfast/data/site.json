@@ -4751,14 +4751,14 @@
           "ru": "Диваны честерфилд"
         },
         "desktop": {
-          "src": "shop/photos/v2/vip.webp",
-          "w": 1882,
-          "h": 1108
+          "src": "shop/photos/v2/vip-booths.webp",
+          "w": 1500,
+          "h": 842
         },
         "mobile": {
-          "src": "shop/photos/v2/m-vip.webp",
-          "w": 1152,
-          "h": 2048
+          "src": "shop/photos/v2/m-vip-booths.webp",
+          "w": 1130,
+          "h": 1412
         },
         "spot": {
           "x": 0.14,
@@ -4791,8 +4791,8 @@
           "h": 966
         },
         "mobile": {
-          "src": "shop/photos/v2/m-bar-front.webp",
-          "w": 1005,
+          "src": "shop/photos/v2/m-bar-tez.webp",
+          "w": 930,
           "h": 1256
         },
         "spot": {
@@ -4919,14 +4919,14 @@
           ]
         },
         "pos": {
-          "x": 0.12,
-          "y": 0.45,
-          "src": "shop/photos/v2/vip.webp"
+          "x": 0.54,
+          "y": 0.35,
+          "src": "shop/photos/v2/vip-booths.webp"
         },
         "posM": {
-          "x": 0.1649,
-          "y": 0.603,
-          "src": "shop/photos/v2/m-vip.webp"
+          "x": 0.79,
+          "y": 0.58,
+          "src": "shop/photos/v2/m-vip-booths.webp"
         }
       },
       {
@@ -4973,14 +4973,14 @@
           ]
         },
         "pos": {
-          "x": 0.6908,
-          "y": 0.5776,
-          "src": "shop/photos/v2/vip.webp"
+          "x": 0.6,
+          "y": 0.19,
+          "src": "shop/photos/v2/vip-booths.webp"
         },
         "posM": {
-          "x": 0.6076,
-          "y": 0.5933,
-          "src": "shop/photos/v2/m-vip.webp"
+          "x": 0.7,
+          "y": 0.48,
+          "src": "shop/photos/v2/m-vip-booths.webp"
         }
       },
       {
@@ -5024,14 +5024,14 @@
           ]
         },
         "pos": {
-          "x": 0.8502,
-          "y": 0.6318,
-          "src": "shop/photos/v2/vip.webp"
+          "x": 0.1,
+          "y": 0.6,
+          "src": "shop/photos/v2/vip-booths.webp"
         },
         "posM": {
-          "x": 0.3906,
-          "y": 0.6445,
-          "src": "shop/photos/v2/m-vip.webp"
+          "x": 0.4,
+          "y": 0.52,
+          "src": "shop/photos/v2/m-vip-booths.webp"
         }
       },
       {
@@ -5080,9 +5080,9 @@
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.134,
+          "x": 0.129,
           "y": 0.436,
-          "src": "shop/photos/v2/m-bar-front.webp"
+          "src": "shop/photos/v2/m-bar-tez.webp"
         }
       },
       {
@@ -5131,9 +5131,9 @@
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.716,
+          "x": 0.758,
           "y": 0.448,
-          "src": "shop/photos/v2/m-bar-front.webp"
+          "src": "shop/photos/v2/m-bar-tez.webp"
         }
       },
       {
@@ -5182,9 +5182,9 @@
           "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
-          "x": 0.858,
+          "x": 0.911,
           "y": 0.436,
-          "src": "shop/photos/v2/m-bar-front.webp"
+          "src": "shop/photos/v2/m-bar-tez.webp"
         }
       },
       {
@@ -5836,6 +5836,7 @@
     "posMobile": "50% 50%"
   },
   "migrations": [
-    "2026-12-08-shop-scenes-and-photos"
+    "2026-12-08-shop-scenes-and-photos",
+    "2026-12-08b-vip-booths-bar-mobile"
   ]
 }

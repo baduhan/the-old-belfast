@@ -125,7 +125,20 @@ function CloseUp({
       });
       return { cw, ch, left, top, sx, sy, ox, oy, ok, limX: Math.max(0, (cw - vp.w) / 2) };
     };
-    const { cw, ch, left, top, sx, sy, ox, oy, limX } = fit(1);
+    let { cw, ch, left, top, sx, sy, ox, oy, limX } = fit(1);
+    /* Dikey telefonda ürünler ekrana sığmıyorsa: fotoğraf ekran genişliğine sığdırılır (oran korunur, kırpılmaz),
+       arkasını aynı fotoğrafın bulanık kopyası doldurur — tüm ürünler kaydırmadan görünür */
+    let fitWidth = false;
+    if (portrait && fx.length && (bx1 - bx0) * cw > vp.w - 2 * safe.side) {
+      fitWidth = true;
+      cw = vp.w; ch = (vp.w * photo.h) / photo.w;
+      left = 0; sx = 0; sy = 0; limX = 0; ox = 0;
+      // Noktaların ortası, üst çubuk ile alttaki başlık arasına gelsin
+      const cyN = ((by0 + by1) / 2) * ch;
+      top = Math.max(safe.top - 20 - (by0 * ch - 40), Math.min(safe.top + availH / 2 - cyN, vp.h - safe.bottom + 60 - ch));
+      top = Math.min(Math.max(top, 56), Math.max(56, vp.h - ch));
+      oy = top;
+    }
     // Noktalar ürünün üstünde kalır; yalnızca ekran kenarından taşmaz ve birbirine çok yaklaşırsa hafifçe ayrılır
     // Kaydırılabilir sahnede (fotoğraf ekrandan genişse) noktalar yatayda fotoğraf sınırında kalır: ürünün üstünden kaymaz
     const pan = limX > 24;
@@ -135,7 +148,7 @@ function CloseUp({
     };
     const dots = relax(placed.map((p) => ({ id: p.id, x: p[key]!.x * cw, y: p[key]!.y * ch })), b, portrait ? 48 : 40);
     const offscreen = Object.values(dots).some((q) => ox + q.x < 18 || ox + q.x > vp.w - 18);
-    return { cw, ch, left, top, sx, sy, limX, dots, offscreen };
+    return { cw, ch, left, top, sx, sy, limX, dots, offscreen, fitWidth };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vp.w, vp.h, photo.src, placed.map((p) => p.id + p[key]!.x + p[key]!.y).join()]);
 
@@ -150,8 +163,12 @@ function CloseUp({
       animate={{ opacity: 1, transition: { delay: 0.8, duration: 0.9 } }}
       exit={{ opacity: 0, transition: { duration: 0.6 } }}
     >
+      {L.fitWidth && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={asset(photo.src)} alt="" aria-hidden="true" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full scale-125 select-none object-cover opacity-80 blur-2xl brightness-[.45]" />
+      )}
       <motion.div
-        className={`absolute will-change-transform ${draggable ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
+        className={`absolute will-change-transform ${draggable ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""} ${L.fitWidth ? "shadow-[0_24px_60px_-20px_rgba(0,0,0,.9)]" : ""}`}
         style={{ width: L.cw, height: L.ch, left: L.left, top: L.top, x, y: L.sy }}
         drag={draggable ? "x" : false}
         dragConstraints={{ left: -L.limX, right: L.limX }}

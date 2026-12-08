@@ -452,26 +452,32 @@ async function serveStatic(req, res, url) {
 /* Tek seferlik içerik güncellemeleri. Veritabanı ilk açılışta depodaki site.json'dan doldurulur; sonradan depoya
    eklenen görsel/sahne değişiklikleri buraya bir kez uygulanır (her biri SITE.migrations içine kaydedilir, tekrar çalışmaz).
    Ürün metinleri, fiyatlar ve admin'de yazılan içerik değiştirilmez; uygulamadan önce otomatik yedek alınır. */
+/* Depodaki shop sahnelerini (fotoğraflar + nokta koordinatları) veritabanına uygular */
+function syncShopScenes(cur, seed) {
+  const sh = cur.shop, ss = seed.shop;
+  if (!ss) return;
+  sh.overview = ss.overview;
+  for (const z of ss.zones) {
+    const t = sh.zones.find((x) => x.id === z.id);
+    if (t) Object.assign(t, { desktop: z.desktop, mobile: z.mobile, spot: z.spot, spotM: z.spotM });
+  }
+  for (const p of ss.products) {
+    const t = sh.products.find((x) => x.id === p.id);
+    if (t) Object.assign(t, { pos: p.pos, posM: p.posM });
+  }
+}
 const MIGRATIONS = [
   {
     id: "2026-12-08-shop-scenes-and-photos",
     apply(cur, seed) {
-      const sh = cur.shop, ss = seed.shop;
-      if (!ss) return;
-      sh.overview = ss.overview;
-      for (const z of ss.zones) {
-        const t = sh.zones.find((x) => x.id === z.id);
-        if (t) Object.assign(t, { desktop: z.desktop, mobile: z.mobile, spot: z.spot, spotM: z.spotM });
-      }
-      for (const p of ss.products) {
-        const t = sh.products.find((x) => x.id === p.id);
-        if (t) Object.assign(t, { pos: p.pos, posM: p.posM });
-      }
+      syncShopScenes(cur, seed);
       for (const k of ["story1", "venue", "shopPromo"]) if (seed.images?.[k]) cur.images[k] = seed.images[k];
       const g = (cur.gallery || []).find((x) => x.src === "img/v2/gal-jersey-1536.webp");
       if (g) g.src = "img/v2/jersey-wall-1536.webp";
     },
   },
+  // VIP: salon fotoğrafındaki gerçek localar · Bar mobil: üç ürün de görünen yeni kesim
+  { id: "2026-12-08b-vip-booths-bar-mobile", apply: syncShopScenes },
 ];
 async function runMigrations() {
   const done = new Set(SITE.migrations || []);

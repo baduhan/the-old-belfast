@@ -10,10 +10,10 @@ const D = (tr, en, ru) => ({ tr, en, ru }); // detay maddeleri: her dil için di
 const PH = {
   overview: { src: "shop/photos/v2/ov-hall.webp", w: 2048, h: 1153 },
   overviewM: { src: "shop/photos/v2/m-ov-bar.webp", w: 1130, h: 1412 },
-  vip: { src: "shop/photos/v2/vip.webp", w: 1882, h: 1108 },
-  vipM: { src: "shop/photos/v2/m-vip.webp", w: 1152, h: 2048 },
+  vip: { src: "shop/photos/v2/vip-booths.webp", w: 1500, h: 842 },
+  vipM: { src: "shop/photos/v2/m-vip-booths.webp", w: 1130, h: 1412 },
   bar: { src: "shop/photos/v2/bar-front.webp", w: 2048, h: 966 },
-  barM: { src: "shop/photos/v2/m-bar-front.webp", w: 1005, h: 1256 },
+  barM: { src: "shop/photos/v2/m-bar-tez.webp", w: 930, h: 1256 },
   apparel: { src: "shop/photos/v2/jersey-wide.webp", w: 1536, h: 1025 },
   apparelM: { src: "shop/photos/v2/m-jersey.webp", w: 1152, h: 1728 },
   gifts: { src: "shop/photos/v2/mugs-wide.webp", w: 1536, h: 1025 },
@@ -72,7 +72,7 @@ function defaultShop() {
           ["56 cl · lead-free glass", "Embossed The Old Belfast logo", "Dishwasher safe"],
           ["56 cl · бессвинцовое стекло", "Рельефный логотип The Old Belfast", "Можно мыть в посудомоечной машине"]
         ),
-        pos: at(PH.vip, 0.12, 0.45), posM: at(PH.vipM, 0.1649, 0.603),
+        pos: at(PH.vip, 0.54, 0.35), posM: at(PH.vipM, 0.79, 0.58),
       },
       {
         id: "kit", zone: "vip", order: 2, hidden: false, price: 1850, image: "", art: "kit",
@@ -88,7 +88,7 @@ function defaultShop() {
           ["Belfast Stout syrup (200 ml)", "Copper jigger + bar spoon", "Recipe card · oak gift box", "Contains no alcohol"],
           ["Сироп Belfast Stout (200 мл)", "Медный джиггер + барная ложка", "Карточка с рецептом · дубовая подарочная коробка", "Не содержит алкоголя"]
         ),
-        pos: at(PH.vip, 0.6908, 0.5776), posM: at(PH.vipM, 0.6076, 0.5933),
+        pos: at(PH.vip, 0.6, 0.19), posM: at(PH.vipM, 0.7, 0.48),
       },
       {
         id: "straws", zone: "vip", order: 3, hidden: false, price: 290, image: "", art: "straws",
@@ -104,7 +104,7 @@ function defaultShop() {
           ["304 stainless steel", "2 straight + 2 bent, 21.5 cm", "Cleaning brush + linen pouch"],
           ["Нержавеющая сталь 304", "2 прямые + 2 изогнутые, 21,5 см", "Ёршик + льняной мешочек"]
         ),
-        pos: at(PH.vip, 0.8502, 0.6318), posM: at(PH.vipM, 0.3906, 0.6445),
+        pos: at(PH.vip, 0.1, 0.6), posM: at(PH.vipM, 0.4, 0.52),
       },
       /* ---------- Bar Tezgâhı ---------- */
       {
@@ -121,7 +121,7 @@ function defaultShop() {
           ["2 pieces · 330 ml", "Cut-pattern crystal glass", "Hand wash recommended"],
           ["2 шт. · 330 мл", "Гранёное хрустальное стекло", "Рекомендуется ручная мойка"]
         ),
-        pos: at(PH.bar, 0.395, 0.436), posM: at(PH.barM, 0.134, 0.436),
+        pos: at(PH.bar, 0.395, 0.436), posM: at(PH.barM, 0.129, 0.436),
       },
       {
         id: "jigger", zone: "bar", order: 2, hidden: false, price: 540, image: "", art: "jigger",
@@ -137,7 +137,7 @@ function defaultShop() {
           ["3 sizes", "Stainless steel + copper plating", "Inner measuring lines"],
           ["3 размера", "Нержавеющая сталь + медное покрытие", "Внутренние мерные риски"]
         ),
-        pos: at(PH.bar, 0.614, 0.448), posM: at(PH.barM, 0.716, 0.448),
+        pos: at(PH.bar, 0.614, 0.448), posM: at(PH.barM, 0.758, 0.448),
       },
       {
         id: "shaker", zone: "bar", order: 3, hidden: false, price: 890, image: "", art: "shaker",
@@ -153,7 +153,7 @@ function defaultShop() {
           ["28 oz + 18 oz tins", "Weighted stainless steel", "Fits a Hawthorne strainer"],
           ["Тины 28 oz + 18 oz", "Утяжелённая нержавеющая сталь", "Подходит к стрейнеру Хоторн"]
         ),
-        pos: at(PH.bar, 0.668, 0.436), posM: at(PH.barM, 0.858, 0.436),
+        pos: at(PH.bar, 0.668, 0.436), posM: at(PH.barM, 0.911, 0.436),
       },
       /* ---------- Giyim (fotoğraflar sonradan eklenecek) ---------- */
       {

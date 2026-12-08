@@ -16,8 +16,10 @@ const MAX_UPSCALE = 1.5;
 const SHOP = [
   { name: "ov-hall", src: f("salon-bar-genis.webp"), crop: null, width: 2048 },                    // ana mekân (masaüstü)
   { name: "m-ov-bar", src: f("salon-bar-genis.webp"), crop: [765, 0, 753, 941], width: 1130 },     // ana mekân (mobil 4:5: pencere önü loca, bar, forma, kupalar)
+  { name: "vip-booths", src: f("salon-bar-genis.webp"), crop: [0, 380, 1000, 561], width: 1500 },  // VIP masa (masaüstü 16:9: yeşil deri localar + masalar)
+  { name: "m-vip-booths", src: f("salon-bar-genis.webp"), crop: [0, 0, 753, 941], width: 1130 },   // VIP masa (mobil 4:5: localar, masalar, pencereler)
   { name: "bar-front", src: f("bar-tezgahi-on.webp"), crop: [0, 50, 1774, 837], width: 2048 },      // bar tezgâhı (üstteki arayüz izleri kırpıldı)
-  { name: "m-bar-front", src: f("bar-tezgahi-on.webp"), crop: [610, 50, 670, 837], width: 1005 },   // bar tezgâhı (mobil 4:5: kristal bardak → shaker)
+  { name: "m-bar-tez", src: f("bar-tezgahi-on.webp"), crop: [620, 50, 620, 837], width: 930 },   // bar tezgâhı (mobil 4:5: kristal bardak → shaker)
   { name: "jersey-wide", src: f("forma-duvari-dikey.webp"), crop: [0, 170, 1024, 683], width: 1536 }, // giyim (masaüstü 3:2: forma + kafes)
   { name: "m-jersey", src: f("forma-duvari-dikey.webp"), crop: null, width: 1152 },               // giyim (mobil)
   { name: "mugs-wide", src: f("kupalar-musluklar-dikey.webp"), crop: [0, 150, 1024, 683], width: 1536 }, // aksesuar (masaüstü 3:2: kupalar + kadehler)
