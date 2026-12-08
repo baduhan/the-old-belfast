@@ -851,6 +851,7 @@
     S.gallery = S.gallery || [];
     paintGal();
     return h("div", {},
+      viewVideoCard(),
       h("div", { class: "card" }, h("h3", {}, "Ana görseller"),
         h("p", { class: "muted" }, "Yüklenen fotoğraflar otomatik küçültülür ve WEBP formatına çevrilir."),
         h("div", { class: "grid2" },
@@ -858,12 +859,63 @@
           imageField(I, "logo", { label: "Logo", square: true, maxSide: 512 }),
           imageField(I, "story1", { label: "Hikâye — büyük kare", maxSide: 1600 }),
           imageField(I, "story2", { label: "Hikâye — küçük kare", maxSide: 1200 }),
-          imageField(I, "happyHour", { label: "Happy Hour afişi", maxSide: 1600 }))),
+          imageField(I, "happyHour", { label: "Happy Hour afişi", maxSide: 1600 }),
+          imageField(I, "venue", { label: "Mekân panoraması (geniş)", maxSide: 2400 }),
+          imageField(I, "shopPromo", { label: "Virtual Shop tanıtımı (dikey 4:5)", maxSide: 1600 }))),
       h("div", { class: "card" },
         h("div", { class: "row" }, h("h3", { style: { marginRight: "auto" } }, "Mekân galerisi"),
           h("button", { class: "btn primary", onclick: async () => { const u = await pickImage(2000); if (u) { S.gallery.push({ src: stored(u), caption: { tr: "", en: "", ru: "" } }); mark(); paintGal(); } } }, "+ Fotoğraf ekle")),
         h("p", { class: "muted" }, "İlk fotoğraf büyük, ikincisi dikey gösterilir."),
         gal));
+  }
+
+  /* ===== ANA SAYFA VİDEOSU ===== */
+  function videoField(obj, key, { label, hint }) {
+    const prev = h("video", { class: "vid-prev", muted: true, loop: true, playsInline: true, controls: true, preload: "metadata" });
+    const info = h("p", { class: "hint" });
+    const paint = () => { prev.hidden = !obj[key]; if (obj[key]) prev.src = src(obj[key]); else prev.removeAttribute("src"); info.textContent = obj[key] || "Video yok"; };
+    const wrap = h("div", { class: "sp-field" }, prev,
+      h("strong", { style: { fontSize: "13px" } }, label), h("p", { class: "hint", style: { margin: 0 } }, hint),
+      h("div", { class: "row" },
+        h("button", { class: "btn sm", type: "button", onclick: () => {
+          const f = h("input", { type: "file", accept: "video/mp4,video/webm" });
+          f.onchange = async () => {
+            const file = f.files[0]; if (!file) return;
+            if (!/^video\/(mp4|webm)$/.test(file.type)) return toast("Yalnızca MP4 veya WebM video", true);
+            if (file.size > 40 * 1024 * 1024) return toast("Video en çok 40 MB olabilir", true);
+            wrap.classList.add("uploading"); toast("Video yükleniyor…");
+            try {
+              const r = await fetch("/api/upload-video", { method: "POST", credentials: "same-origin", headers: { "Content-Type": file.type, "X-Admin": "1" }, body: file });
+              const j = await r.json().catch(() => ({}));
+              if (r.status === 401) { showLogin(); throw new Error("Oturum süresi doldu"); }
+              if (!r.ok) throw new Error(j.error || "Yükleme başarısız");
+              obj[key] = j.src; mark(); paint(); toast("Video yüklendi — kaydetmeyi unutmayın");
+            } catch (e) { toast(e.message, true); }
+            wrap.classList.remove("uploading");
+          };
+          f.click();
+        } }, "🎬 Video yükle"),
+        h("button", { class: "btn sm danger", type: "button", onclick: () => { obj[key] = ""; mark(); paint(); } }, "Kaldır")),
+      info);
+    paint();
+    return wrap;
+  }
+  function viewVideoCard() {
+    S.video = S.video || { enabled: true, desktop: "", mobile: "", poster: "", posterMobile: "", posDesktop: "50% 50%", posMobile: "50% 50%" };
+    const V = S.video;
+    const posSel = (k, label) => h("label", {}, label, h("select", { onchange: (e) => { V[k] = e.target.value; mark(); } },
+      [["50% 50%", "Orta"], ["50% 30%", "Üst-orta"], ["50% 70%", "Alt-orta"], ["30% 50%", "Sol-orta"], ["70% 50%", "Sağ-orta"], ["35% 50%", "Biraz sola"], ["65% 50%", "Biraz sağa"]]
+        .map(([v, l]) => h("option", { value: v, selected: V[k] === v }, l))));
+    return h("div", { class: "card" }, h("h3", {}, "Ana sayfa arka plan videosu"),
+      h("p", { class: "muted" }, "Video sessiz, döngüde ve otomatik oynar. Yüklenene kadar ve oynatılamazsa kapak fotoğrafı görünür; hareket azaltma tercihi olan ziyaretçilere yalnızca kapak gösterilir. Öneri: MP4 (H.264), sessiz, 10–20 sn, en çok 40 MB. Masaüstü yatay (1920×1080 veya 1280×720), mobil dikey (1080×1350 / 1080×1920)."),
+      h("div", { class: "row", style: { marginBottom: "12px" } }, checkbox(V, "enabled", "Arka plan videosunu göster")),
+      h("div", { class: "sp-photos" },
+        videoField(V, "desktop", { label: "Masaüstü videosu (yatay)", hint: "Boşsa mobil video kullanılır." }),
+        videoField(V, "mobile", { label: "Mobil videosu (dikey)", hint: "Boşsa masaüstü videosu ortalanarak kullanılır." })),
+      h("div", { class: "grid2", style: { marginTop: "12px" } }, posSel("posDesktop", "Masaüstü kadraj"), posSel("posMobile", "Mobil kadraj")),
+      h("div", { class: "grid2", style: { marginTop: "14px" } },
+        imageField(V, "poster", { label: "Video kapağı — masaüstü", maxSide: 2400 }),
+        imageField(V, "posterMobile", { label: "Video kapağı — mobil (dikey)", maxSide: 2048 })));
   }
 
   /* ===== ETKİNLİKLER ===== */

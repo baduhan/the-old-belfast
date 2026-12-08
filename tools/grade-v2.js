@@ -29,6 +29,7 @@ const SITE = [
   { name: "counter-tools", src: f("12.17.08"), crop: [150, 170, 640, 300] },        // jigger + tinler
   { name: "fr-bar", src: f("12.17.10"), crop: [130, 0, 894, 503] },                  // franchise: barın tamamı (16:9)
   { name: "fr-hall", src: f("12.19.33 (1)"), crop: [0, 64, 576, 720] },             // franchise: salon koridoru (4:5 dikey)
+  { name: "shop-mugs", src: f("12.17.11"), crop: [330, 0, 461, 576] },               // shop tanıtımı: asılı kupalar (4:5)
 ];
 /* Shop: koordinat uzayı (catalog.ts) korunur; yalnızca aynı en-boy oranıyla, en çok 1,5× */
 const SHOP = [

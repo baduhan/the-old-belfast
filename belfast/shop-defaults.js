@@ -8,16 +8,16 @@ const L = (tr, en, ru) => ({ tr, en, ru });
 const D = (tr, en, ru) => ({ tr, en, ru }); // detay maddeleri: her dil için dizi
 
 const PH = {
-  overview: { src: "shop/photos/v2/overview.webp", w: 2048, h: 910 },
-  overviewM: { src: "shop/photos/v2/m-overview.webp", w: 1152, h: 2048 },
+  overview: { src: "shop/photos/v2/ov-hall.webp", w: 2048, h: 1153 },
+  overviewM: { src: "shop/photos/v2/m-ov-bar.webp", w: 1130, h: 1412 },
   vip: { src: "shop/photos/v2/vip.webp", w: 1882, h: 1108 },
   vipM: { src: "shop/photos/v2/m-vip.webp", w: 1152, h: 2048 },
-  bar: { src: "shop/photos/v2/bar.webp", w: 1572, h: 830 },
+  bar: { src: "shop/photos/v2/bar-front.webp", w: 2048, h: 966 },
   barM: { src: "shop/photos/v2/m-bar.webp", w: 1152, h: 2048 },
   apparel: { src: "shop/photos/v2/apparel.webp", w: 1200, h: 675 },
-  apparelM: { src: "shop/photos/v2/m-apparel.webp", w: 692, h: 865 },
+  apparelM: { src: "shop/photos/v2/m-jersey.webp", w: 1152, h: 1728 },
   gifts: { src: "shop/photos/v2/gifts.webp", w: 1251, h: 704 },
-  giftsM: { src: "shop/photos/v2/m-gifts.webp", w: 692, h: 865 },
+  giftsM: { src: "shop/photos/v2/m-mugs.webp", w: 1152, h: 1728 },
 };
 const at = (photo, x, y) => ({ x, y, src: photo.src });
 
@@ -32,28 +32,28 @@ function defaultShop() {
         subtitle: L("Chesterfield localar", "Chesterfield booths", "Диваны честерфилд"),
         desktop: PH.vip, mobile: PH.vipM,
         // ana sahnede bölgenin işareti (yakınlaşma noktası)
-        spot: at(PH.overview, 0.47, 0.7), spotM: at(PH.overviewM, 0.27, 0.38),
+        spot: at(PH.overview, 0.14, 0.5), spotM: at(PH.overviewM, 0.438, 0.44),
       },
       {
         id: "bar", order: 2, hidden: false,
         title: L("Bar Tezgâhı", "The Bar", "Барная стойка"),
         subtitle: L("Barmenin aletleri", "Bartender's tools", "Инструменты бармена"),
         desktop: PH.bar, mobile: PH.barM,
-        spot: at(PH.overview, 0.76, 0.67), spotM: at(PH.overviewM, 0.72, 0.45),
+        spot: at(PH.overview, 0.78, 0.55), spotM: at(PH.overviewM, 0.644, 0.62),
       },
       {
         id: "apparel", order: 3, hidden: false,
         title: L("Giyim", "Apparel", "Одежда"),
         subtitle: L("Pub'ın imzası, üzerinizde", "Wear the pub", "Паб, который можно надеть"),
         desktop: PH.apparel, mobile: PH.apparelM,
-        spot: at(PH.overview, 0.728, 0.54), spotM: at(PH.overviewM, 0.5, 0.27),
+        spot: at(PH.overview, 0.725, 0.27), spotM: at(PH.overviewM, 0.594, 0.27),
       },
       {
         id: "gifts", order: 4, hidden: false,
         title: L("Aksesuar & Hediyelik", "Accessories & Gifts", "Аксессуары и подарки"),
         subtitle: L("Eve götürülecek küçük hatıralar", "Small keepsakes to take home", "Небольшие сувениры на память"),
         desktop: PH.gifts, mobile: PH.giftsM,
-        spot: at(PH.overview, 0.83, 0.44), spotM: at(PH.overviewM, 0.8, 0.21),
+        spot: at(PH.overview, 0.8, 0.13), spotM: at(PH.overviewM, 0.583, 0.16),
       },
     ],
     products: [
@@ -72,7 +72,7 @@ function defaultShop() {
           ["56 cl · lead-free glass", "Embossed The Old Belfast logo", "Dishwasher safe"],
           ["56 cl · бессвинцовое стекло", "Рельефный логотип The Old Belfast", "Можно мыть в посудомоечной машине"]
         ),
-        pos: at(PH.vip, 0.4198, 0.8574), posM: at(PH.vipM, 0.1649, 0.603),
+        pos: at(PH.vip, 0.12, 0.45), posM: at(PH.vipM, 0.1649, 0.603),
       },
       {
         id: "kit", zone: "vip", order: 2, hidden: false, price: 1850, image: "", art: "kit",
@@ -121,7 +121,7 @@ function defaultShop() {
           ["2 pieces · 330 ml", "Cut-pattern crystal glass", "Hand wash recommended"],
           ["2 шт. · 330 мл", "Гранёное хрустальное стекло", "Рекомендуется ручная мойка"]
         ),
-        pos: at(PH.bar, 0.1539, 0.4699), posM: at(PH.barM, 0.8455, 0.3589),
+        pos: at(PH.bar, 0.39, 0.444), posM: at(PH.barM, 0.8455, 0.3589),
       },
       {
         id: "jigger", zone: "bar", order: 2, hidden: false, price: 540, image: "", art: "jigger",
@@ -137,7 +137,7 @@ function defaultShop() {
           ["3 sizes", "Stainless steel + copper plating", "Inner measuring lines"],
           ["3 размера", "Нержавеющая сталь + медное покрытие", "Внутренние мерные риски"]
         ),
-        pos: at(PH.bar, 0.8079, 0.5181), posM: at(PH.barM, 0.7292, 0.4346),
+        pos: at(PH.bar, 0.605, 0.428), posM: at(PH.barM, 0.7292, 0.4346),
       },
       {
         id: "shaker", zone: "bar", order: 3, hidden: false, price: 890, image: "", art: "shaker",
@@ -153,7 +153,7 @@ function defaultShop() {
           ["28 oz + 18 oz tins", "Weighted stainless steel", "Fits a Hawthorne strainer"],
           ["Тины 28 oz + 18 oz", "Утяжелённая нержавеющая сталь", "Подходит к стрейнеру Хоторн"]
         ),
-        pos: at(PH.bar, 0.9415, 0.4578), posM: at(PH.barM, 0.5556, 0.4761),
+        pos: at(PH.bar, 0.7, 0.417), posM: at(PH.barM, 0.5556, 0.4761),
       },
       /* ---------- Giyim (fotoğraflar sonradan eklenecek) ---------- */
       {
@@ -170,7 +170,7 @@ function defaultShop() {
           ["80% cotton · 20% polyester", "Embroidered logo", "S · M · L · XL"],
           ["80% хлопок · 20% полиэстер", "Вышитый логотип", "S · M · L · XL"]
         ),
-        pos: at(PH.apparel, 0.63, 0.17), posM: at(PH.apparelM, 0.53, 0.17),
+        pos: at(PH.apparel, 0.63, 0.17), posM: at(PH.apparelM, 0.48, 0.4),
       },
       {
         id: "tshirt", zone: "apparel", order: 2, hidden: false, price: 750, image: "", art: "",
@@ -186,7 +186,7 @@ function defaultShop() {
           ["100% cotton", "Front print", "S · M · L · XL"],
           ["100% хлопок", "Принт спереди", "S · M · L · XL"]
         ),
-        pos: at(PH.apparel, 0.53, 0.4), posM: at(PH.apparelM, 0.4, 0.34),
+        pos: at(PH.apparel, 0.53, 0.4), posM: at(PH.apparelM, 0.7, 0.31),
       },
       {
         id: "cap", zone: "apparel", order: 3, hidden: false, price: 650, image: "", art: "",
@@ -202,7 +202,7 @@ function defaultShop() {
           ["One size · adjustable", "Embroidered logo", "Brass buckle"],
           ["Один размер · регулируется", "Вышитый логотип", "Латунная пряжка"]
         ),
-        pos: at(PH.apparel, 0.74, 0.53), posM: at(PH.apparelM, 0.78, 0.47),
+        pos: at(PH.apparel, 0.74, 0.53), posM: at(PH.apparelM, 0.55, 0.66),
       },
       /* ---------- Aksesuar & Hediyelik ---------- */
       {
@@ -219,7 +219,7 @@ function defaultShop() {
           ["Solid brass", "Laser engraved", "Comes with a gift pouch"],
           ["Цельная латунь", "Лазерная гравировка", "В подарочном мешочке"]
         ),
-        pos: at(PH.gifts, 0.42, 0.38), posM: at(PH.giftsM, 0.32, 0.33),
+        pos: at(PH.gifts, 0.42, 0.38), posM: at(PH.giftsM, 0.52, 0.34),
       },
       {
         id: "tote", zone: "gifts", order: 2, hidden: false, price: 390, image: "", art: "",
@@ -235,7 +235,7 @@ function defaultShop() {
           ["100% cotton canvas", "38 × 42 cm", "Single-colour print"],
           ["100% хлопковый канвас", "38 × 42 см", "Одноцветная печать"]
         ),
-        pos: at(PH.gifts, 0.53, 0.8), posM: at(PH.giftsM, 0.5, 0.64),
+        pos: at(PH.gifts, 0.53, 0.71), posM: at(PH.giftsM, 0.28, 0.27),
       },
       {
         id: "coasters", zone: "gifts", order: 3, hidden: false, price: 240, image: "", art: "",
@@ -251,7 +251,7 @@ function defaultShop() {
           ["6 pieces · Ø 10 cm", "Solid oak, natural oil finish", "Non-slip cork base"],
           ["6 шт. · Ø 10 см", "Массив дуба, натуральное масло", "Нескользящая пробковая основа"]
         ),
-        pos: at(PH.gifts, 0.78, 0.45), posM: at(PH.giftsM, 0.73, 0.38),
+        pos: at(PH.gifts, 0.78, 0.45), posM: at(PH.giftsM, 0.76, 0.4),
       },
     ],
   };

@@ -165,10 +165,18 @@ body::before {
 .hero-media, .hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-media img { object-fit: cover; object-position: 50% 42%; animation: settle 1.6s var(--ease) both; }
 @keyframes settle { from { transform: scale(1.04); opacity: .45; } to { transform: none; opacity: 1; } }
+/* Arka plan videosu: esnetilmez (cover), konum admin'den; oynamaya başlayınca kapak fotoğrafının üstünde belirir */
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.2s var(--ease); pointer-events: none; }
+.hero.video-on .hero-video { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none !important; } }
 .hero-veil { position: absolute; inset: 0; pointer-events: none; background:
   linear-gradient(180deg, rgba(8, 10, 8, .55) 0%, rgba(8, 10, 8, 0) 26%),
   linear-gradient(0deg, var(--bg) 0%, rgba(13, 15, 12, .86) 18%, rgba(13, 15, 12, .2) 52%, rgba(13, 15, 12, 0) 70%),
   radial-gradient(120% 80% at 50% 40%, transparent 55%, rgba(6, 7, 6, .55) 100%); }
+/* Mobil/tablet: video varken daha hafif, metnin olduğu alt kısımda lokal gölge */
+.hero.has-video .hero-veil { background:
+  linear-gradient(180deg, rgba(8, 10, 8, .45) 0%, rgba(8, 10, 8, 0) 22%),
+  linear-gradient(0deg, var(--bg) 0%, rgba(13, 15, 12, .72) 16%, rgba(13, 15, 12, .12) 46%, rgba(13, 15, 12, 0) 62%); }
 .hero-side { position: absolute; right: calc(var(--gutter) * .6); top: 50%; margin: 0; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
   font: 600 .62rem/1 var(--sans); letter-spacing: .42em; text-transform: uppercase; color: rgba(238, 230, 212, .6); }
 .hero-copy { position: absolute; left: 0; right: 0; bottom: clamp(36px, 6vh, 70px); }
@@ -574,6 +582,12 @@ textarea { resize: vertical; }
     linear-gradient(90deg, rgba(8, 10, 8, .8) 0%, rgba(8, 10, 8, .62) calc(50% - 160px), rgba(8, 10, 8, .2) calc(50% + 120px), rgba(8, 10, 8, 0) calc(50% + 320px)),
     linear-gradient(0deg, var(--bg) 0%, rgba(13, 15, 12, .8) 14%, rgba(13, 15, 12, .18) 44%, rgba(13, 15, 12, 0) 62%),
     radial-gradient(120% 80% at 55% 35%, transparent 58%, rgba(6, 7, 6, .5) 100%); }
+  /* Video varken: genel karartma yok, yalnızca başlığın arkasında lokal gölge — videonun detayları net kalsın */
+  .hero.has-video .hero-veil { background:
+    radial-gradient(ellipse 760px 380px at calc(50% - 380px) 74%, rgba(8, 10, 8, .55) 0%, rgba(8, 10, 8, 0) 72%),
+    linear-gradient(90deg, rgba(8, 10, 8, .55) 0%, rgba(8, 10, 8, .32) calc(50% - 200px), rgba(8, 10, 8, 0) calc(50% + 160px)),
+    linear-gradient(0deg, var(--bg) 0%, rgba(13, 15, 12, .55) 12%, rgba(13, 15, 12, 0) 38%),
+    linear-gradient(180deg, rgba(8, 10, 8, .45) 0%, rgba(8, 10, 8, 0) 20%); }
   .hero-copy { bottom: clamp(48px, 7vh, 84px); }
   .hero-open { margin-bottom: 26px; padding: 9px 14px; border: 1px solid rgba(238, 230, 212, .12); font-size: .68rem; }
   .hero-copy .label { gap: 14px; margin-bottom: 22px; font-size: .74rem; letter-spacing: .32em; color: var(--gold-2); text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 18px rgba(0, 0, 0, .8); }

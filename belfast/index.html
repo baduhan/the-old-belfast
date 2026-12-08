@@ -80,6 +80,8 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-frame">
       <div class="hero-media" data-pic="hero" data-pic-m="heroMobile" data-sizes="100vw" data-eager></div>
+      <!-- Sinematik arka plan videosu (admin → Görseller & Galeri). Yüklenene kadar ve oynatılamazsa fotoğraf görünür. -->
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" hidden></video>
       <div class="hero-veil" aria-hidden="true"></div>
       <p class="hero-side" aria-hidden="true">Liman · Konyaaltı · Antalya</p>
       <div class="hero-copy wrap">
@@ -268,6 +270,25 @@
         <button class="btn btn-gold btn-block" type="submit" data-i18n="form.submit"></button>
         <p class="form-hint muted" data-i18n="form.hint"></p>
       </form>
+    </div>
+  </section>
+
+  <!-- Virtual Shop tanıtımı (görsel: admin → Görseller & Galeri) -->
+  <section class="shop-promo" id="shop-tanitim" hidden>
+    <div class="wrap shop-promo-grid">
+      <figure class="shop-promo-photo reveal" data-pic="shopPromo" data-sizes="(max-width: 900px) 100vw, 42vw"></figure>
+      <div class="shop-promo-text reveal">
+        <p class="label"><span class="num">✦</span><span data-i18n="shopPromo.eyebrow"></span></p>
+        <h2><span data-i18n="shopPromo.title1"></span> <em data-i18n="shopPromo.title2"></em></h2>
+        <p data-i18n="shopPromo.text"></p>
+        <ol class="shop-promo-zones">
+          <li><span>I</span><b data-i18n="shopPromo.z1"></b></li>
+          <li><span>II</span><b data-i18n="shopPromo.z2"></b></li>
+          <li><span>III</span><b data-i18n="shopPromo.z3"></b></li>
+          <li><span>IV</span><b data-i18n="shopPromo.z4"></b></li>
+        </ol>
+        <a class="btn btn-gold" data-shop><span data-i18n="shopPromo.cta"></span> →</a>
+      </div>
     </div>
   </section>
 

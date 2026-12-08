@@ -37,7 +37,7 @@ function defaultFranchise() {
   return {
     enabled: true,
     consentVersion: "2026-12",
-    images: { home: "img/v2/fr-bar-1536.webp", homeMobile: "img/v2/fr-hall-1536.webp", hero: "img/v2/venue-pano-1536.webp", heroMobile: "img/v2/reserve-bar-1536.webp", story: "img/v2/story-main-1536.webp", concept: "img/v2/gal-taps-1536.webp", vision: "img/v2/gal-booths-1536.webp" },
+    images: { home: "img/v2/bar-front-1536.webp", homeMobile: "img/v2/fr-hall-1536.webp", hero: "img/v2/venue-pano-1536.webp", heroMobile: "img/v2/reserve-bar-1536.webp", story: "img/v2/story-main-1536.webp", concept: "img/v2/gal-taps-1536.webp", vision: "img/v2/gal-booths-1536.webp" },
     heroEyebrow: L("İş ortaklığı", "Partnership", "Партнёрство"),
     heroTitle1: L("Pub kültürünü", "Let's grow", "Давайте вместе"),
     heroTitle2: L("birlikte büyütelim.", "pub culture together.", "растить культуру паба."),
@@ -114,4 +114,21 @@ function normalizeFranchise(f) {
   return out;
 }
 
-module.exports = { normalizeLocations, normalizeFranchise, defaultFranchise, slugify };
+/* Ana sayfa arka plan videosu (admin → Görseller & Galeri). Video yalnızca MP4/WebM; konumlar CSS object-position değeri. */
+const vpath = (s) => { const v = str(s, 300); return /^(img\/)[\w./-]+\.(mp4|webm)$/i.test(v) ? v : ""; };
+const pos = (s, d) => { const v = str(s, 30); return /^\d{1,3}% \d{1,3}%$/.test(v) ? v : d; };
+function normalizeVideo(v) {
+  const d = { enabled: true, desktop: "img/video/hero-1280.mp4", mobile: "img/video/hero-mobile-540.mp4", poster: "img/video/hero-poster.webp", posterMobile: "img/video/hero-poster-m.webp", posDesktop: "50% 50%", posMobile: "50% 50%" };
+  if (!v || typeof v !== "object") return d;
+  return {
+    enabled: v.enabled !== false,
+    desktop: "desktop" in v ? vpath(v.desktop) : d.desktop,
+    mobile: "mobile" in v ? vpath(v.mobile) : d.mobile,
+    poster: "poster" in v ? imgPath(v.poster) : d.poster,
+    posterMobile: "posterMobile" in v ? imgPath(v.posterMobile) : d.posterMobile,
+    posDesktop: pos(v.posDesktop, d.posDesktop),
+    posMobile: pos(v.posMobile, d.posMobile),
+  };
+}
+
+module.exports = { normalizeLocations, normalizeFranchise, defaultFranchise, normalizeVideo, slugify };

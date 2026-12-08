@@ -127,7 +127,7 @@ function fileStore({ DATA_DIR, UPLOADS }) {
       const p = path.join(UPLOADS, path.basename(name));
       if (!fs.existsSync(p)) return null;
       const ext = path.extname(p).toLowerCase();
-      return { mime: { ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png" }[ext] || "application/octet-stream", data: fs.readFileSync(p) };
+      return { mime: { ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4", ".webm": "video/webm" }[ext] || "application/octet-stream", data: fs.readFileSync(p) };
     },
     async insertApp(a) { const all = readApps(); all.push(a); writeApps(all); },
     async listApps({ status, from, to, q: term } = {}) {

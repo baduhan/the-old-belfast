@@ -255,3 +255,23 @@ Object.assign(window.I18N.ru, {
   "err.server": "Сейчас не удалось отправить заявку. Проверьте подключение и попробуйте через несколько минут.",
   "err.closed": "Приём заявок сейчас закрыт.",
 });
+
+/* Virtual Shop tanıtım bölümü */
+Object.assign(window.I18N.tr, {
+  "shopPromo.eyebrow": "Virtual Shop", "shopPromo.title1": "Pub'ı", "shopPromo.title2": "eve götürün.",
+  "shopPromo.text": "Mekânı sanal olarak gezin: localara, bar tezgâhına, forma duvarına ve kupa rafına yaklaşın; pub'ın ürünlerini bulundukları yerde keşfedin.",
+  "shopPromo.z1": "VIP Masa", "shopPromo.z2": "Bar Tezgâhı", "shopPromo.z3": "Giyim", "shopPromo.z4": "Aksesuar & Hediyelik",
+  "shopPromo.cta": "Mekânı gez",
+});
+Object.assign(window.I18N.en, {
+  "shopPromo.eyebrow": "Virtual Shop", "shopPromo.title1": "Take the pub", "shopPromo.title2": "home with you.",
+  "shopPromo.text": "Walk through the pub online: step up to the booths, the bar, the jersey wall and the mug shelf, and find the pub's goods right where they live.",
+  "shopPromo.z1": "VIP Table", "shopPromo.z2": "The Bar", "shopPromo.z3": "Apparel", "shopPromo.z4": "Accessories & Gifts",
+  "shopPromo.cta": "Explore the pub",
+});
+Object.assign(window.I18N.ru, {
+  "shopPromo.eyebrow": "Виртуальный магазин", "shopPromo.title1": "Заберите паб", "shopPromo.title2": "с собой.",
+  "shopPromo.text": "Прогуляйтесь по пабу онлайн: подойдите к диванам, барной стойке, стене с футболкой и полке с кружками — и найдите товары паба там, где они живут.",
+  "shopPromo.z1": "VIP-стол", "shopPromo.z2": "Барная стойка", "shopPromo.z3": "Одежда", "shopPromo.z4": "Аксессуары и подарки",
+  "shopPromo.cta": "Осмотреть паб",
+});

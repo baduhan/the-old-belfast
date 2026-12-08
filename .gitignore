@@ -23,3 +23,6 @@ belfast/img/uploads/*
 deploy/
 .claude/
 *.log
+
+# Graphify bilgi grafiği (yerel araç önbelleği)
+graphify-out/

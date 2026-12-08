@@ -36,12 +36,13 @@
   "images": {
     "logo": "https://cdn.pardonapp.co/branchlogo/1098ded8-9788-458e-9acd-03a3f5b812f9.webp",
     "hero": "img/v2/hero-wide-1536.webp",
-    "story1": "img/v2/story-main-1536.webp",
+    "story1": "img/v2/mugs-taps-1536.webp",
     "story2": "img/v2/story-detail-1536.webp",
     "happyHour": "https://cdn.pardonapp.co/popup/98ca1770-40de-4bcb-8ad6-85ca87e0bd81.webp",
     "heroMobile": "img/v2/hero-tall-1536.webp",
-    "venue": "img/v2/venue-pano-1536.webp",
-    "reserve": "img/v2/reserve-bar-1536.webp"
+    "venue": "img/v2/hall-pano-1536.webp",
+    "reserve": "img/v2/reserve-bar-1536.webp",
+    "shopPromo": "img/v2/shop-mugs-1536.webp"
   },
   "texts": {
     "heroEyebrow": {
@@ -258,7 +259,7 @@
       }
     },
     {
-      "src": "img/v2/gal-jersey-1536.webp",
+      "src": "img/v2/jersey-wall-1536.webp",
       "caption": {
         "tr": "Maç köşesi",
         "en": "Match corner",
@@ -4724,14 +4725,14 @@
     "version": 1,
     "overview": {
       "desktop": {
-        "src": "shop/photos/v2/overview.webp",
+        "src": "shop/photos/v2/ov-hall.webp",
         "w": 2048,
-        "h": 910
+        "h": 1153
       },
       "mobile": {
-        "src": "shop/photos/v2/m-overview.webp",
-        "w": 1152,
-        "h": 2048
+        "src": "shop/photos/v2/m-ov-bar.webp",
+        "w": 1130,
+        "h": 1412
       }
     },
     "zones": [
@@ -4760,14 +4761,14 @@
           "h": 2048
         },
         "spot": {
-          "x": 0.47,
-          "y": 0.7,
-          "src": "shop/photos/v2/overview.webp"
+          "x": 0.14,
+          "y": 0.5,
+          "src": "shop/photos/v2/ov-hall.webp"
         },
         "spotM": {
-          "x": 0.27,
-          "y": 0.38,
-          "src": "shop/photos/v2/m-overview.webp"
+          "x": 0.438,
+          "y": 0.44,
+          "src": "shop/photos/v2/m-ov-bar.webp"
         }
       },
       {
@@ -4785,9 +4786,9 @@
           "ru": "Инструменты бармена"
         },
         "desktop": {
-          "src": "shop/photos/v2/bar.webp",
-          "w": 1572,
-          "h": 830
+          "src": "shop/photos/v2/bar-front.webp",
+          "w": 2048,
+          "h": 966
         },
         "mobile": {
           "src": "shop/photos/v2/m-bar.webp",
@@ -4795,14 +4796,14 @@
           "h": 2048
         },
         "spot": {
-          "x": 0.76,
-          "y": 0.67,
-          "src": "shop/photos/v2/overview.webp"
+          "x": 0.78,
+          "y": 0.55,
+          "src": "shop/photos/v2/ov-hall.webp"
         },
         "spotM": {
-          "x": 0.72,
-          "y": 0.45,
-          "src": "shop/photos/v2/m-overview.webp"
+          "x": 0.644,
+          "y": 0.62,
+          "src": "shop/photos/v2/m-ov-bar.webp"
         }
       },
       {
@@ -4825,19 +4826,19 @@
           "h": 675
         },
         "mobile": {
-          "src": "shop/photos/v2/m-apparel.webp",
-          "w": 692,
-          "h": 865
+          "src": "shop/photos/v2/m-jersey.webp",
+          "w": 1152,
+          "h": 1728
         },
         "spot": {
-          "x": 0.728,
-          "y": 0.54,
-          "src": "shop/photos/v2/overview.webp"
+          "x": 0.725,
+          "y": 0.27,
+          "src": "shop/photos/v2/ov-hall.webp"
         },
         "spotM": {
-          "x": 0.5,
+          "x": 0.594,
           "y": 0.27,
-          "src": "shop/photos/v2/m-overview.webp"
+          "src": "shop/photos/v2/m-ov-bar.webp"
         }
       },
       {
@@ -4860,19 +4861,19 @@
           "h": 704
         },
         "mobile": {
-          "src": "shop/photos/v2/m-gifts.webp",
-          "w": 692,
-          "h": 865
+          "src": "shop/photos/v2/m-mugs.webp",
+          "w": 1152,
+          "h": 1728
         },
         "spot": {
-          "x": 0.83,
-          "y": 0.44,
-          "src": "shop/photos/v2/overview.webp"
+          "x": 0.8,
+          "y": 0.13,
+          "src": "shop/photos/v2/ov-hall.webp"
         },
         "spotM": {
-          "x": 0.8,
-          "y": 0.21,
-          "src": "shop/photos/v2/m-overview.webp"
+          "x": 0.583,
+          "y": 0.16,
+          "src": "shop/photos/v2/m-ov-bar.webp"
         }
       }
     ],
@@ -4918,8 +4919,8 @@
           ]
         },
         "pos": {
-          "x": 0.4198,
-          "y": 0.8574,
+          "x": 0.12,
+          "y": 0.45,
           "src": "shop/photos/v2/vip.webp"
         },
         "posM": {
@@ -5074,9 +5075,9 @@
           ]
         },
         "pos": {
-          "x": 0.1539,
-          "y": 0.4699,
-          "src": "shop/photos/v2/bar.webp"
+          "x": 0.39,
+          "y": 0.444,
+          "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
           "x": 0.8455,
@@ -5125,9 +5126,9 @@
           ]
         },
         "pos": {
-          "x": 0.8079,
-          "y": 0.5181,
-          "src": "shop/photos/v2/bar.webp"
+          "x": 0.605,
+          "y": 0.428,
+          "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
           "x": 0.7292,
@@ -5176,9 +5177,9 @@
           ]
         },
         "pos": {
-          "x": 0.9415,
-          "y": 0.4578,
-          "src": "shop/photos/v2/bar.webp"
+          "x": 0.7,
+          "y": 0.417,
+          "src": "shop/photos/v2/bar-front.webp"
         },
         "posM": {
           "x": 0.5556,
@@ -5232,9 +5233,9 @@
           "src": "shop/photos/v2/apparel.webp"
         },
         "posM": {
-          "x": 0.53,
-          "y": 0.17,
-          "src": "shop/photos/v2/m-apparel.webp"
+          "x": 0.48,
+          "y": 0.4,
+          "src": "shop/photos/v2/m-jersey.webp"
         }
       },
       {
@@ -5283,9 +5284,9 @@
           "src": "shop/photos/v2/apparel.webp"
         },
         "posM": {
-          "x": 0.4,
-          "y": 0.34,
-          "src": "shop/photos/v2/m-apparel.webp"
+          "x": 0.7,
+          "y": 0.31,
+          "src": "shop/photos/v2/m-jersey.webp"
         }
       },
       {
@@ -5334,9 +5335,9 @@
           "src": "shop/photos/v2/apparel.webp"
         },
         "posM": {
-          "x": 0.78,
-          "y": 0.47,
-          "src": "shop/photos/v2/m-apparel.webp"
+          "x": 0.55,
+          "y": 0.66,
+          "src": "shop/photos/v2/m-jersey.webp"
         }
       },
       {
@@ -5385,9 +5386,9 @@
           "src": "shop/photos/v2/gifts.webp"
         },
         "posM": {
-          "x": 0.32,
-          "y": 0.33,
-          "src": "shop/photos/v2/m-gifts.webp"
+          "x": 0.52,
+          "y": 0.34,
+          "src": "shop/photos/v2/m-mugs.webp"
         }
       },
       {
@@ -5432,13 +5433,13 @@
         },
         "pos": {
           "x": 0.53,
-          "y": 0.8,
+          "y": 0.71,
           "src": "shop/photos/v2/gifts.webp"
         },
         "posM": {
-          "x": 0.5,
-          "y": 0.64,
-          "src": "shop/photos/v2/m-gifts.webp"
+          "x": 0.28,
+          "y": 0.27,
+          "src": "shop/photos/v2/m-mugs.webp"
         }
       },
       {
@@ -5487,9 +5488,9 @@
           "src": "shop/photos/v2/gifts.webp"
         },
         "posM": {
-          "x": 0.73,
-          "y": 0.38,
-          "src": "shop/photos/v2/m-gifts.webp"
+          "x": 0.76,
+          "y": 0.4,
+          "src": "shop/photos/v2/m-mugs.webp"
         }
       }
     ]

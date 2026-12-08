@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { normalizeShop } = require("./shop-defaults");
-const { normalizeLocations, normalizeFranchise } = require("./lib/content-defaults");
+const { normalizeLocations, normalizeFranchise, normalizeVideo } = require("./lib/content-defaults");
 const { createStore, newId } = require("./lib/store");
 const { sendMail, mailStatus, applicationMail } = require("./lib/mailer");
 
@@ -43,8 +43,19 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "application/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff",
-  ".txt": "text/plain; charset=utf-8", ".map": "application/json",
+  ".txt": "text/plain; charset=utf-8", ".map": "application/json", ".mp4": "video/mp4", ".webm": "video/webm",
 };
+/* Video için Range (kısmi içerik) desteği — Safari/iOS videoyu yalnızca 206 yanıtlarıyla oynatır */
+function parseRange(h, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(h || "");
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let start = m[1] === "" ? size - +m[2] : +m[1];
+  let end = m[1] !== "" && m[2] !== "" ? +m[2] : size - 1;
+  if (m[1] === "") end = size - 1;
+  if (start < 0) start = 0;
+  if (start > end || start >= size) return false;
+  return { start, end: Math.min(end, size - 1) };
+}
 const SEC = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Frame-Options": "SAMEORIGIN" };
 
 const send = (res, code, body, headers = {}) => {
@@ -66,6 +77,20 @@ function readBody(req, limit) {
       try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}")); }
       catch { reject(Object.assign(new Error("bad json"), { code: 400 })); }
     });
+    req.on("error", reject);
+  });
+}
+
+function readRaw(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    req.on("data", (c) => {
+      size += c.length;
+      if (size > limit) { reject(Object.assign(new Error("Dosya çok büyük (en çok 40 MB)"), { code: 413 })); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on("end", () => resolve(Buffer.concat(chunks)));
     req.on("error", reject);
   });
 }
@@ -92,6 +117,7 @@ function prepareSite(d) {
   d.shop = normalizeShop(d.shop);
   d.locations = normalizeLocations(d.locations);
   d.franchise = normalizeFranchise(d.franchise);
+  d.video = normalizeVideo(d.video);
   return d;
 }
 function validateSite(d) {
@@ -299,6 +325,19 @@ async function api(req, res, url) {
     return send(res, 200, { src: `img/uploads/${name}` });
   }
 
+  /* Video yükleme (ana sayfa arka planı): ham gövde, yalnızca MP4/WebM, en çok 40 MB, içerik imzası kontrol edilir */
+  if (p === "/api/upload-video" && req.method === "POST") {
+    const type = (req.headers["content-type"] || "").split(";")[0].trim();
+    if (!["video/mp4", "video/webm"].includes(type)) return send(res, 400, { error: "Sadece MP4 veya WebM video yüklenebilir" });
+    const buf = await readRaw(req, 40 * 1024 * 1024);
+    const isMp4 = buf.length > 12 && buf.toString("ascii", 4, 8) === "ftyp";
+    const isWebm = buf.length > 4 && buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3;
+    if ((type === "video/mp4" && !isMp4) || (type === "video/webm" && !isWebm)) return send(res, 400, { error: "Dosya içeriği geçerli bir video değil" });
+    const name = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}${type === "video/mp4" ? ".mp4" : ".webm"}`;
+    await store.putUpload(name, type, buf);
+    return send(res, 200, { src: `img/uploads/${name}`, size: buf.length });
+  }
+
   if (p === "/api/backups" && req.method === "GET") return send(res, 200, { backups: await store.listBackups() });
   if (p === "/api/restore" && req.method === "POST") {
     const { id = "", file = "" } = await readBody(req, 4096);
@@ -386,7 +425,11 @@ async function serveStatic(req, res, url) {
     if (!/^[\w.-]{1,80}$/.test(name)) return send(res, 404, "404");
     const u = await store.getUpload(name);
     if (!u) return send(res, 404, "404");
-    res.writeHead(200, { "Content-Type": u.mime, "Cache-Control": "public, max-age=604800, immutable", ...SEC });
+    const head = { "Content-Type": u.mime, "Cache-Control": "public, max-age=604800, immutable", "Accept-Ranges": "bytes", ...SEC };
+    const r = parseRange(req.headers.range, u.data.length);
+    if (r === false) { res.writeHead(416, { "Content-Range": `bytes */${u.data.length}` }); return res.end(); }
+    if (r) { res.writeHead(206, { ...head, "Content-Range": `bytes ${r.start}-${r.end}/${u.data.length}`, "Content-Length": r.end - r.start + 1 }); return res.end(u.data.subarray(r.start, r.end + 1)); }
+    res.writeHead(200, { ...head, "Content-Length": u.data.length });
     return res.end(u.data);
   }
   fs.stat(file, (e, st) => {
@@ -394,7 +437,14 @@ async function serveStatic(req, res, url) {
     const ext = path.extname(file).toLowerCase();
     const cache = /^shop[\\/]_next[\\/]static/.test(rel) ? "public, max-age=31536000, immutable"
       : /^(img|shop[\\/]photos)[\\/]/.test(rel) ? "public, max-age=86400" : "no-cache";
-    res.writeHead(200, { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": cache, ...SEC, ...(rel.startsWith("admin") ? { "X-Frame-Options": "DENY" } : {}) });
+    const head = { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": cache, "Accept-Ranges": "bytes", ...SEC, ...(rel.startsWith("admin") ? { "X-Frame-Options": "DENY" } : {}) };
+    const r = parseRange(req.headers.range, st.size);
+    if (r === false) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+    if (r) {
+      res.writeHead(206, { ...head, "Content-Range": `bytes ${r.start}-${r.end}/${st.size}`, "Content-Length": r.end - r.start + 1 });
+      return fs.createReadStream(file, { start: r.start, end: r.end }).pipe(res);
+    }
+    res.writeHead(200, { ...head, "Content-Length": st.size });
     fs.createReadStream(file).pipe(res);
   });
 }

@@ -65,7 +65,11 @@
     if (!src) return "";
     const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
     const m = V2.exec(src), mm = mobileSrc && V2.exec(mobileSrc);
-    if (!m) return `<img src="${esc(src)}" alt="${esc(alt)}" ${load} decoding="async">`;
+    if (!m) {
+      // v2 dışı görseller (ör. admin'den yüklenen kapak): varsa ayrı mobil kaynakla
+      const ms = mobileSrc ? (mm ? `<source media="(max-width: 680px)" type="image/webp" srcset="${srcset(mm[1], "webp")}" sizes="100vw">` : `<source media="(max-width: 680px)" srcset="${esc(mobileSrc)}">`) : "";
+      return `<picture>${ms}<img src="${esc(src)}" alt="${esc(alt)}" ${load} decoding="async"></picture>`;
+    }
     const mob = mm ? `<source media="(max-width: 680px)" type="image/avif" srcset="${srcset(mm[1], "avif")}" sizes="100vw"><source media="(max-width: 680px)" type="image/webp" srcset="${srcset(mm[1], "webp")}" sizes="100vw">` : "";
     return `<picture>${mob}<source type="image/avif" srcset="${srcset(m[1], "avif")}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(m[1], "webp")}" sizes="${sizes}"><img src="${esc(src)}" alt="${esc(alt)}" sizes="${sizes}" ${load} decoding="async"></picture>`;
   }
@@ -75,6 +79,46 @@
       el.hidden = !src;
       el.innerHTML = pic(src, "The Old Belfast Irish Pub, Liman", el.dataset.sizes || "100vw", "eager" in el.dataset, el.dataset.picM ? S.images[el.dataset.picM] : null);
     });
+  }
+
+  /* ---------- Hero arka plan videosu ----------
+     Önce kapak fotoğrafı görünür; video oynamaya başlayınca yumuşakça belirir.
+     Video kapalıysa, hareket azaltma tercihinde, veri tasarrufu modunda ya da oynatılamazsa fotoğraf kalır. */
+  function setupHeroVideo() {
+    const V = S.video, el = $("#heroVideo"), hero = $(".hero");
+    if (!el || !V || !V.enabled) return;
+    const mq = matchMedia("(max-width: 680px)");
+    // Kapak: video kapağı (masaüstü + ayrı mobil) — yoksa mevcut hero fotoğrafı kalır
+    if (V.poster || V.posterMobile) $(".hero-media").innerHTML = pic(V.poster || V.posterMobile, "The Old Belfast Irish Pub", "100vw", true, V.posterMobile || null);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce.matches || saveData) return;
+    let current = "";
+    const load = () => {
+      const mobile = mq.matches;
+      const src = (mobile ? V.mobile || V.desktop : V.desktop || V.mobile) || "";
+      el.style.objectPosition = mobile ? V.posMobile : V.posDesktop;
+      if (!src) { el.hidden = true; hero.classList.remove("has-video"); return; }
+      if (src === current) return;
+      current = src;
+      hero.classList.remove("video-on");
+      el.hidden = false;
+      el.src = src;
+      el.load();
+      const p = el.play();
+      if (p && p.catch) p.catch(() => fail());
+    };
+    const fail = () => { el.hidden = true; el.removeAttribute("src"); hero.classList.remove("video-on", "has-video"); };
+    el.addEventListener("playing", () => hero.classList.add("video-on"));
+    el.addEventListener("error", fail);
+    hero.classList.add("has-video");
+    // Sayfanın ilk çizimini geciktirmesin: yükleme bittikten sonra başlat
+    const start = () => load();
+    if (document.readyState === "complete") setTimeout(start, 150); else addEventListener("load", () => setTimeout(start, 150), { once: true });
+    mq.addEventListener("change", load);
+    reduce.addEventListener("change", (e) => { if (e.matches) { el.pause(); fail(); } });
+    // Sekme arka plandayken durdur, dönünce devam et
+    document.addEventListener("visibilitychange", () => { if (el.hidden) return; if (document.hidden) el.pause(); else el.play().catch(() => {}); });
   }
 
   const priceHTML = (n) => {
@@ -97,6 +141,7 @@
     $$("[data-img]").forEach((el) => { if (img[el.dataset.img]) el.src = img[el.dataset.img]; });
     $$("[data-bg]").forEach((el) => { if (img[el.dataset.bg]) el.style.backgroundImage = `url("${img[el.dataset.bg]}")`; });
     fillPics();
+    setupHeroVideo();
     $("#priceUpdate").textContent = st.priceUpdate || "";
     $("#phoneLink").textContent = st.phoneDisplay;
     $("#phoneLink").href = "tel:+" + st.whatsapp;
@@ -106,6 +151,7 @@
     $("#directions").href = dir; $("#qMap").href = dir;
     $("#instaLink").href = st.instagram;
     $$("[data-shop]").forEach((a) => { a.href = st.shopUrl || "#"; a.hidden = !st.shopUrl; });
+    $("#shop-tanitim").hidden = !st.shopUrl || !img.shopPromo;
     $("#year").textContent = new Date().getFullYear();
     $("#currency").value = currency;
     if (!st.happyHour?.enabled) { $("#happy").hidden = true; $("#heroHappy").hidden = true; }

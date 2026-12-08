@@ -41,10 +41,11 @@ const isPortrait = (vp: Vp) => vp.w < 768 && vp.h > vp.w;
 function Atmosphere({ strong = false }: { strong?: boolean }) {
   return (
     <>
-      <div className="pointer-events-none absolute inset-0 bg-[#2a1405]" style={{ opacity: strong ? 0.22 : 0.16 }} />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent_35%,rgba(5,3,2,.78)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/55 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 to-transparent" />
+      {/* Hafif sıcak ton + kenar vinyeti; mekân ve ürün detayları net kalsın. Yazı okunurluğu için yalnızca üst/alt kenarda lokal gölge. */}
+      <div className="pointer-events-none absolute inset-0 bg-[#2a1405]" style={{ opacity: strong ? 0.08 : 0.06 }} />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_45%,transparent_55%,rgba(5,3,2,.42)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-black/45 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
     </>
   );
 }
@@ -108,9 +109,8 @@ function CloseUp({
     const fx = placed.map((p) => p[key]!.x), fy = placed.map((p) => p[key]!.y);
     const bx0 = fx.length ? Math.min(...fx) : 0.5, bx1 = fx.length ? Math.max(...fx) : 0.5;
     const by0 = fy.length ? Math.min(...fy) : 0.5, by1 = fy.length ? Math.max(...fy) : 0.5;
-    const availW = vp.w - safe.side * 2, availH = vp.h - safe.top - safe.bottom;
-    // Fotoğraf ekranı kaplar; noktalar arayüzün altında kalıyorsa kırpmak yerine azar azar küçültülür
-    // (kenarda koyu boşluk kalabilir, fotoğraf asla bozulmaz)
+    const availH = vp.h - safe.top - safe.bottom;
+    // Fotoğraf her zaman ekranı tamamen kaplar (siyah boşluk yok, oran korunur); noktaların ortası görünür alana getirilir
     const fit = (k: number) => {
       const cw = base.cw * k, ch = base.ch * k;
       const left = (vp.w - cw) / 2, top = (vp.h - ch) / 2;
@@ -125,12 +125,11 @@ function CloseUp({
       });
       return { cw, ch, left, top, sx, sy, ox, oy, ok, limX: Math.max(0, (cw - vp.w) / 2) };
     };
-    let f = fit(1);
-    for (let k = 0.975; !f.ok && k >= 0.55; k -= 0.025) f = fit(k);
-    const { cw, ch, left, top, sx, sy, ox, oy, limX } = f;
+    const { cw, ch, left, top, sx, sy, ox, oy, limX } = fit(1);
+    // Noktalar ürünün üstünde kalır; yalnızca ekran kenarından taşmaz ve birbirine çok yaklaşırsa hafifçe ayrılır
     const b = {
-      x0: Math.max(22, safe.side - ox), x1: Math.min(cw - 22, vp.w - safe.side - ox),
-      y0: Math.max(22, safe.top - oy), y1: Math.min(ch - 22, vp.h - safe.bottom - oy),
+      x0: Math.max(22, 22 - ox), x1: Math.min(cw - 22, vp.w - 22 - ox),
+      y0: Math.max(22, (portrait ? 84 : 96) - oy), y1: Math.min(ch - 22, vp.h - 22 - oy),
     };
     const dots = relax(placed.map((p) => ({ id: p.id, x: p[key]!.x * cw, y: p[key]!.y * ch })), b, portrait ? 48 : 40);
     return { cw, ch, left, top, sx, sy, limX, dots };
